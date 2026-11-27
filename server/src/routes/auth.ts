@@ -20,6 +20,14 @@ const twoFaRateLimiter = rateLimit({
   message: { message: 'Too many 2FA requests. Please try again after 15 minutes.' }
 });
 
+const passwordResetRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: 'Too many password reset requests. Please try again after 15 minutes.' }
+});
+
 // GET Dynamic RBAC Roles and Permissions
 router.get('/roles', (_req, res) => {
   res.json(SYSTEM_ROLE_PERMISSIONS);
@@ -407,7 +415,7 @@ router.post('/change-password', async (req, res) => {
 });
 
 // Reset password via Authenticator OTP verification (Forgot Password flow)
-router.post('/reset-password', async (req, res) => {
+router.post('/reset-password', passwordResetRateLimiter, async (req, res) => {
   try {
     const { email, otp, newPassword } = req.body;
 
