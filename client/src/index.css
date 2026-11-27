@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Modern Medical Wharf — Light Mode (Clean Pristine Clinical Surface) */
+    --backdrop: #f8f9fa;
+    --card: #ffffff;
+    --card-solid: #ffffff;
+    --side: #ffffff;
+    --edge: #e2e8f0;
+    /* Soft clean light shadow */
+    --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+    --ink: #111827;
+    --muted: #64748b;
+    --hair: #f1f5f9;
+    --side-active: #111827;
+    --side-active-ink: #ffffff;
+    --acc: #f4c24a;
+    --acc-text: #86600a;
+    --acc-soft: #fef3c7;
+    --good: #16a34a;
+    --good-bg: #dcfce7;
+    --warn: #d97706;
+    --warn-bg: #fef3c7;
+    --bad: #dc2626;
+    --bad-bg: #fee2e2;
+    
+    /* System variables */
+    --r-card: 20px;
+    --r-md: 12px;
+    --r-sm: 8px;
+    
+    /* Legacy fallback mappings */
+    --bg-main: var(--backdrop);
+    --surface: var(--card);
+    --surface-secondary: #f1f5f9;
+    --primary: #f4c24a;
+    --primary-hover: #e3a81f;
+    --secondary: #fef3c7;
+    --border-color: var(--edge);
+    --text-primary: var(--ink);
+    --text-secondary: var(--muted);
+  }
+
+  .dark {
+    /* Wharf Theme Tokens — Dark Mode (Deep Charcoal Night) */
+    --backdrop: #141417;
+    --card: #1f1f24;
+    --card-solid: #26262d;
+    --side: #18181d;
+    --edge: rgba(255, 255, 255, 0.08);
+    /* Ignara-style shadow — dark mode */
+    --shadow: 0 1px 0 0 rgba(255, 255, 255, 0.05) inset, 0 1px 2px 0 rgba(0, 0, 0, 0.5), 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    --ink: #f4f3ee;
+    --muted: #a6a6b0;
+    --hair: rgba(255, 255, 255, 0.07);
+    --side-active: #f4f3ee;
+    --side-active-ink: #1f1f24;
+    --acc: #f4c24a;
+    --acc-text: #fbe4a6;
+    --acc-soft: rgba(244, 194, 74, 0.15);
+    --good: #34d399;
+    --good-bg: rgba(52, 211, 153, 0.12);
+    --warn: #fb923c;
+    --warn-bg: rgba(251, 146, 60, 0.12);
+    --bad: #f87171;
+    --bad-bg: rgba(248, 113, 113, 0.12);
+    
+    /* Legacy fallback mappings */
+    --bg-main: var(--backdrop);
+    --surface: var(--card);
+    --surface-secondary: #26262e;
+    --primary: #f4c24a;
+    --primary-hover: #fcd34d;
+    --secondary: #7866f5;
+    --border-color: var(--edge);
+    --text-primary: var(--ink);
+    --text-secondary: var(--muted);
+  }
+
+  body {
+    background-color: var(--backdrop);
+    color: var(--ink);
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+  }
+
+  h1, h2, h3, h4, .font-heading, .font-display {
+    font-family: "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  img {
+    image-rendering: -webkit-optimize-contrast;
+    filter: contrast(1.03);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 140, 150, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 140, 150, 0.45);
+}
+
+/* Wharf-Style Frosted 20px Glass Cards — Ignara-inspired shadow layering */
+.wharf-card, .custom-card {
+  background: var(--card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: none;
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+/* Card hover lift - strictly on small interactive KPI cards, never tables or full views */
+.wharf-kpi-card, .wharf-card-interactive {
+  transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s ease;
+}
+
+.wharf-kpi-card:hover, .wharf-card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset,
+    rgba(255, 255, 255, 0.60) 0px 0px 0px 1px inset,
+    rgba(40, 36, 70, 0.10) 0px 1px 2px 0px,
+    rgba(40, 36, 70, 0.32) 0px 28px 48px -22px;
+}
+
+.dark .wharf-kpi-card:hover, .dark .wharf-card-interactive:hover {
+  box-shadow:
+    rgba(255, 255, 255, 0.07) 0px 1px 0px 0px inset,
+    rgba(255, 255, 255, 0.09) 0px 0px 0px 1px inset,
+    rgba(0, 0, 0, 0.35) 0px 1px 1px 0px,
+    rgba(0, 0, 0, 0.90) 0px 28px 48px -22px;
+}
+
+/* Ensure tables, panels, and static cards NEVER translate on hover (prevents CLS) */
+.wharf-card-static,
+.wharf-table-card,
+.wharf-table-card:hover,
+table,
+thead,
+tbody,
+tr {
+  transform: none !important;
+}
+
+/* Tab & View Navigation Translation Animation */
+@keyframes tabTranslateIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.tab-panel-translate {
+  animation: tabTranslateIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* Wharf Pill Switchers */
+.wharf-pill-tab {
+  border-radius: 9999px;
+  font-family: "Hanken Grotesk", sans-serif;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Custom Slim Wharf Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 9999px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.28);
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* Hide print elements during screen display */
+@media screen {
+  .print-only {
+    display: none !important;
+  }
+}
+
+/* Print Stylesheet for Invoices & Reports */
+@media print {
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .custom-card, .wharf-card {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
