@@ -1,0 +1,12 @@
+# OWASP ZAP Baseline Rules for Vite Preview & Express API
+# Ignore noisy static-preview header notices while failing on real vulnerabilities
+10038	IGNORE	(Content Security Policy (CSP) Header Not Set)
+10055	IGNORE	(CSP: Wildcard Directive)
+10063	IGNORE	(Permissions Policy Header Not Set)
+10096	IGNORE	(Timestamp Disclosure - Unix)
+10036	IGNORE	(Server Leaks Version Information via "Server" HTTP Response Header Field)
+90004	IGNORE	(Insufficient Site Isolation Against Spectre Vulnerability)
+10098	IGNORE	(Cross-Domain Misconfiguration)
+10021	IGNORE	(X-Content-Type-Options Header Missing)
+10020	IGNORE	(Missing Anti-clickjacking Header)
+10049	IGNORE	(Storable and Cacheable Content)

@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 import { initialCategories, initialSuppliers, initialStoreSettings, initialSubscriptionPlans, initialUsers, initialNotifications } from './seedData.js';
 import { initialProducts } from './seedProducts.js';
@@ -849,7 +850,7 @@ class DataStore {
   addInventoryMovement(mov: Omit<InventoryMovement, 'id' | 'timestamp'>): InventoryMovement {
     const newMov: InventoryMovement = {
       ...mov,
-      id: `mov-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
+      id: `mov-${Date.now()}-${crypto.randomInt(1000, 9999)}`,
       timestamp: new Date().toISOString()
     };
     this.data.inventoryMovements.unshift(newMov);
@@ -869,7 +870,7 @@ class DataStore {
   addAuditLog(log: Omit<AuditLog, 'id' | 'timestamp'>): AuditLog {
     const newLog: AuditLog = {
       ...log,
-      id: `aud-${Date.now()}-${Math.floor(Math.random() * 10000)}`,
+      id: `aud-${Date.now()}-${crypto.randomInt(1000, 9999)}`,
       timestamp: new Date().toISOString()
     };
     this.data.auditLogs.unshift(newLog);
@@ -908,7 +909,7 @@ class DataStore {
     }
     const item: CustomerQueryItem = {
       ...input,
-      id: `inq-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+      id: `inq-${Date.now()}-${crypto.randomInt(100, 999)}`,
       timestamp: new Date().toISOString(),
       read: false,
       starred: false,

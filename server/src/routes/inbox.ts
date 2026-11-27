@@ -1,4 +1,5 @@
 import express from 'express';
+import crypto from 'crypto';
 import { db } from '../data/store.js';
 
 const router = express.Router();
@@ -14,7 +15,7 @@ router.post('/', (req, res) => {
   if (!name || !email || !message) {
     return res.status(400).json({ message: 'Name, email, and message are required.' });
   }
-  const refCode = `MED-MSG-${Math.floor(100000 + Math.random() * 900000)}`;
+  const refCode = `MED-MSG-${crypto.randomInt(100000, 999999)}`;
   const created = db.addInboxQuery({
     refCode,
     name: String(name).trim(),
