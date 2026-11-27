@@ -1,11 +1,8 @@
 import React from 'react';
 import {
-  Package,
   Layers,
   Sparkles,
-  TrendingUp,
   ArrowUpRight,
-  ShieldCheck,
   Tag,
   CheckCircle2
 } from 'lucide-react';

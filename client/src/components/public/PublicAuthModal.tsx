@@ -5,7 +5,6 @@ import {
   AlertCircle,
   Loader2,
   User,
-  Sparkles,
   ArrowRight,
   Phone,
   Mail,

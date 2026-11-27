@@ -10,22 +10,11 @@ import {
 import {
   TrendingUp,
   Receipt,
-  Users,
-  Package,
   Sparkles,
-  ShoppingBag,
-  PlusCircle,
-  Truck,
-  RotateCcw,
-  Sliders,
   ChevronRight,
-  ShieldCheck,
-  CheckCircle2,
-  Clock,
   ArrowUpRight,
   Download,
-  AlertTriangle,
-  ArrowRight
+  AlertTriangle
 } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { SaleInvoice } from '../../types/index.js';
@@ -44,11 +33,6 @@ interface AdminDashboardProps {
 
 export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   onOpenPos,
-  onOpenAddProduct,
-  onOpenAddCustomer,
-  onOpenCreatePo,
-  onOpenAdjustment,
-  onViewInvoice,
   onNavigateTab
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);

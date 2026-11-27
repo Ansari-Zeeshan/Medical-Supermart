@@ -2,10 +2,8 @@ import React, { useState } from 'react';
 import {
   HelpCircle,
   MessageCircle,
-  Phone,
-  Sparkles
+  Phone
 } from 'lucide-react';
-import { FaqItem } from './types.js';
 import { SearchInput } from '../common/SearchInput.js';
 import { Accordion, AccordionItemData } from '../common/Accordion.js';
 import { PageBanner } from '../common/PageBanner.js';

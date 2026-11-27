@@ -6,7 +6,6 @@ import {
   Sliders,
   Truck,
   History,
-  CheckCircle,
   Eye
 } from 'lucide-react';
 import { api } from '../../services/api.js';

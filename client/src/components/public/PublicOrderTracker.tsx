@@ -2,18 +2,11 @@ import React, { useState } from 'react';
 import {
   Truck,
   CheckCircle2,
-  Clock,
-  ShieldCheck,
-  Search,
-  PackageCheck,
   MapPin,
   Phone,
   MessageCircle,
   Download,
-  AlertCircle,
   FileText,
-  RotateCcw,
-  Sparkles,
   ShoppingBag
 } from 'lucide-react';
 import { OrderTrackingInfo } from './types.js';
@@ -32,7 +25,7 @@ export const PublicOrderTracker: React.FC<PublicOrderTrackerProps> = ({
   const [searchOrderId, setSearchOrderId] = useState(initialOrder?.orderId || 'MED-ORD-8821');
 
   // Demo fallback order if none was just placed
-  const [activeOrder, setActiveOrder] = useState<OrderTrackingInfo>(
+  const [activeOrder] = useState<OrderTrackingInfo>(
     initialOrder || {
       orderId: 'MED-ORD-8821',
       date: '25 Feb 2026',

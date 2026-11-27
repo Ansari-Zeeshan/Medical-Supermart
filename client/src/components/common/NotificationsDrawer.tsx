@@ -117,7 +117,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({
 
   if (!isRendered) return null;
 
-  const renderIcon = (type: NotificationItem['type'], severity: NotificationItem['severity']) => {
+  const renderIcon = (type: NotificationItem['type'], _severity: NotificationItem['severity']) => {
     switch (type) {
       case 'low_stock':
         return <AlertTriangle className="w-4 h-4 text-[#F59E0B]" />;

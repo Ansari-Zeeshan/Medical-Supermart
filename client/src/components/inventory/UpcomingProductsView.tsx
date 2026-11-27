@@ -8,15 +8,12 @@ import {
   TrendingUp,
   Eye,
   Bell,
-  Filter,
   CheckCircle2,
   Calendar,
   Package,
   Layers,
-  ArrowRight,
   List,
-  LayoutGrid,
-  UserPlus
+  LayoutGrid
 } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { Product, Category, Supplier } from '../../types/index.js';

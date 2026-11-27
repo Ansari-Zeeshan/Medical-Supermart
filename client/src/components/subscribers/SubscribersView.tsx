@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { Repeat, Plus, Check, ShieldCheck, Calendar, Sparkles, User, RefreshCw, XCircle } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { Subscriber, SubscriptionPlan } from '../../types/index.js';
 
@@ -8,7 +8,7 @@ export const SubscribersView: React.FC = () => {
   const [subscribers, setSubscribers] = useState<Subscriber[]>([]);
   const [plans, setPlans] = useState<SubscriptionPlan[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeCount, setActiveCount] = useState(0);
+  const [, setActiveCount] = useState(0);
   const [mrr, setMrr] = useState(0);
   const plansRef = useRef<HTMLDivElement>(null);
   const tableRef = useRef<HTMLTableSectionElement>(null);

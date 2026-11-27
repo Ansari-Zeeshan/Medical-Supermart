@@ -1,6 +1,6 @@
 import React from 'react';
 import { Modal } from './Modal.js';
-import { Printer, Download, CheckCircle, Share2, ShieldCheck } from 'lucide-react';
+import { Printer, Download, CheckCircle, ShieldCheck } from 'lucide-react';
 import { SaleInvoice, StoreSettings } from '../../types/index.js';
 import { Button } from './Button.js';
 

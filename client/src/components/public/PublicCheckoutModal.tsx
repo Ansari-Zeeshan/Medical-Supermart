@@ -1,17 +1,14 @@
 import React, { useState } from 'react';
 import {
   ShieldCheck,
-  MapPin,
   FileUp,
   CreditCard,
   Truck,
-  CheckCircle2,
   Clock,
   QrCode,
   ArrowRight,
   AlertTriangle,
   Receipt,
-  FileCheck,
   Maximize2,
   Bookmark,
   Coins,
@@ -67,7 +64,7 @@ export const PublicCheckoutModal: React.FC<PublicCheckoutModalProps> = ({
   const [newName, setNewName] = useState(customerUser?.name || 'Aarav Mehta');
   const [newPhone, setNewPhone] = useState(customerUser?.phone || '+91 98200 44556');
   const [newStreet, setNewStreet] = useState('');
-  const [newArea, setNewArea] = useState('');
+  const [newArea] = useState('');
   const [newPincode, setNewPincode] = useState('400018');
 
   // Delivery slot selection

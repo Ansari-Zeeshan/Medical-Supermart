@@ -5,7 +5,7 @@ const router = Router();
 
 // GET all sales with date filtering and search
 router.get('/', (req, res) => {
-  const { dateRange, customer, paymentMethod, status, search, page = '1', limit = '30' } = req.query;
+  const { dateRange, paymentMethod, status, search, page = '1', limit = '30' } = req.query;
   let sales = db.getSales();
   const now = new Date();
 

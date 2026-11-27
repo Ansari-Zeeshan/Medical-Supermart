@@ -7,8 +7,6 @@ router.get('/summary', (req, res) => {
   const sales = db.getSales();
   const products = db.getProducts();
   const returns = db.getReturns();
-  const customers = db.getCustomers();
-  const suppliers = db.getSuppliers();
 
   const totalGrossRevenue = sales.reduce((acc, s) => acc + s.subtotal, 0);
   const totalItemDiscounts = sales.reduce((acc, s) => acc + (s.itemDiscounts || 0), 0);

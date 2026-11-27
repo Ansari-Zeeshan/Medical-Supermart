@@ -4,10 +4,8 @@ import {
   CheckCircle2,
   Phone,
   Mail,
-  MapPin,
   Clock,
   MessageCircle,
-  ShieldCheck,
   Loader2
 } from 'lucide-react';
 import { Modal } from '../common/Modal.js';

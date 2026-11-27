@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { UserCircle, ShoppingBag, Repeat, Receipt, Award, MapPin, Phone, Mail, Clock, CheckCircle2, ChevronRight, Eye, Sparkles } from 'lucide-react';
+import { UserCircle, Repeat, Award, CheckCircle2, Eye, Sparkles } from 'lucide-react';
 import { gsap } from 'gsap';
 import { api } from '../../services/api.js';
 import { Customer, SaleInvoice, Subscriber } from '../../types/index.js';

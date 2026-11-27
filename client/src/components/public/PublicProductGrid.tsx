@@ -3,13 +3,7 @@ import {
   ShoppingBag,
   Plus,
   Minus,
-  Sparkles,
-  SlidersHorizontal,
-  Search,
-  CheckCircle2,
-  AlertCircle,
-  Eye,
-  Filter
+  Eye
 } from 'lucide-react';
 import { Product } from '../../types/index.js';
 import { PublicCartItem } from './types.js';
@@ -29,7 +23,6 @@ interface PublicProductGridProps {
 
 export const PublicProductGrid: React.FC<PublicProductGridProps> = ({
   products,
-  categories,
   cartItems,
   onAddToCart,
   onUpdateCartQty,

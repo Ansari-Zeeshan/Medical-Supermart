@@ -1,13 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { Plus, FolderTree, Package, Edit2, Trash2 } from 'lucide-react';
+import { Plus, FolderTree, Edit2, Trash2 } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { Category } from '../../types/index.js';
 import { Modal, Button, ConfirmDialog } from '../common/index.js';
 
 export const CategoriesView: React.FC = () => {
   const [categories, setCategories] = useState<Category[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<Category | null>(null);
   const [name, setName] = useState('');

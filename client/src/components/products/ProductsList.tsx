@@ -1,15 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Search,
   Plus,
   Eye,
   Edit2,
   Trash2,
   Package,
-  ChevronLeft,
-  ChevronRight,
-  ShieldCheck,
-  Sparkles,
   List,
   LayoutGrid
 } from 'lucide-react';
@@ -37,9 +32,7 @@ interface ProductsListProps {
 
 export const ProductsList: React.FC<ProductsListProps> = ({
   onOpenAddProduct,
-  onEditProduct,
-  onViewProduct,
-  onAddToCart
+  onViewProduct
 }) => {
   const [viewMode, setViewMode] = useState<'list' | 'catalog'>('list');
   const [products, setProducts] = useState<Product[]>([]);
@@ -50,7 +43,7 @@ export const ProductsList: React.FC<ProductsListProps> = ({
   const debouncedSearch = useDebouncedValue(search, 100);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedStatus, setSelectedStatus] = useState('All');
-  const [selectedPrescription, setSelectedPrescription] = useState('All');
+  const [selectedPrescription] = useState('All');
   const [sortBy, setSortBy] = useState('name_asc');
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);

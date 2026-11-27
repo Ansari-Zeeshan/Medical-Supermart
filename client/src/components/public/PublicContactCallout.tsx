@@ -1,11 +1,7 @@
 import React from 'react';
 import {
-  MessageSquare,
-  PhoneCall,
   ArrowRight,
   Clock,
-  Sparkles,
-  ShieldCheck,
   MessageCircle
 } from 'lucide-react';
 

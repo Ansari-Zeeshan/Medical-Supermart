@@ -10,10 +10,8 @@ import {
   CheckCircle2,
   AlertCircle,
   ExternalLink,
-  Sparkles,
   Paperclip,
-  Loader2,
-  FileText
+  Loader2
 } from 'lucide-react';
 import { SelectDropdown } from '../common/SelectDropdown.js';
 import { PageBanner } from '../common/PageBanner.js';

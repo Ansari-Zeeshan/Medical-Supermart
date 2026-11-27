@@ -3,24 +3,12 @@ import {
   Download,
   Printer,
   ShieldCheck,
-  CreditCard,
-  Banknote,
-  Smartphone,
-  Split,
   FileSpreadsheet,
-  Receipt,
   FileCheck,
   Building2,
   Calendar,
   ArrowUpRight,
-  ArrowDownRight,
-  Clock,
-  Package,
-  Layers,
-  Sparkles,
-  TrendingUp,
-  AlertTriangle,
-  RotateCcw
+  ArrowDownRight
 } from 'lucide-react';
 import { gsap } from 'gsap';
 import { api } from '../../services/api.js';
@@ -78,7 +66,6 @@ const WeeklyDualBarChart: React.FC<WeeklyDualBarChartProps> = ({
 
   const width = 720;
   const height = 260;
-  const chartHeight = 210;
   const topPad = 16;
   const bottomPad = 232;
   const leftPad = 48;
@@ -571,7 +558,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialTab = 'revenue'
     );
   }
 
-  const { revenue, categoryReport, topProfitProducts, inventory, paymentBreakdown } = data;
+  const { revenue, categoryReport, topProfitProducts, inventory } = data;
 
   // Operating Expenses (OPEX) Estimation
   const monthlyRent = 45000;

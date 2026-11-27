@@ -1,7 +1,7 @@
 import React from 'react';
 import { Modal } from '../common/Modal.js';
 import { Product } from '../../types/index.js';
-import { Package, ShieldAlert, Clock, IndianRupee, Tag, CheckCircle2, AlertTriangle, Layers, Calendar } from 'lucide-react';
+import { Layers } from 'lucide-react';
 
 interface ProductDetailsModalProps {
   isOpen: boolean;

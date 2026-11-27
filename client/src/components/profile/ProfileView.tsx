@@ -1,14 +1,10 @@
 import React, { useState } from 'react';
 import {
-  User as UserIcon,
   Mail,
   Phone,
   Shield,
-  Key,
-  Smartphone,
   Building,
   CheckCircle2,
-  Calendar,
   Lock,
   LogOut,
   Edit3,
@@ -19,11 +15,9 @@ import {
   Laptop,
   Tablet,
   Check,
-  RefreshCw,
   QrCode,
   Copy,
   X,
-  KeyRound,
   ShieldCheck,
   Loader2,
   Info
@@ -39,7 +33,7 @@ interface ProfileViewProps {
   onNavigateTab?: (tab: any) => void;
 }
 
-export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout, onNavigateTab }) => {
+export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
   const { user, updateUser, logout } = useAuth();
   const [activeTab, setActiveTab] = useState<'personal' | 'license' | 'security' | 'preferences'>('personal');
   const [isEditing, setIsEditing] = useState(false);
@@ -53,7 +47,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout, onNavigateTa
   const [branchName, setBranchName] = useState(user?.branchName || 'Mediseba Flagship — Mumbai Central');
   const [address, setAddress] = useState(user?.address || 'Flat 402, Sea Green Heights, Worli Sea Face, Mumbai 400018');
   const [bio, setBio] = useState(user?.bio || 'Registered Chief Pharmacist & Store Owner with 14+ years of clinical pharmaceutical dispensing experience.');
-  const [licenseNumber, setLicenseNumber] = useState(user?.licenseNumber || 'PCI-MH-2018-8841');
+  const [licenseNumber] = useState(user?.licenseNumber || 'PCI-MH-2018-8841');
 
   // Security Form
   const [currentPassword, setCurrentPassword] = useState('');

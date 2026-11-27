@@ -4,12 +4,9 @@ import { api } from '../../services/api.js';
 import { Button, SelectDropdown, SideDrawer } from '../common/index.js';
 import {
   Package,
-  Sparkles,
-  ShieldCheck,
   Tag,
   Layers,
   IndianRupee,
-  Calendar,
   AlertCircle,
   CheckCircle2
 } from 'lucide-react';
@@ -28,8 +25,7 @@ export const ProductEditDrawer: React.FC<ProductEditDrawerProps> = ({
   onClose,
   product,
   onSaved,
-  categories,
-  suppliers
+  categories
 }) => {
   const [formData, setFormData] = useState<Partial<Product>>({});
   const [saving, setSaving] = useState(false);

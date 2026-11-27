@@ -5,15 +5,9 @@ import {
   ShoppingBag,
   ShieldCheck,
   CheckCircle2,
-  AlertTriangle,
   Truck,
-  RotateCcw,
   Sparkles,
-  Award,
   Check,
-  Layers,
-  Sparkle,
-  Tag,
   Package,
   Bookmark
 } from 'lucide-react';

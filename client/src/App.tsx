@@ -28,7 +28,6 @@ import { StaffView } from './components/staff/StaffView.js';
 import { SettingsView } from './components/settings/SettingsView.js';
 import { CmsManagementView } from './components/cms/CmsManagementView.js';
 import { HelpSupportView } from './components/help/HelpSupportView.js';
-import { CustomerPortalView } from './components/customerPortal/CustomerPortalView.js';
 import { PublicStorefront } from './components/public/PublicStorefront.js';
 import { LoginView } from './components/auth/LoginView.js';
 import { ProfileView } from './components/profile/ProfileView.js';
@@ -280,7 +279,7 @@ export function App() {
             onOpenAddProduct={handleOpenAddProduct}
             onEditProduct={handleOpenEditProduct}
             onViewProduct={handleOpenViewProduct}
-            onAddToCart={(p) => {
+            onAddToCart={() => {
               setCurrentTab('pos');
             }}
           />
@@ -493,7 +492,7 @@ export function App() {
         isOpen={isProductDetailsOpen}
         onClose={() => setIsProductDetailsOpen(false)}
         product={productToView}
-        onAddToCart={(p) => {
+        onAddToCart={() => {
           navigateToTab('pos');
         }}
         onEdit={handleOpenEditProduct}

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   X,
   Plus,
@@ -7,15 +7,12 @@ import {
   ShoppingBag,
   ArrowRight,
   ShieldAlert,
-  Sparkles,
-  Tag,
-  Check,
   Truck,
   ShieldCheck,
   Lock,
   Bookmark
 } from 'lucide-react';
-import { PublicCartItem, calculateEarnedPoints } from './types.js';
+import { PublicCartItem } from './types.js';
 
 interface PublicCartDrawerProps {
   isOpen: boolean;
@@ -45,17 +42,9 @@ export const PublicCartDrawer: React.FC<PublicCartDrawerProps> = ({
   onMoveToCart,
   onRemoveSavedItem,
   onProceedToCheckout,
-  onOpenCheckoutModal,
-  appliedCoupon,
-  onApplyCoupon,
-  onRemoveCoupon
+  appliedCoupon
 }) => {
-  const [couponInput, setCouponInput] = useState('');
-  const [couponError, setCouponError] = useState<string | null>(null);
-
   const subtotal = cartItems.reduce((sum, item) => sum + (item.price * item.quantity), 0);
-  const mrpTotal = cartItems.reduce((sum, item) => sum + (item.mrp * item.quantity), 0);
-  const mrpSavings = Math.max(0, mrpTotal - subtotal);
   
   // Coupon calculation
   let couponDiscount = 0;
@@ -69,22 +58,8 @@ export const PublicCartDrawer: React.FC<PublicCartDrawerProps> = ({
 
   const freeDeliveryThreshold = 499;
   const isFreeDelivery = subtotal >= freeDeliveryThreshold || appliedCoupon === 'FREESHIP';
-  const deliveryFee = isFreeDelivery || subtotal === 0 ? 0 : 49;
-  const grandTotal = Math.max(0, subtotal - couponDiscount + deliveryFee);
   const progressPercent = Math.min(100, Math.round((subtotal / freeDeliveryThreshold) * 100));
   const hasRxItem = cartItems.some(i => i.requiresPrescription);
-
-  const handleApplyCoupon = (e: React.FormEvent) => {
-    e.preventDefault();
-    setCouponError(null);
-    const code = couponInput.trim().toUpperCase();
-    if (code === 'MEDI15' || code === 'FREESHIP' || code === 'WELLNESS10') {
-      onApplyCoupon(code);
-      setCouponInput('');
-    } else {
-      setCouponError('Invalid code. Use MEDI15 for 15% off or FREESHIP.');
-    }
-  };
 
   return (
     <div

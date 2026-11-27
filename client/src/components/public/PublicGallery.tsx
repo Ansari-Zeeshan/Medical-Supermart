@@ -4,15 +4,8 @@ import {
   Camera,
   MapPin,
   Calendar,
-  Sparkles,
   Maximize2,
-  ChevronRight,
-  Filter,
-  CheckCircle2,
-  Award,
-  Heart,
-  Store,
-  ExternalLink
+  ChevronRight
 } from 'lucide-react';
 import { GalleryItem } from './types.js';
 import { Modal } from '../common/Modal.js';

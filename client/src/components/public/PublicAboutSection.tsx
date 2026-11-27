@@ -2,17 +2,12 @@ import React from 'react';
 import {
   ShieldCheck,
   Award,
-  HeartPulse,
   Truck,
   Users,
   CheckCircle2,
-  Clock,
   ArrowRight,
   PhoneCall,
   Sparkles,
-  Building2,
-  BadgeCheck,
-  Star,
   Quote
 } from 'lucide-react';
 

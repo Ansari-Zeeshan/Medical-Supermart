@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { Truck, Plus, Search, Phone, Mail, MapPin, Building, Star } from 'lucide-react';
+import { Truck, Plus, Phone, Mail, MapPin, Building, Star } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { Supplier } from '../../types/index.js';
 import { Modal } from '../common/Modal.js';
@@ -10,7 +10,7 @@ export const SuppliersView: React.FC = () => {
   const [suppliers, setSuppliers] = useState<Supplier[]>([]);
   const [search, setSearch] = useState('');
   const debouncedSearch = useDebouncedValue(search, 100);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [name, setName] = useState('');
   const [company, setCompany] = useState('');
@@ -19,7 +19,7 @@ export const SuppliersView: React.FC = () => {
   const [address, setAddress] = useState('');
   const [gstNumber, setGstNumber] = useState('');
   const [contactPerson, setContactPerson] = useState('');
-  const [paymentTerms, setPaymentTerms] = useState('Net 30');
+  const [paymentTerms] = useState('Net 30');
   const cardsRef = useRef<HTMLDivElement>(null);
   const hasAnimatedRef = useRef(false);
 

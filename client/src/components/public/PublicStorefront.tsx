@@ -5,10 +5,7 @@ import {
   CustomerProfile,
   OrderTrackingInfo
 } from './types.js';
-import { DEMO_SAVED_ADDRESSES } from './publicData.js';
 import { PublicHeader } from './PublicHeader.js';
-import { PublicHero } from './PublicHero.js';
-import { PublicProductGrid } from './PublicProductGrid.js';
 import { ProductDetailModal } from './ProductDetailModal.js';
 import { PublicCartDrawer } from './PublicCartDrawer.js';
 import { PublicCheckout } from './PublicCheckout.js';
@@ -20,11 +17,7 @@ import { PublicGallery } from './PublicGallery.js';
 import { PublicFaq } from './PublicFaq.js';
 import { PublicLegal } from './PublicLegal.js';
 import { PublicChatbot } from './PublicChatbot.js';
-import { PublicSubscribe } from './PublicSubscribe.js';
 import { PublicFooter } from './PublicFooter.js';
-import { PublicFlashDeals } from './PublicFlashDeals.js';
-import { PublicAboutSection } from './PublicAboutSection.js';
-import { PublicContactCallout } from './PublicContactCallout.js';
 import { PublicContactModal } from './PublicContactModal.js';
 import { PublicCheckoutModal } from './PublicCheckoutModal.js';
 import { PublicHomeView } from './PublicHomeView.js';
@@ -51,7 +44,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
   const [currentTab, setCurrentTab] = useState<PublicNavKey>(initialTab);
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
 
   const INACTIVITY_LIMIT_MS = 60 * 60 * 1000; // 1 hour
   const CUSTOMER_ACTIVITY_KEY = 'mediseba_customer_last_activity';
@@ -661,7 +654,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
               onMoveToCart={handleMoveToCart}
               onRemoveSavedItem={handleRemoveSavedItem}
               onUpdateProfile={updated => setCustomerUser(prev => prev ? { ...prev, ...updated } : null)}
-              onTrackOrder={orderId => {
+              onTrackOrder={() => {
                 setCurrentTab('track_order');
               }}
             />

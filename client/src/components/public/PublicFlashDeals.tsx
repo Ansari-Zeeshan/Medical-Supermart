@@ -1,16 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Sparkles,
   Zap,
   Clock,
   Star,
   Plus,
   Minus,
-  Check,
   Heart,
-  ArrowRight,
-  ShieldCheck,
-  ShoppingBag
+  ArrowRight
 } from 'lucide-react';
 import { PublicCartItem } from './types.js';
 
@@ -41,8 +37,7 @@ export const PublicFlashDeals: React.FC<PublicFlashDealsProps> = ({
   onAddToCart,
   onUpdateCartQty,
   cartItems,
-  onExploreProducts,
-  onSelectCategory
+  onExploreProducts
 }) => {
   // Flash sale countdown timer simulation (4h 28m 15s)
   const [timeLeft, setTimeLeft] = useState({ hours: 4, minutes: 28, seconds: 15 });

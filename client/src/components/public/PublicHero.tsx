@@ -4,16 +4,10 @@ import {
   Truck,
   ShieldCheck,
   FileUp,
-  Percent,
   ArrowRight,
   HeartPulse,
   BadgeCheck,
-  Star,
-  MapPin,
-  Search,
-  CheckCircle2,
-  ChevronDown,
-  ShoppingBag
+  Star
 } from 'lucide-react';
 
 interface PublicHeroProps {
@@ -29,11 +23,7 @@ interface PublicHeroProps {
 export const PublicHero: React.FC<PublicHeroProps> = ({
   onUploadRxClick,
   onExploreProducts,
-  onSelectCategory,
-  searchQuery = '',
-  onSearchChange,
-  onOpenCart,
-  cartCount = 0
+  onSelectCategory
 }) => {
   const categoriesList = [
     { label: 'Vitamins', sub: 'Daily nutrition', key: 'Vitamins', icon: '💊', color: 'from-amber-500/20 to-amber-500/5 text-amber-500' },

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { FileText, Plus, Truck, CheckCircle2, Clock, Eye, AlertCircle } from 'lucide-react';
+import { FileText, Plus, CheckCircle2 } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { PurchaseOrder } from '../../types/index.js';
 import { CreatePoModal } from './CreatePoModal.js';

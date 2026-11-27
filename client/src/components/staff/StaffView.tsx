@@ -7,20 +7,9 @@ import {
   Check,
   Trash2,
   History,
-  AlertCircle,
-  Eye,
-  Lock,
-  Mail,
-  Phone,
   Sparkles,
   CheckCircle2,
-  XCircle,
-  Shield,
-  Layers,
-  ArrowRight,
-  Info,
-  ChevronDown,
-  ChevronUp
+  XCircle
 } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { User, AuditLog } from '../../types/index.js';
@@ -296,7 +285,7 @@ export const StaffView: React.FC<StaffViewProps> = ({ initialTab = 'team' }) => 
     setExpandedRoleIds([]);
   };
 
-  const [loading, setLoading] = useState(true);
+  const [, setLoading] = useState(true);
   const [isInviteOpen, setIsInviteOpen] = useState(false);
   const hasAnimatedRef = useRef(false);
   const containerRef = useRef<HTMLDivElement>(null);

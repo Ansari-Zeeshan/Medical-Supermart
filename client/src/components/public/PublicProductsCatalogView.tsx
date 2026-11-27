@@ -1,33 +1,21 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import gsap from 'gsap';
 import {
-  Filter,
   SlidersHorizontal,
-  Sparkles,
   ShoppingBag,
   Plus,
   Minus,
-  Check,
-  ShieldAlert,
-  ArrowRight,
-  Eye,
-  Star,
   CheckCircle2,
   Loader2,
   X,
   RotateCcw,
-  CheckSquare,
-  Square,
   ChevronRight,
-  Pill,
-  Tag,
   ShieldCheck,
   Zap,
-  TrendingUp,
   PackageCheck,
   Bookmark
 } from 'lucide-react';
-import { Product, ProductVariant } from '../../types/index.js';
+import { Product } from '../../types/index.js';
 import { PublicCartItem, getEffectiveVariants } from './types.js';
 import { SearchInput } from '../common/SearchInput.js';
 import { SelectDropdown } from '../common/SelectDropdown.js';
@@ -49,7 +37,6 @@ interface PublicProductsCatalogViewProps {
 
 export const PublicProductsCatalogView: React.FC<PublicProductsCatalogViewProps> = ({
   products,
-  categories,
   cartItems,
   savedForLaterItems = [],
   initialCategory = 'All',

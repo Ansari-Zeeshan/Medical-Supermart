@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShieldCheck, FileText, Lock, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { PageBanner } from '../common/PageBanner.js';
 
 interface PublicLegalProps {

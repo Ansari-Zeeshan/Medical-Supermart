@@ -1,19 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Users,
   Plus,
-  Search,
-  Eye,
-  Award,
-  Phone,
-  Mail,
-  MapPin,
-  Receipt,
   Download,
-  ChevronRight,
-  ChevronDown,
-  Bell,
-  Sparkles
+  ChevronRight
 } from 'lucide-react';
 import { gsap } from 'gsap';
 import { api } from '../../services/api.js';
@@ -27,8 +16,7 @@ interface CustomersViewProps {
 }
 
 export const CustomersView: React.FC<CustomersViewProps> = ({
-  onOpenAddCustomer,
-  onSelectCustomerToBill
+  onOpenAddCustomer
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const tableBodyRef = useRef<HTMLTableSectionElement>(null);

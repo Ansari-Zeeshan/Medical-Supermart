@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  MapPin,
   FileUp,
   CreditCard,
   Truck,
@@ -37,7 +36,6 @@ import {
 import { DEMO_SAVED_ADDRESSES } from './publicData.js';
 import { api } from '../../services/api.js';
 import { openRazorpayCheckout } from '../../services/razorpay.js';
-import { SelectDropdown } from '../common/SelectDropdown.js';
 import { PageBanner } from '../common/PageBanner.js';
 import { Modal } from '../common/Modal.js';
 import { AddressMapPickerModal } from './AddressMapPickerModal.js';
@@ -74,14 +72,6 @@ export const PublicCheckout: React.FC<PublicCheckoutProps> = ({
   );
   const [selectedAddressId, setSelectedAddressId] = useState<string>(addresses[0]?.id || 'addr-1');
   const [showNewAddressForm, setShowNewAddressForm] = useState(false);
-
-  // New address form state
-  const [newType, setNewType] = useState<'Home' | 'Work' | 'Parents'>('Home');
-  const [newName, setNewName] = useState(customerUser?.name || 'Aarav Mehta');
-  const [newPhone, setNewPhone] = useState(customerUser?.phone || '+91 98200 44556');
-  const [newStreet, setNewStreet] = useState('');
-  const [newArea, setNewArea] = useState('');
-  const [newPincode, setNewPincode] = useState('400018');
 
   // Delivery slot selection
   const [deliverySlot, setDeliverySlot] = useState<'express' | 'standard' | 'evening'>('express');
@@ -182,26 +172,6 @@ export const PublicCheckout: React.FC<PublicCheckoutProps> = ({
   const pointsEarned = calculateEarnedPoints(grandTotal);
 
   const selectedAddress = addresses.find(a => a.id === selectedAddressId) || addresses[0];
-
-  const handleAddNewAddress = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newStreet || !newArea || !newPincode) return;
-    const newAddr: CustomerAddress = {
-      id: `addr-${Date.now()}`,
-      type: newType,
-      name: newName,
-      phone: newPhone,
-      street: newStreet,
-      area: newArea,
-      city: 'Mumbai',
-      state: 'Maharashtra',
-      pincode: newPincode,
-      isDefault: false
-    };
-    setAddresses([...addresses, newAddr]);
-    setSelectedAddressId(newAddr.id);
-    setShowNewAddressForm(false);
-  };
 
   const handlePrescriptionSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

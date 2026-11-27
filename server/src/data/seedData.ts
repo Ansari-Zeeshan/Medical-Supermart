@@ -1,4 +1,4 @@
-import { Category, Product, Customer, Supplier, SubscriptionPlan, Subscriber, SaleInvoice, User, StoreSettings, NotificationItem } from '../types/index.js';
+import { Category, Supplier, SubscriptionPlan, User, StoreSettings, NotificationItem } from '../types/index.js';
 
 export const initialCategories: Category[] = [
   { id: 'cat-1', name: 'Prescription Medicines', slug: 'prescription-medicines', description: 'Schedule H & Rx medications requiring valid doctor prescription', icon: 'Pill', color: '#7866F5', productCount: 18 },

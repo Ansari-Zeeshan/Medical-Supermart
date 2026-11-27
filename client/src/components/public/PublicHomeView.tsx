@@ -2,26 +2,15 @@ import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import {
   Sparkles,
-  Truck,
-  ShieldCheck,
   FileUp,
-  Percent,
   ArrowRight,
-  HeartPulse,
-  BadgeCheck,
   Star,
-  MapPin,
-  Search,
-  CheckCircle2,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ShoppingBag,
   Plus,
   Minus,
-  Heart,
-  Zap,
-  Clock
+  Zap
 } from 'lucide-react';
 import { Product } from '../../types/index.js';
 import { PublicCartItem } from './types.js';

@@ -8,7 +8,6 @@ router.get('/', (req, res) => {
   const sales = db.getSales();
   const customers = db.getCustomers();
   const subscribers = db.getSubscribers();
-  const categories = db.getCategories();
 
   // Calculate Metrics
   const totalRevenue = sales.reduce((acc, s) => acc + s.grandTotal, 0);

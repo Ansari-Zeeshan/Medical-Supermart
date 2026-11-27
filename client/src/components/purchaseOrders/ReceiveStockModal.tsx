@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Modal } from '../common/Modal.js';
 import { PurchaseOrder } from '../../types/index.js';
 import { api } from '../../services/api.js';
-import { CheckCircle2, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import { Button } from '../common/index.js';
 
 interface ReceiveStockModalProps {

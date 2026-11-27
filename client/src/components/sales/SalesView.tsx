@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Eye, RotateCcw, Receipt, Download } from 'lucide-react';
+import { RotateCcw, Receipt, Download } from 'lucide-react';
 import { api } from '../../services/api.js';
 import { SaleInvoice } from '../../types/index.js';
 import { Button, SearchInput, useDebouncedValue, SelectDropdown, DataTable, Tooltip, ColumnDef } from '../common/index.js';

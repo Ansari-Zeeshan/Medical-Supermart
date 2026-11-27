@@ -1,17 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  Save,
   CheckCircle2,
-  Shield,
   Store,
-  Receipt,
-  Layers,
   Sun,
   Moon,
-  Lock,
   KeyRound,
-  Smartphone,
-  Bell,
   Eye,
   EyeOff,
   Copy,
@@ -22,16 +15,13 @@ import {
   AlertTriangle,
   TrendingUp,
   Percent,
-  Sliders,
   Volume2,
-  FileText,
   ShieldCheck,
   QrCode,
   Download,
   Trash2,
   Info,
   X,
-  Loader2,
   Tag,
   Plus,
   Zap
@@ -42,7 +32,6 @@ import { StoreSettings, User } from '../../types/index.js';
 import { useTheme } from '../../context/ThemeContext.js';
 import { useAuth } from '../../context/AuthContext.js';
 import { Button } from '../common/Button.js';
-import { Tooltip } from '../common/Tooltip.js';
 import { SegmentTabs } from '../common/SegmentTabs.js';
 import { validatePasswordStrength } from '../../utils/passwordPolicy.js';
 import { StoreOffer, getStoreOffers, saveStoreOffers } from '../public/offersStore.js';
@@ -319,23 +308,6 @@ export const SettingsView: React.FC = () => {
       setTwoFactorSaving(false);
     }
   };
-
-  // Password strength calculation
-  const getPasswordStrength = (pwd: string) => {
-    if (!pwd) return { label: 'None', score: 0, color: 'bg-gray-400' };
-    let score = 0;
-    if (pwd.length >= 8) score += 25;
-    if (/[A-Z]/.test(pwd)) score += 25;
-    if (/[0-9]/.test(pwd)) score += 25;
-    if (/[^A-Za-z0-9]/.test(pwd)) score += 25;
-
-    if (score <= 25) return { label: 'Weak', score, color: 'bg-rose-500' };
-    if (score <= 50) return { label: 'Fair', score, color: 'bg-amber-500' };
-    if (score <= 75) return { label: 'Good', score, color: 'bg-emerald-500' };
-    return { label: 'Excellent', score, color: 'bg-emerald-600' };
-  };
-
-  const pwdStrength = getPasswordStrength(newPassword);
 
   const backupCodes = [
     '8921-4401', '5512-9832', '2940-1084', '7734-6291',

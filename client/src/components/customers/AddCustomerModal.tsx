@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { User, Phone, Mail, MapPin, HeartPulse, ShieldAlert, Sparkles } from 'lucide-react';
+import { User, HeartPulse, ShieldAlert, Sparkles } from 'lucide-react';
 import { Modal } from '../common/Modal.js';
 import { Button } from '../common/index.js';
 import { api } from '../../services/api.js';
@@ -19,8 +19,8 @@ export const AddCustomerModal: React.FC<AddCustomerModalProps> = ({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [street, setStreet] = useState('');
-  const [city, setCity] = useState('Mumbai');
-  const [state, setState] = useState('Maharashtra');
+  const [city] = useState('Mumbai');
+  const [state] = useState('Maharashtra');
   const [pincode, setPincode] = useState('400053');
   const [medicalConditions, setMedicalConditions] = useState('');
   const [allergies, setAllergies] = useState('');

@@ -3,11 +3,8 @@ import {
   MessageCircle,
   X,
   Send,
-  Sparkles,
   Bot,
-  User,
   ShieldAlert,
-  ArrowRight,
   ExternalLink
 } from 'lucide-react';
 

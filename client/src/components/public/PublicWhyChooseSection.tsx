@@ -8,7 +8,6 @@ import {
   HeartHandshake,
   Users,
   CheckCircle2,
-  Sparkles,
   ArrowRight
 } from 'lucide-react';
 import { AnimatedCounter } from '../common/AnimatedCounter.js';
@@ -19,8 +18,7 @@ interface PublicWhyChooseSectionProps {
 }
 
 export const PublicWhyChooseSection: React.FC<PublicWhyChooseSectionProps> = ({
-  onLearnMore,
-  onExploreProducts
+  onLearnMore
 }) => {
   const pillars = [
     {
@@ -97,7 +95,7 @@ export const PublicWhyChooseSection: React.FC<PublicWhyChooseSectionProps> = ({
 
       {/* 6 Feature Advantage Cards (Adapted from hirelabour.netlify.app reference) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {pillars.map((pillar, idx) => {
+        {pillars.map((pillar) => {
           const Icon = pillar.icon;
           return (
             <div

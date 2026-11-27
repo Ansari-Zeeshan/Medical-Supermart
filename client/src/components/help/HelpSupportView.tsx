@@ -6,27 +6,10 @@ import {
   MessageSquare,
   Mail,
   Phone,
-  ChevronDown,
-  CheckCircle2,
-  ShieldCheck,
-  Zap,
-  FileText,
-  Command,
   ArrowUpRight,
-  Check,
-  AlertCircle,
   Activity,
-  Layers,
-  ShoppingCart,
-  BarChart3,
-  Users,
-  Lock,
-  ExternalLink,
-  Copy,
   RotateCcw,
-  ArrowRight,
-  Clock,
-  ShieldAlert
+  ArrowRight
 } from 'lucide-react';
 import { Button, Accordion, AccordionItemData } from '../common/index.js';
 
@@ -174,7 +157,6 @@ interface HelpSupportViewProps {
 export const HelpSupportView: React.FC<HelpSupportViewProps> = ({ onNavigateTab }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
-  const [expandedFaqId, setExpandedFaqId] = useState<string | null>('ret-1');
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [chatToast, setChatToast] = useState(false);
 
@@ -246,10 +228,6 @@ export const HelpSupportView: React.FC<HelpSupportViewProps> = ({ onNavigateTab 
       </div>
     )
   }));
-
-  const toggleFaq = (id: string) => {
-    setExpandedFaqId(prev => (prev === id ? null : id));
-  };
 
   const handleCopy = (text: string, key: string) => {
     navigator.clipboard.writeText(text);

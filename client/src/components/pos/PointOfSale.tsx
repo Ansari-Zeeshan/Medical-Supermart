@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import {
-  Search,
   ShoppingCart,
-  Trash2,
   Plus,
   Minus,
   QrCode,
@@ -11,15 +9,9 @@ import {
   Banknote,
   Split,
   Printer,
-  Save,
-  CheckCircle,
   AlertTriangle,
   User,
-  ShieldCheck,
-  Tag,
-  ArrowRight,
   RotateCcw,
-  Sparkles,
   Barcode,
   Package
 } from 'lucide-react';
@@ -52,7 +44,6 @@ export const PointOfSale: React.FC<PointOfSaleProps> = ({
   // Customer State
   const [customers, setCustomers] = useState<Customer[]>([]);
   const [selectedCustomerId, setSelectedCustomerId] = useState<string>('walk-in');
-  const [customerSearch, setCustomerSearch] = useState('');
 
   // Payment State
   const [paymentMethod, setPaymentMethod] = useState<'Cash' | 'UPI' | 'Card' | 'Split' | null>(null);
@@ -394,7 +385,6 @@ export const PointOfSale: React.FC<PointOfSaleProps> = ({
             <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3">
               {filteredProducts.map(product => {
                 const isOutOfStock = product.stock <= 0;
-                const isExpiring = product.expiryDate && new Date(product.expiryDate) < new Date(Date.now() + 60 * 24 * 60 * 60 * 1000);
 
                 return (
                   <div

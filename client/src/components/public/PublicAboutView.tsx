@@ -1,22 +1,14 @@
 import React from 'react';
 import {
   ShieldCheck,
-  Award,
   HeartPulse,
   Truck,
   Users,
   CheckCircle2,
-  Clock,
-  ArrowRight,
   PhoneCall,
   Sparkles,
   Building2,
-  BadgeCheck,
-  Star,
-  Quote,
-  MapPin,
-  Mail,
-  Phone
+  BadgeCheck
 } from 'lucide-react';
 import { AnimatedCounter } from '../common/AnimatedCounter.js';
 import { PageBanner } from '../common/PageBanner.js';
