@@ -1,0 +1,195 @@
+name: DevSecOps CI/CD Pipeline (Tests, SAST, Sonar, DAST & Deploy Gate)
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  security-events: write
+  actions: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # 1. Code Quality, Typecheck, Build & Automated Tests
+  # ---------------------------------------------------------------------------
+  quality-and-tests:
+    name: Lint, Build & Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: |
+            client/package-lock.json
+            server/package-lock.json
+
+      - name: Install client dependencies
+        working-directory: client
+        run: npm ci
+
+      - name: Lint frontend (oxlint)
+        working-directory: client
+        run: npm run lint
+
+      - name: Typecheck & build frontend (Vite)
+        working-directory: client
+        run: npm run build
+
+      - name: Install server dependencies
+        working-directory: server
+        run: npm ci
+
+      - name: Run backend compliance & business logic tests
+        working-directory: server
+        run: npm test
+
+      - name: Upload built client artifact for DAST
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-dist
+          path: client/dist
+          retention-days: 1
+
+  # ---------------------------------------------------------------------------
+  # 2. Vulnerability Scan (SCA), Secret Scan, SAST (CodeQL) & Sonar Quality Gate
+  # ---------------------------------------------------------------------------
+  vulnerability-and-sast:
+    name: SCA, Secret Scan, SAST & SonarQube
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository (full history for Sonar & Gitleaks)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Dependency Vulnerability Audit — Client (High/Critical)
+        working-directory: client
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Dependency Vulnerability Audit — Server (High/Critical)
+        working-directory: server
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Secret Scanning (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Initialize CodeQL (SAST for JS/TS)
+        uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+          queries: security-extended,security-and-quality
+
+      - name: Perform CodeQL SAST Analysis
+        uses: github/codeql-action/analyze@v3
+        with:
+          category: '/language:javascript-typescript'
+
+      - name: SonarCloud / SonarQube Scan & Quality Gate
+        if: ${{ secrets.SONAR_TOKEN != '' }}
+        uses: SonarSource/sonarqube-scan-action@v4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL || 'https://sonarcloud.io' }}
+
+  # ---------------------------------------------------------------------------
+  # 3. DAST (Dynamic Application Security Testing with OWASP ZAP)
+  # ---------------------------------------------------------------------------
+  dast-security-scan:
+    name: DAST Security Scan (OWASP ZAP)
+    needs: [quality-and-tests]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download built client artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: client-dist
+          path: client/dist
+
+      - name: Install production dependencies for DAST runtime
+        run: |
+          cd client && npm ci
+          cd ../server && npm ci --omit=dev
+
+      - name: Start backend & frontend preview for DAST
+        run: |
+          cd server
+          PORT=5000 JWT_SECRET=ci-dast-ephemeral-secret node --import tsx src/index.ts &
+          cd ../client
+          npx vite preview --host 0.0.0.0 --port 3000 &
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:5000/api/health >/dev/null && curl -sf http://localhost:3000 >/dev/null; then
+              echo "Backend & Frontend ready for DAST!"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Services failed to start for DAST"
+          exit 1
+
+      - name: Run OWASP ZAP Baseline DAST on Frontend
+        uses: zaproxy/action-baseline@v0.12.0
+        with:
+          target: 'http://localhost:3000'
+          cmd_options: '-a -j'
+          fail_action: true
+
+      - name: Run OWASP ZAP Baseline DAST on Backend API
+        uses: zaproxy/action-baseline@v0.12.0
+        with:
+          target: 'http://localhost:5000/api/health'
+          cmd_options: '-a -j'
+          fail_action: true
+
+  # ---------------------------------------------------------------------------
+  # 4. Deployment Gate (Deploys ONLY if ALL Security, Sonar & Test Gates Pass)
+  # ---------------------------------------------------------------------------
+  deploy-gate:
+    name: Deploy Gate (Vercel & Render)
+    needs: [quality-and-tests, vulnerability-and-sast, dast-security-scan]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && !failure() && !cancelled()
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Trigger Render Backend Deploy Hook (if configured)
+        if: ${{ secrets.RENDER_DEPLOY_HOOK_URL != '' }}
+        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK_URL }}"
+
+      - name: Trigger Vercel Frontend Deploy Hook (if configured)
+        if: ${{ secrets.VERCEL_DEPLOY_HOOK_URL != '' }}
+        run: curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK_URL }}"
+
+      - name: Post-Deploy Health Verification
+        run: |
+          echo "All SAST, DAST, SCA, Sonar, and Test gates passed!"
+          curl -fsS https://medical-supermart.onrender.com/api/health

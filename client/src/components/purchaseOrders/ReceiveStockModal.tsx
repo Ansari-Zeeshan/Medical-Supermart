@@ -18,10 +18,8 @@ export const ReceiveStockModal: React.FC<ReceiveStockModalProps> = ({
   po,
   onSaved
 }) => {
-  if (!po) return null;
-
   const [receivedItems, setReceivedItems] = useState(
-    po.items.map(it => ({
+    (po?.items || []).map(it => ({
       productId: it.productId,
       productName: it.productName,
       sku: it.sku,
@@ -34,6 +32,8 @@ export const ReceiveStockModal: React.FC<ReceiveStockModalProps> = ({
   );
 
   const [saving, setSaving] = useState(false);
+
+  if (!po) return null;
 
   const handleItemChange = (idx: number, field: string, val: any) => {
     setReceivedItems(prev => {
