@@ -146,7 +146,14 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
   useEffect(() => {
     try {
       if (customerUser) {
-        localStorage.setItem('mediseba_customer_profile', JSON.stringify(customerUser));
+        const safeSessionProfile = {
+          id: customerUser.id,
+          name: customerUser.name,
+          email: customerUser.email,
+          loyaltyPoints: customerUser.loyaltyPoints,
+          avatar: customerUser.avatar
+        };
+        localStorage.setItem('mediseba_customer_profile', JSON.stringify(safeSessionProfile));
         localStorage.setItem(CUSTOMER_ACTIVITY_KEY, String(Date.now()));
       } else {
         localStorage.setItem('mediseba_customer_profile', 'null');

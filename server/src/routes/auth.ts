@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { db } from '../data/store.js';
@@ -10,6 +11,14 @@ import mongoose from 'mongoose';
 
 const router = Router();
 const JWT_SECRET = process.env.JWT_SECRET || 'mediseba-supermart-secure-jwt-key-2026';
+
+const twoFaRateLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 25,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: 'Too many 2FA requests. Please try again after 15 minutes.' }
+});
 
 // GET Dynamic RBAC Roles and Permissions
 router.get('/roles', (_req, res) => {
@@ -494,31 +503,35 @@ router.post('/2fa/setup', async (req, res) => {
 });
 
 // 2. Enable 2FA: Verify OTP token & persist
-router.post('/2fa/enable', async (req, res) => {
+router.post('/2fa/enable', twoFaRateLimiter, async (req, res) => {
   try {
-    const { email, secret, token } = req.body;
-    if (!secret || !token) {
-      return res.status(400).json({ message: 'Secret and 6-digit OTP code are required.' });
+    const rawEmail = typeof req.body?.email === 'string' ? req.body.email : '';
+    const rawSecret = typeof req.body?.secret === 'string' ? req.body.secret.trim() : '';
+    const rawToken = typeof req.body?.token === 'string' ? req.body.token.trim() : '';
+
+    if (!/^[A-Z2-7=]{16,64}$/i.test(rawSecret) || !/^\d{6}$/.test(rawToken)) {
+      return res.status(400).json({ message: 'Valid Base32 secret and 6-digit OTP code are required.' });
     }
 
-    const isValid = totpService.verifyToken(token, secret);
-    if (!isValid) {
+    const isValid = totpService.verifyToken(rawToken, rawSecret);
+    if (isValid !== true) {
       return res.status(400).json({ message: 'Invalid 6-digit OTP code. Please check your authenticator app.' });
     }
 
-    const cleanEmail = (email || db.getUsers()[0].email).toLowerCase().trim();
+    const cleanEmail = (rawEmail || db.getUsers()[0].email).toLowerCase().trim();
     const user = findUserByEmail(cleanEmail) || db.getUsers()[0];
+    const verifiedSecret = String(rawSecret);
 
     // Update in-memory / JSON store and save
     user.twoFactorEnabled = true;
-    user.twoFactorSecret = secret;
+    user.twoFactorSecret = verifiedSecret;
     db.save();
 
-    // Update in MongoDB if connected
+    // Update in MongoDB if connected (safe literal query & $set)
     if (mongoose.connection.readyState === 1) {
       await UserModel.findOneAndUpdate(
-        { email: user.email.toLowerCase() },
-        { twoFactorEnabled: true, twoFactorSecret: secret }
+        { email: { $eq: String(user.email).toLowerCase() } },
+        { $set: { twoFactorEnabled: true, twoFactorSecret: verifiedSecret } }
       );
     }
 
@@ -541,9 +554,10 @@ router.post('/2fa/enable', async (req, res) => {
 });
 
 // 3. Disable 2FA
-router.post('/2fa/disable', async (req, res) => {
+router.post('/2fa/disable', twoFaRateLimiter, async (req, res) => {
   try {
-    const cleanEmail = (req.body.email || db.getUsers()[0].email).toLowerCase().trim();
+    const rawEmail = typeof req.body?.email === 'string' ? req.body.email : '';
+    const cleanEmail = (rawEmail || db.getUsers()[0].email).toLowerCase().trim();
     const user = findUserByEmail(cleanEmail) || db.getUsers()[0];
 
     user.twoFactorEnabled = false;
@@ -552,8 +566,8 @@ router.post('/2fa/disable', async (req, res) => {
 
     if (mongoose.connection.readyState === 1) {
       await UserModel.findOneAndUpdate(
-        { email: user.email.toLowerCase() },
-        { twoFactorEnabled: false, twoFactorSecret: '' }
+        { email: { $eq: String(user.email).toLowerCase() } },
+        { $set: { twoFactorEnabled: false, twoFactorSecret: '' } }
       );
     }
 

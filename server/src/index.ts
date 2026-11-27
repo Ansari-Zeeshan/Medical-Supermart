@@ -38,11 +38,22 @@ const app = express();
 app.set('trust proxy', 1); // Required behind Render / reverse proxies for rate limiting & cookies
 const PORT = process.env.PORT || 5000;
 
-// Security Middleware: Helmet with customized headers
+// Security Middleware: Helmet with strict Content-Security-Policy
 app.use(
   helmet({
     crossOriginResourcePolicy: { policy: 'cross-origin' },
-    contentSecurityPolicy: false // Disabled for embedded dashboard assets and fonts
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "'unsafe-inline'", 'https://checkout.razorpay.com', 'https://www.gstatic.com'],
+        styleSrc: ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+        imgSrc: ["'self'", 'data:', 'blob:', 'https:'],
+        mediaSrc: ["'self'", 'data:', 'blob:', 'https:'],
+        connectSrc: ["'self'", 'https:'],
+        frameSrc: ["'self'", 'https://api.razorpay.com', 'https://checkout.razorpay.com']
+      }
+    }
   })
 );
 
@@ -50,16 +61,49 @@ app.use(
 app.use(
   cors({
     origin: (origin, callback) => {
-      // Allow localhost or requests with no origin
-      if (!origin || origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
+      if (
+        !origin ||
+        origin.startsWith('http://localhost:') ||
+        origin.startsWith('http://127.0.0.1:') ||
+        origin.endsWith('.vercel.app') ||
+        origin.endsWith('.onrender.com') ||
+        (process.env.CLIENT_URL && origin === process.env.CLIENT_URL)
+      ) {
         return callback(null, true);
       }
-      return callback(null, true);
+      return callback(new Error('Not allowed by CORS'));
     },
     credentials: true
   })
 );
 app.use(cookieParser());
+
+// CSRF Protection Middleware for cookie-authenticated state-changing requests
+const csrfProtection = (req: express.Request, res: express.Response, next: express.NextFunction) => {
+  const safeMethods = ['GET', 'HEAD', 'OPTIONS'];
+  if (safeMethods.includes(req.method.toUpperCase())) {
+    return next();
+  }
+  const fetchSite = req.headers['sec-fetch-site'];
+  if (fetchSite === 'cross-site') {
+    return res.status(403).json({ message: 'Forbidden: Cross-site request blocked by CSRF guard.' });
+  }
+  const origin = req.headers.origin;
+  if (origin) {
+    const allowed =
+      origin.startsWith('http://localhost:') ||
+      origin.startsWith('http://127.0.0.1:') ||
+      origin.endsWith('.vercel.app') ||
+      origin.endsWith('.onrender.com') ||
+      (process.env.CLIENT_URL && origin === process.env.CLIENT_URL);
+    if (!allowed) {
+      return res.status(403).json({ message: 'Forbidden: Untrusted origin blocked by CSRF guard.' });
+    }
+  }
+  return next();
+};
+app.use(csrfProtection);
+
 app.use(express.json({ limit: '16mb' })); // Support up to 16MB for 15MB file attachments
 
 // Rate Limiting: General API Limiter (300 requests / 15 minutes)

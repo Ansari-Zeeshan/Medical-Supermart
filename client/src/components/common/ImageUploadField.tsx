@@ -19,6 +19,39 @@ interface ImageUploadFieldProps {
   folder?: string;
 }
 
+function isFirebaseStorageUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return (
+      parsed.protocol === 'https:' &&
+      (parsed.hostname === 'firebasestorage.googleapis.com' ||
+        parsed.hostname.endsWith('.firebasestorage.app'))
+    );
+  } catch {
+    return false;
+  }
+}
+
+function sanitizeMediaUrl(url: string): string {
+  const trimmed = url.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('data:image/') || trimmed.startsWith('data:video/')) {
+    return trimmed;
+  }
+  if (trimmed.startsWith('/')) {
+    return trimmed;
+  }
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.href;
+    }
+  } catch {
+    // Invalid URL
+  }
+  return '';
+}
+
 function isVideoSource(url: string): boolean {
   const lower = url.toLowerCase();
   return (
@@ -47,9 +80,9 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
   const [warningMsg, setWarningMsg] = useState('');
   const [previewError, setPreviewError] = useState(false);
 
-  const isFirebaseUrl =
-    value.includes('firebasestorage.googleapis.com') || value.includes('firebasestorage.app');
-  const isVideo = isVideoSource(value);
+  const safeValue = sanitizeMediaUrl(value);
+  const isFirebaseUrl = isFirebaseStorageUrl(safeValue);
+  const isVideo = isVideoSource(safeValue);
 
   const handleFileChange = async (file?: File) => {
     if (!file) return;
@@ -121,11 +154,11 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
       <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-start">
         {/* Live Thumbnail Preview (Image or Video) */}
         <div className="relative w-full sm:w-28 h-24 rounded-xl border border-[var(--hair)] bg-[var(--backdrop)] overflow-hidden shrink-0 flex items-center justify-center">
-          {value && !previewError ? (
+          {safeValue && !previewError ? (
             <>
               {isVideo ? (
                 <video
-                  src={value}
+                  src={safeValue}
                   controls
                   muted
                   className="w-full h-full object-cover"
@@ -133,7 +166,7 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
                 />
               ) : (
                 <img
-                  src={value}
+                  src={safeValue}
                   alt="Preview"
                   className="w-full h-full object-cover"
                   onError={() => setPreviewError(true)}
