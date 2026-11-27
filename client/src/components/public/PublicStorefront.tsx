@@ -34,7 +34,7 @@ import { PublicContactView } from './PublicContactView.js';
 import { Product } from '../../types/index.js';
 import { api } from '../../services/api.js';
 import { signOut, onAuthStateChanged } from 'firebase/auth';
-import { auth } from '../../config/firebase.js';
+import { auth, isFirebaseConfigured } from '../../config/firebase.js';
 import { Zap, ArrowRight, Tag, Mail, Send, Check } from 'lucide-react';
 import { PublicPromoAdModal } from './PublicPromoAdModal.js';
 import { StoreOffer, getStoreOffers, OFFERS_UPDATED_EVENT } from './offersStore.js';
@@ -176,7 +176,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
     const interval = window.setInterval(() => {
       const last = Number(localStorage.getItem(CUSTOMER_ACTIVITY_KEY) || 0);
       if (last && Date.now() - last > INACTIVITY_LIMIT_MS) {
-        signOut(auth).catch(() => {});
+        if (isFirebaseConfigured) signOut(auth).catch(() => {});
         setCustomerUser(null);
       }
     }, 30000);
@@ -189,6 +189,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
 
   // Sync Firebase user's photoURL (avatar) into active customer profile if available
   useEffect(() => {
+    if (!isFirebaseConfigured) return;
     const unsubscribe = onAuthStateChanged(auth, fbUser => {
       if (fbUser?.photoURL) {
         setCustomerUser(prev =>
@@ -479,7 +480,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
           setIsAuthModalOpen(true);
         }}
         onLogoutCustomer={() => {
-          signOut(auth).catch(() => {});
+          if (isFirebaseConfigured) signOut(auth).catch(() => {});
           setCustomerUser(null);
           setCartItems([]);
           try {

@@ -1,26 +1,34 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
+import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
 import { getAnalytics, isSupported } from 'firebase/analytics';
 import {
   getAuth,
+  Auth,
   GoogleAuthProvider,
   FacebookAuthProvider
 } from 'firebase/auth';
-import { getStorage } from 'firebase/storage';
+import { getStorage, FirebaseStorage } from 'firebase/storage';
 
 const firebaseConfig = {
-  apiKey: 'AIzaSyAZeuES1GbxUuNjmsnXKa7EbZ-9MGhUmS4',
-  authDomain: 'myfirebaseauthapp-4e73b.firebaseapp.com',
-  databaseURL: 'https://myfirebaseauthapp-4e73b.firebaseio.com',
-  projectId: 'myfirebaseauthapp-4e73b',
-  storageBucket: 'myfirebaseauthapp-4e73b.firebasestorage.app',
-  messagingSenderId: '604394584148',
-  appId: '1:604394584148:web:4245327efbad447061d5c1',
-  measurementId: 'G-2RY4BM339H'
+  apiKey: import.meta.env.VITE_FIREBASE_API_KEY || '',
+  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN || '',
+  databaseURL: import.meta.env.VITE_FIREBASE_DATABASE_URL || '',
+  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID || '',
+  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET || '',
+  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID || '',
+  appId: import.meta.env.VITE_FIREBASE_APP_ID || '',
+  measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID || ''
 };
 
-export const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const storage = getStorage(app);
+export const isFirebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId);
+
+export const app: FirebaseApp | null = isFirebaseConfigured
+  ? getApps().length > 0
+    ? getApp()
+    : initializeApp(firebaseConfig)
+  : null;
+
+export const auth: Auth = app ? getAuth(app) : ({} as Auth);
+export const storage: FirebaseStorage = app ? getStorage(app) : ({} as FirebaseStorage);
 
 export const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
@@ -28,10 +36,10 @@ googleProvider.setCustomParameters({ prompt: 'select_account' });
 export const facebookProvider = new FacebookAuthProvider();
 
 export let analytics: ReturnType<typeof getAnalytics> | null = null;
-if (typeof window !== 'undefined') {
+if (typeof window !== 'undefined' && app) {
   isSupported()
     .then(supported => {
-      if (supported) {
+      if (supported && app) {
         analytics = getAnalytics(app);
       }
     })
