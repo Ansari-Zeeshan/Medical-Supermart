@@ -2,15 +2,54 @@ import { User } from '../types/index.js';
 
 const BASE_URL = '/api';
 
+let cachedCsrfToken: string | null = null;
+
+export async function getCsrfToken(forceRefresh = false): Promise<string> {
+  if (cachedCsrfToken && !forceRefresh) {
+    return cachedCsrfToken;
+  }
+  const res = await fetch(`${BASE_URL}/csrf-token`, {
+    credentials: 'include'
+  });
+  if (!res.ok) {
+    throw new Error('Failed to obtain CSRF token');
+  }
+  const data = await res.json();
+  cachedCsrfToken = data.csrfToken;
+  return cachedCsrfToken!;
+}
+
 export async function fetchApi<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${BASE_URL}${endpoint}`, {
+  const method = (options.method || 'GET').toUpperCase();
+  const isStateChanging = !['GET', 'HEAD', 'OPTIONS'].includes(method);
+  const csrfHeaders: Record<string, string> = {};
+  if (isStateChanging) {
+    csrfHeaders['x-csrf-token'] = await getCsrfToken();
+  }
+
+  let res = await fetch(`${BASE_URL}${endpoint}`, {
     credentials: 'include', // Automatically passes and receives httpOnly authentication cookies
     headers: {
       'Content-Type': 'application/json',
+      ...csrfHeaders,
       ...options.headers,
     },
     ...options,
   });
+
+  // Retry once with a fresh CSRF token if session/cookie rotated (e.g. after login/logout)
+  if (res.status === 403 && isStateChanging) {
+    const freshToken = await getCsrfToken(true);
+    res = await fetch(`${BASE_URL}${endpoint}`, {
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-csrf-token': freshToken,
+        ...options.headers,
+      },
+      ...options,
+    });
+  }
 
   if (!res.ok) {
     let errorMsg = 'An error occurred';
@@ -21,6 +60,14 @@ export async function fetchApi<T>(endpoint: string, options: RequestInit = {}): 
       errorMsg = res.statusText || errorMsg;
     }
     throw new Error(errorMsg);
+  }
+
+  if (
+    endpoint === '/auth/login' ||
+    endpoint === '/auth/logout' ||
+    endpoint === '/auth/switch-role'
+  ) {
+    cachedCsrfToken = null;
   }
 
   return res.json();

@@ -1,3 +1,5 @@
+import { getCsrfToken } from './api.js';
+
 export interface RazorpayCheckoutParams {
   amountInInr: number;
   orderRef: string;
@@ -63,9 +65,14 @@ export async function openRazorpayCheckout(
   let amountPaise = Math.max(100, Math.round(params.amountInInr * 100));
 
   try {
+    const csrfToken = await getCsrfToken();
     const res = await fetch('/api/payments/razorpay/create-order', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-csrf-token': csrfToken
+      },
       body: JSON.stringify({
         amountInInr: params.amountInInr,
         receipt: params.orderRef
@@ -119,9 +126,14 @@ export async function openRazorpayCheckout(
           : undefined,
       handler: async (response: any) => {
         try {
+          const csrfToken = await getCsrfToken();
           await fetch('/api/payments/razorpay/verify', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-csrf-token': csrfToken
+            },
             body: JSON.stringify(response)
           });
         } catch {

@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import { doubleCsrf } from 'csrf-csrf';
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 import helmet from 'helmet';
@@ -78,6 +79,25 @@ app.use(
 );
 app.use(cookieParser());
 
+const { generateCsrfToken, doubleCsrfProtection } = doubleCsrf({
+  getSecret: () =>
+    process.env.CSRF_SECRET || process.env.JWT_SECRET || 'mediseba-supermart-csrf-secret-2026',
+  getSessionIdentifier: (req) => req.cookies?.token || req.ip || 'anonymous',
+  cookieName: 'mediseba.x-csrf-token',
+  cookieOptions: {
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    httpOnly: true,
+    path: '/'
+  },
+  getCsrfTokenFromRequest: (req) => req.headers['x-csrf-token'] as string | undefined
+});
+
+app.get('/api/csrf-token', (req, res) => {
+  const csrfToken = generateCsrfToken(req, res);
+  res.json({ csrfToken });
+});
+
 // CSRF Protection Middleware for cookie-authenticated state-changing requests
 const csrfProtection = (req: express.Request, res: express.Response, next: express.NextFunction) => {
   const safeMethods = ['GET', 'HEAD', 'OPTIONS'];
@@ -103,6 +123,7 @@ const csrfProtection = (req: express.Request, res: express.Response, next: expre
   return next();
 };
 app.use(csrfProtection);
+app.use(doubleCsrfProtection);
 
 app.use(express.json({ limit: '16mb' })); // Support up to 16MB for 15MB file attachments
 

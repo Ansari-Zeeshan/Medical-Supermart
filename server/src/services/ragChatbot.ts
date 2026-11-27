@@ -336,7 +336,13 @@ export async function generateGroundedChatbotReply(
   const policyOrGuideChunks = retrieved.filter(c => c.category !== 'Product Availability');
 
   const parts: string[] = [];
-  if (productChunks.length > 0 && /available|stock|price|have|is .* there|buy/i.test(message)) {
+  const lowerMessage = message.toLowerCase();
+  const isKeywordIdx = lowerMessage.indexOf('is ');
+  const isProductIntent =
+    /\b(?:available|stock|price|have|buy)\b/.test(lowerMessage) ||
+    (isKeywordIdx !== -1 && lowerMessage.includes(' there', isKeywordIdx + 2));
+
+  if (productChunks.length > 0 && isProductIntent) {
     parts.push(productChunks.slice(0, 2).map(p => `• ${p.text}`).join('\n'));
   } else if (policyOrGuideChunks.length > 0) {
     parts.push(policyOrGuideChunks[0].text);

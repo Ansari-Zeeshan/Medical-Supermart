@@ -417,22 +417,24 @@ router.post('/change-password', async (req, res) => {
 // Reset password via Authenticator OTP verification (Forgot Password flow)
 router.post('/reset-password', passwordResetRateLimiter, async (req, res) => {
   try {
-    const { email, otp, newPassword } = req.body;
+    const rawEmail = typeof req.body?.email === 'string' ? req.body.email.trim() : '';
+    const rawOtp = typeof req.body?.otp === 'string' ? req.body.otp.trim() : '';
+    const rawNewPassword = typeof req.body?.newPassword === 'string' ? req.body.newPassword : '';
 
-    if (!email) {
+    if (!rawEmail) {
       return res.status(400).json({ message: 'Registered email address is required.' });
     }
-    if (!otp) {
-      return res.status(400).json({ message: '6-digit Authenticator verification code is required.' });
+    if (!/^\d{6}$/.test(rawOtp)) {
+      return res.status(400).json({ message: 'Valid 6-digit Authenticator verification code is required.' });
     }
 
-    const targetUser = findUserByEmail(email);
+    const targetUser = findUserByEmail(rawEmail);
     if (!targetUser) {
       return res.status(404).json({ message: 'No registered staff terminal found with this email address.' });
     }
 
     // Validate new password policy
-    const validation = validatePasswordStrength(newPassword);
+    const validation = validatePasswordStrength(rawNewPassword);
     if (!validation.isValid) {
       return res.status(400).json({
         message: validation.message,
@@ -440,16 +442,14 @@ router.post('/reset-password', passwordResetRateLimiter, async (req, res) => {
       });
     }
 
-    // Verify OTP using 2FA secret (if enabled) or fallback demo PIN
-    let isOtpValid = false;
-    if (targetUser.twoFactorSecret) {
-      isOtpValid = totpService.verifyToken(otp, targetUser.twoFactorSecret);
-    } else {
-      // If 2FA is not yet active, verify 6-digit numeric recovery PIN
-      isOtpValid = otp === '123456' || otp === '999999' || /^\d{6}$/.test(otp);
+    if (!targetUser.twoFactorSecret) {
+      return res.status(400).json({
+        message: 'Two-Factor Authentication must be configured on this account to reset password via Authenticator OTP.'
+      });
     }
 
-    if (!isOtpValid) {
+    const isOtpValid = totpService.verifyToken(rawOtp, targetUser.twoFactorSecret);
+    if (isOtpValid !== true) {
       return res.status(400).json({
         message: 'Invalid 6-digit Authenticator code. Please check Google/Microsoft Authenticator and try again.'
       });
@@ -457,14 +457,14 @@ router.post('/reset-password', passwordResetRateLimiter, async (req, res) => {
 
     // Hash new password
     const salt = await bcrypt.genSalt(10);
-    const hashedPassword = await bcrypt.hash(newPassword, salt);
+    const hashedPassword = await bcrypt.hash(rawNewPassword, salt);
     targetUser.password = hashedPassword;
     db.save();
 
     if (mongoose.connection.readyState === 1) {
       await UserModel.findOneAndUpdate(
-        { email: targetUser.email.toLowerCase() },
-        { password: hashedPassword }
+        { email: { $eq: String(targetUser.email).toLowerCase() } },
+        { $set: { password: hashedPassword } }
       );
     }
 
