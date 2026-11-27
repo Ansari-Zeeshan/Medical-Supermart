@@ -705,8 +705,10 @@ export const InboxView: React.FC<InboxViewProps> = ({ onNavigateTab }) => {
 
               {/* Message Body Content */}
               <div className="p-4 sm:p-5 flex-1 overflow-y-auto space-y-4 text-xs text-[var(--ink)] leading-relaxed">
-                <div className="whitespace-pre-line p-4 rounded-2xl bg-white/40 dark:bg-white/5 border border-[var(--edge)]">
-                  {selectedMessage.body}
+                <div className="flex justify-start">
+                  <div className="max-w-[85%] whitespace-pre-line p-4 rounded-2xl rounded-tl-xs bg-white/60 dark:bg-white/5 border border-[var(--edge)] border-l-4 border-l-emerald-500/70 shadow-xs">
+                    {selectedMessage.body}
+                  </div>
                 </div>
 
                 {/* Attachments if message has any */}
@@ -773,28 +775,62 @@ export const InboxView: React.FC<InboxViewProps> = ({ onNavigateTab }) => {
                   </div>
                 )}
 
-                {/* Discussion Thread & Remarks */}
+                {/* Discussion Thread & Remarks (Zig-Zag Chat Hierarchy) */}
                 {selectedMessage.replies && selectedMessage.replies.length > 0 && (
                   <div className="space-y-3 pt-2">
                     <p className="text-[11px] font-bold text-[var(--muted)] uppercase tracking-wider">
                       Staff Handover Notes & Conversation ({selectedMessage.replies.length})
                     </p>
-                    <div className="space-y-2">
-                      {selectedMessage.replies.map((rep, idx) => (
-                        <div
-                          key={idx}
-                          className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] space-y-1.5"
-                        >
-                          <div className="flex items-center justify-between text-[11px]">
-                            <span className="font-bold text-[var(--ink)]">
-                              {rep.sender} <span className="text-[10px] font-normal text-[var(--muted)]">({rep.role})</span>
-                            </span>
-                            <span className="text-[10px] text-[var(--muted)] font-mono">{rep.time}</span>
-                          </div>
+                    <div className="space-y-3">
+                      {selectedMessage.replies.map((rep, idx) => {
+                        const isOwnerOrSelf =
+                          rep.role?.toLowerCase().includes('owner') ||
+                          rep.role?.toLowerCase().includes('admin') ||
+                          (user?.name && rep.sender === user.name);
 
-                          {rep.text && (
-                            <p className="text-xs text-[var(--ink)] whitespace-pre-wrap">{rep.text}</p>
-                          )}
+                        return (
+                          <div
+                            key={idx}
+                            className={`flex ${isOwnerOrSelf ? 'justify-end' : 'justify-start'}`}
+                          >
+                            <div
+                              className={`max-w-[82%] p-3.5 rounded-2xl space-y-1.5 shadow-xs border ${
+                                isOwnerOrSelf
+                                  ? 'rounded-tr-xs bg-[#F4C24A]/20 dark:bg-[#F4C24A]/15 border-[#F4C24A]/60'
+                                  : 'rounded-tl-xs bg-black/5 dark:bg-white/5 border-[var(--edge)]'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-3 text-[11px]">
+                                <div className="flex items-center gap-1.5 flex-wrap">
+                                  <span
+                                    className={`font-extrabold ${
+                                      isOwnerOrSelf
+                                        ? 'text-[#6D4E06] dark:text-[#F4C24A]'
+                                        : 'text-[var(--ink)]'
+                                    }`}
+                                  >
+                                    {rep.sender}
+                                  </span>
+                                  <span
+                                    className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider ${
+                                      isOwnerOrSelf
+                                        ? 'bg-[#F4C24A] text-[#1F1F24]'
+                                        : 'bg-black/10 dark:bg-white/10 text-[var(--muted)]'
+                                    }`}
+                                  >
+                                    {rep.role}
+                                  </span>
+                                </div>
+                                <span className="text-[10px] text-[var(--muted)] font-mono shrink-0">
+                                  {rep.time}
+                                </span>
+                              </div>
+
+                              {rep.text && (
+                                <p className="text-xs text-[var(--ink)] whitespace-pre-wrap leading-relaxed">
+                                  {rep.text}
+                                </p>
+                              )}
 
                           {/* Render Reply Attachment */}
                           {rep.attachment && (
@@ -826,8 +862,10 @@ export const InboxView: React.FC<InboxViewProps> = ({ onNavigateTab }) => {
                               )}
                             </div>
                           )}
-                        </div>
-                      ))}
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
                   </div>
                 )}
