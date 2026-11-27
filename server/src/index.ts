@@ -35,6 +35,7 @@ import { initializeSecurityAndCredentials } from './services/seedUsers.js';
 dotenv.config();
 
 const app = express();
+app.set('trust proxy', 1); // Required behind Render / reverse proxies for rate limiting & cookies
 const PORT = process.env.PORT || 5000;
 
 // Security Middleware: Helmet with customized headers
@@ -93,7 +94,7 @@ await initializeSecurityAndCredentials();
 // MongoDB Database Connection & Auto-Sync
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/mediseba';
 mongoose
-  .connect(MONGODB_URI, { serverSelectionTimeoutMS: 2000 })
+  .connect(MONGODB_URI, { serverSelectionTimeoutMS: 5000 })
   .then(async () => {
     console.log(' Connected to MongoDB database instance (mediseba)');
     await initializeSecurityAndCredentials();
