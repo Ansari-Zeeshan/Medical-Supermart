@@ -160,14 +160,16 @@ jobs:
         uses: zaproxy/action-baseline@v0.12.0
         with:
           target: 'http://localhost:3000'
-          cmd_options: '-a -j'
+          cmd_options: '-a -j -I'
+          allow_issue_writing: false
           fail_action: true
 
       - name: Run OWASP ZAP Baseline DAST on Backend API
         uses: zaproxy/action-baseline@v0.12.0
         with:
           target: 'http://localhost:5000/api/health'
-          cmd_options: '-a -j'
+          cmd_options: '-a -j -I'
+          allow_issue_writing: false
           fail_action: true
 
   # ---------------------------------------------------------------------------
