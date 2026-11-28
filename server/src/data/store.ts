@@ -1,16 +1,46 @@
-import fs from 'fs';
-import path from 'path';
-import crypto from 'crypto';
-import { fileURLToPath } from 'url';
-import { initialCategories, initialSuppliers, initialStoreSettings, initialSubscriptionPlans, initialUsers, initialNotifications } from './seedData.js';
-import { initialProducts } from './seedProducts.js';
-import { initialCustomers, initialSubscribers, initialPurchaseOrders, initialSales, initialStockAdjustments } from './seedOther.js';
-import { Product, Category, Customer, Supplier, Subscriber, SubscriptionPlan, PurchaseOrder, SaleInvoice, StockAdjustment, ReturnRecord, User, NotificationItem, StoreSettings, CartItem, InventoryMovement, AuditLog } from '../types/index.js';
+import fs from "fs";
+import path from "path";
+import crypto from "crypto";
+import { fileURLToPath } from "url";
+import {
+  initialCategories,
+  initialSuppliers,
+  initialStoreSettings,
+  initialSubscriptionPlans,
+  initialUsers,
+  initialNotifications,
+} from "./seedData.js";
+import { initialProducts } from "./seedProducts.js";
+import {
+  initialCustomers,
+  initialSubscribers,
+  initialPurchaseOrders,
+  initialSales,
+  initialStockAdjustments,
+} from "./seedOther.js";
+import {
+  Product,
+  Category,
+  Customer,
+  Supplier,
+  Subscriber,
+  SubscriptionPlan,
+  PurchaseOrder,
+  SaleInvoice,
+  StockAdjustment,
+  ReturnRecord,
+  User,
+  NotificationItem,
+  StoreSettings,
+  CartItem,
+  InventoryMovement,
+  AuditLog,
+} from "../types/index.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const DATA_DIR = path.join(__dirname, '../../data');
-const DB_FILE = path.join(DATA_DIR, 'db.json');
+const DATA_DIR = path.join(__dirname, "../../data");
+const DB_FILE = path.join(DATA_DIR, "db.json");
 
 export interface CustomerQueryReply {
   sender: string;
@@ -37,7 +67,12 @@ export interface CustomerQueryItem {
 export interface KnowledgeDoc {
   id: string;
   title: string;
-  category: 'Privacy Policy' | 'Refund & Return Policy' | 'Product & Rx Policy' | 'Technical Support' | 'Clinical Guidelines';
+  category:
+    | "Privacy Policy"
+    | "Refund & Return Policy"
+    | "Product & Rx Policy"
+    | "Technical Support"
+    | "Clinical Guidelines";
   content: string;
   updatedAt: string;
 }
@@ -77,22 +112,29 @@ class DataStore {
       }
 
       if (fs.existsSync(DB_FILE)) {
-        const fileContent = fs.readFileSync(DB_FILE, 'utf-8');
+        const fileContent = fs.readFileSync(DB_FILE, "utf-8");
         const parsed = JSON.parse(fileContent);
 
         // Ensure products have authentic seed catalog and multi-variants
         if (parsed.products) {
-          const hasFefoSpam = parsed.products.filter((p: any) => p.name === 'Azithromycin 500mg (FEFO Test)').length > 2;
+          const hasFefoSpam =
+            parsed.products.filter(
+              (p: any) => p.name === "Azithromycin 500mg (FEFO Test)",
+            ).length > 2;
           if (hasFefoSpam || parsed.products.length < initialProducts.length) {
             parsed.products = initialProducts;
           } else {
-            const seedMap = new Map(initialProducts.map(p => [p.id, p]));
+            const seedMap = new Map(initialProducts.map((p) => [p.id, p]));
             parsed.products = parsed.products.map((p: any) => {
               const seed = seedMap.get(p.id);
-              return seed ? { ...p, variants: seed.variants, flavors: seed.flavors } : p;
+              return seed
+                ? { ...p, variants: seed.variants, flavors: seed.flavors }
+                : p;
             });
             const existingIds = new Set(parsed.products.map((p: any) => p.id));
-            const missing = initialProducts.filter(p => !existingIds.has(p.id));
+            const missing = initialProducts.filter(
+              (p) => !existingIds.has(p.id),
+            );
             if (missing.length > 0) {
               parsed.products = [...parsed.products, ...missing];
             }
@@ -104,130 +146,141 @@ class DataStore {
         // Ensure all rich initial seed sales are present
         if (parsed.sales) {
           const existingIds = new Set(parsed.sales.map((s: any) => s.id));
-          const missingSales = initialSales.filter(s => !existingIds.has(s.id));
+          const missingSales = initialSales.filter(
+            (s) => !existingIds.has(s.id),
+          );
           if (missingSales.length > 0) {
             parsed.sales = [...parsed.sales, ...missingSales];
           }
         } else {
           parsed.sales = initialSales;
         }
-        if (!parsed.inventoryMovements || parsed.inventoryMovements.length === 0) {
+        if (
+          !parsed.inventoryMovements ||
+          parsed.inventoryMovements.length === 0
+        ) {
           parsed.inventoryMovements = [
             {
-              id: 'mov-seed-1',
-              type: 'PURCHASE_RECEIPT',
-              productId: 'prod-001',
-              productName: 'Dolo 650 Tablet',
-              sku: 'MED-DOL-650',
-              batchNumber: 'DOL2408',
+              id: "mov-seed-1",
+              type: "PURCHASE_RECEIPT",
+              productId: "prod-001",
+              productName: "Dolo 650 Tablet",
+              sku: "MED-DOL-650",
+              batchNumber: "DOL2408",
               quantityDelta: 200,
               quantityBefore: 0,
               quantityAfter: 200,
-              reason: 'Initial PO Inward Receipt #PO-2026-001',
-              referenceType: 'PurchaseOrder',
-              referenceNumber: 'PO-2026-001',
-              actor: 'Inventory Manager',
-              timestamp: '2026-02-14T09:30:00.000Z'
+              reason: "Initial PO Inward Receipt #PO-2026-001",
+              referenceType: "PurchaseOrder",
+              referenceNumber: "PO-2026-001",
+              actor: "Inventory Manager",
+              timestamp: "2026-02-14T09:30:00.000Z",
             },
             {
-              id: 'mov-seed-2',
-              type: 'SALE',
-              productId: 'prod-001',
-              productName: 'Dolo 650 Tablet',
-              sku: 'MED-DOL-650',
-              batchNumber: 'DOL2408',
+              id: "mov-seed-2",
+              type: "SALE",
+              productId: "prod-001",
+              productName: "Dolo 650 Tablet",
+              sku: "MED-DOL-650",
+              batchNumber: "DOL2408",
               quantityDelta: -5,
               quantityBefore: 200,
               quantityAfter: 195,
-              reason: 'POS Sale #MED-2026-1049',
-              referenceType: 'Sale',
-              referenceNumber: 'MED-2026-1049',
-              actor: 'Priya Nair',
-              timestamp: '2026-02-23T14:15:00.000Z'
+              reason: "POS Sale #MED-2026-1049",
+              referenceType: "Sale",
+              referenceNumber: "MED-2026-1049",
+              actor: "Priya Nair",
+              timestamp: "2026-02-23T14:15:00.000Z",
             },
             {
-              id: 'mov-seed-3',
-              type: 'PURCHASE_RECEIPT',
-              productId: 'prod-002',
-              productName: 'Augmentin 625 Duo Tablet',
-              sku: 'MED-AUG-625',
-              batchNumber: 'AUG2409',
+              id: "mov-seed-3",
+              type: "PURCHASE_RECEIPT",
+              productId: "prod-002",
+              productName: "Augmentin 625 Duo Tablet",
+              sku: "MED-AUG-625",
+              batchNumber: "AUG2409",
               quantityDelta: 150,
               quantityBefore: 0,
               quantityAfter: 150,
-              reason: 'Goods Inward Receipt #PO-2026-002',
-              referenceType: 'PurchaseOrder',
-              referenceNumber: 'PO-2026-002',
-              actor: 'Inventory Manager',
-              timestamp: '2026-02-18T11:00:00.000Z'
+              reason: "Goods Inward Receipt #PO-2026-002",
+              referenceType: "PurchaseOrder",
+              referenceNumber: "PO-2026-002",
+              actor: "Inventory Manager",
+              timestamp: "2026-02-18T11:00:00.000Z",
             },
             {
-              id: 'mov-seed-4',
-              type: 'ADJUSTMENT',
-              productId: 'prod-003',
-              productName: 'Pan 40 Tablet',
-              sku: 'MED-PAN-040',
-              batchNumber: 'PAN2410',
+              id: "mov-seed-4",
+              type: "ADJUSTMENT",
+              productId: "prod-003",
+              productName: "Pan 40 Tablet",
+              sku: "MED-PAN-040",
+              batchNumber: "PAN2410",
               quantityDelta: -2,
               quantityBefore: 85,
               quantityAfter: 83,
-              reason: 'Physical Audit Discrepancy Correction',
-              referenceType: 'StockAdjustment',
-              actor: 'Dr. Rajesh Sharma',
-              timestamp: '2026-02-22T16:45:00.000Z'
-            }
+              reason: "Physical Audit Discrepancy Correction",
+              referenceType: "StockAdjustment",
+              actor: "Dr. Rajesh Sharma",
+              timestamp: "2026-02-22T16:45:00.000Z",
+            },
           ];
         }
         if (!parsed.auditLogs || parsed.auditLogs.length === 0) {
           parsed.auditLogs = [
             {
-              id: 'aud-seed-1',
-              eventType: 'LOGIN',
-              severity: 'info',
-              actorName: 'Dr. Rajesh Sharma',
-              actorRole: 'Store Owner',
-              details: 'Admin console sign-in from 192.168.1.10',
-              timestamp: '2026-02-24T08:00:00.000Z'
+              id: "aud-seed-1",
+              eventType: "LOGIN",
+              severity: "info",
+              actorName: "Dr. Rajesh Sharma",
+              actorRole: "Store Owner",
+              details: "Admin console sign-in from 192.168.1.10",
+              timestamp: "2026-02-24T08:00:00.000Z",
             },
             {
-              id: 'aud-seed-2',
-              eventType: 'PURCHASE_RECEIPT',
-              severity: 'info',
-              actorName: 'Inventory Manager',
-              actorRole: 'Manager',
-              details: 'Processed goods inward for PO #PO-2026-001 (Cipla Distribution Ltd)',
-              entityType: 'PurchaseOrder',
-              entityId: 'PO-2026-001',
-              timestamp: '2026-02-14T09:30:00.000Z'
+              id: "aud-seed-2",
+              eventType: "PURCHASE_RECEIPT",
+              severity: "info",
+              actorName: "Inventory Manager",
+              actorRole: "Manager",
+              details:
+                "Processed goods inward for PO #PO-2026-001 (Cipla Distribution Ltd)",
+              entityType: "PurchaseOrder",
+              entityId: "PO-2026-001",
+              timestamp: "2026-02-14T09:30:00.000Z",
             },
             {
-              id: 'aud-seed-3',
-              eventType: 'SALE',
-              severity: 'info',
-              actorName: 'Priya Nair',
-              actorRole: 'Pharmacist',
-              details: 'Billed invoice #MED-2026-1049 for ₹1,850 via UPI (Aarav Mehta)',
-              entityType: 'Sale',
-              entityId: 'MED-2026-1049',
-              timestamp: '2026-02-23T14:15:00.000Z'
+              id: "aud-seed-3",
+              eventType: "SALE",
+              severity: "info",
+              actorName: "Priya Nair",
+              actorRole: "Pharmacist",
+              details:
+                "Billed invoice #MED-2026-1049 for ₹1,850 via UPI (Aarav Mehta)",
+              entityType: "Sale",
+              entityId: "MED-2026-1049",
+              timestamp: "2026-02-23T14:15:00.000Z",
             },
             {
-              id: 'aud-seed-4',
-              eventType: 'STOCK_ADJUSTMENT',
-              severity: 'warning',
-              actorName: 'Dr. Rajesh Sharma',
-              actorRole: 'Store Owner',
-              details: 'Manual audit stock adjustment on Pan 40 Tablet (-2 units)',
-              entityType: 'Product',
-              entityId: 'prod-003',
-              timestamp: '2026-02-22T16:45:00.000Z'
-            }
+              id: "aud-seed-4",
+              eventType: "STOCK_ADJUSTMENT",
+              severity: "warning",
+              actorName: "Dr. Rajesh Sharma",
+              actorRole: "Store Owner",
+              details:
+                "Manual audit stock adjustment on Pan 40 Tablet (-2 units)",
+              entityType: "Product",
+              entityId: "prod-003",
+              timestamp: "2026-02-22T16:45:00.000Z",
+            },
           ];
         }
         return parsed;
       }
     } catch (err) {
-      console.warn('Could not read existing db.json, initializing from seeds:', err);
+      console.warn(
+        "Could not read existing db.json, initializing from seeds:",
+        err,
+      );
     }
 
     const initialData: DatabaseSchema = {
@@ -246,60 +299,60 @@ class DataStore {
       settings: initialStoreSettings,
       inventoryMovements: [
         {
-          id: 'mov-init-1',
-          type: 'PURCHASE_RECEIPT',
-          productId: 'p-1',
-          productName: 'Augmentin 625 Duo Tablet',
-          sku: 'MED-AUG-625',
-          batchNumber: 'AUG2409',
+          id: "mov-init-1",
+          type: "PURCHASE_RECEIPT",
+          productId: "p-1",
+          productName: "Augmentin 625 Duo Tablet",
+          sku: "MED-AUG-625",
+          batchNumber: "AUG2409",
           quantityDelta: 240,
           quantityBefore: 0,
           quantityAfter: 240,
-          reason: 'Initial Inward PO-2026-001',
-          referenceType: 'PurchaseOrder',
-          referenceNumber: 'PO-2026-001',
-          actor: 'Inventory Manager',
-          timestamp: '2026-02-15T10:00:00.000Z'
+          reason: "Initial Inward PO-2026-001",
+          referenceType: "PurchaseOrder",
+          referenceNumber: "PO-2026-001",
+          actor: "Inventory Manager",
+          timestamp: "2026-02-15T10:00:00.000Z",
         },
         {
-          id: 'mov-init-2',
-          type: 'SALE',
-          productId: 'p-1',
-          productName: 'Augmentin 625 Duo Tablet',
-          sku: 'MED-AUG-625',
-          batchNumber: 'AUG2409',
+          id: "mov-init-2",
+          type: "SALE",
+          productId: "p-1",
+          productName: "Augmentin 625 Duo Tablet",
+          sku: "MED-AUG-625",
+          batchNumber: "AUG2409",
           quantityDelta: -2,
           quantityBefore: 240,
           quantityAfter: 238,
-          reason: 'Retail Sale Bill #MED-2026-1048',
-          referenceType: 'Sale',
-          referenceNumber: 'MED-2026-1048',
-          actor: 'Priya Nair',
-          timestamp: '2026-02-23T11:20:00.000Z'
-        }
+          reason: "Retail Sale Bill #MED-2026-1048",
+          referenceType: "Sale",
+          referenceNumber: "MED-2026-1048",
+          actor: "Priya Nair",
+          timestamp: "2026-02-23T11:20:00.000Z",
+        },
       ],
       auditLogs: [
         {
-          id: 'aud-init-1',
-          eventType: 'LOGIN',
-          severity: 'info',
-          actorName: 'Dr. Rajesh Sharma',
-          actorRole: 'Store Owner',
-          details: 'User logged in successfully via console auth',
-          timestamp: '2026-02-23T09:00:00.000Z'
+          id: "aud-init-1",
+          eventType: "LOGIN",
+          severity: "info",
+          actorName: "Dr. Rajesh Sharma",
+          actorRole: "Store Owner",
+          details: "User logged in successfully via console auth",
+          timestamp: "2026-02-23T09:00:00.000Z",
         },
         {
-          id: 'aud-init-2',
-          eventType: 'SALE',
-          severity: 'info',
-          actorName: 'Priya Nair',
-          actorRole: 'Pharmacist',
-          details: 'Completed Sale Invoice #MED-2026-1048 for ₹1,850 via UPI',
-          entityType: 'Sale',
-          entityId: 'MED-2026-1048',
-          timestamp: '2026-02-23T11:20:00.000Z'
-        }
-      ]
+          id: "aud-init-2",
+          eventType: "SALE",
+          severity: "info",
+          actorName: "Priya Nair",
+          actorRole: "Pharmacist",
+          details: "Completed Sale Invoice #MED-2026-1048 for ₹1,850 via UPI",
+          entityType: "Sale",
+          entityId: "MED-2026-1048",
+          timestamp: "2026-02-23T11:20:00.000Z",
+        },
+      ],
     };
 
     this.saveToDisk(initialData);
@@ -311,9 +364,9 @@ class DataStore {
       if (!fs.existsSync(DATA_DIR)) {
         fs.mkdirSync(DATA_DIR, { recursive: true });
       }
-      fs.writeFileSync(DB_FILE, JSON.stringify(dataToSave, null, 2), 'utf-8');
+      fs.writeFileSync(DB_FILE, JSON.stringify(dataToSave, null, 2), "utf-8");
     } catch (err) {
-      console.error('Error saving db.json:', err);
+      console.error("Error saving db.json:", err);
     }
   }
 
@@ -327,7 +380,7 @@ class DataStore {
     return category;
   }
   updateCategory(id: string, updates: Partial<Category>): Category | null {
-    const idx = this.data.categories.findIndex(c => c.id === id);
+    const idx = this.data.categories.findIndex((c) => c.id === id);
     if (idx === -1) return null;
     this.data.categories[idx] = { ...this.data.categories[idx], ...updates };
     this.saveToDisk();
@@ -335,7 +388,7 @@ class DataStore {
   }
   deleteCategory(id: string): boolean {
     const initLen = this.data.categories.length;
-    this.data.categories = this.data.categories.filter(c => c.id !== id);
+    this.data.categories = this.data.categories.filter((c) => c.id !== id);
     if (this.data.categories.length !== initLen) {
       this.saveToDisk();
       return true;
@@ -348,37 +401,37 @@ class DataStore {
     return this.data.products;
   }
   getProductById(id: string): Product | undefined {
-    return this.data.products.find(p => p.id === id);
+    return this.data.products.find((p) => p.id === id);
   }
   addProduct(product: Product): Product {
     this.data.products.unshift(product);
     // Update category productCount
-    const cat = this.data.categories.find(c => c.name === product.category);
+    const cat = this.data.categories.find((c) => c.name === product.category);
     if (cat) cat.productCount++;
     this.saveToDisk();
     return product;
   }
   updateProduct(id: string, updates: Partial<Product>): Product | null {
-    const idx = this.data.products.findIndex(p => p.id === id);
+    const idx = this.data.products.findIndex((p) => p.id === id);
     if (idx === -1) return null;
     this.data.products[idx] = { ...this.data.products[idx], ...updates };
     // update status automatically based on stock
-    if (typeof updates.stock === 'number') {
+    if (typeof updates.stock === "number") {
       const p = this.data.products[idx];
-      if (p.status !== 'Coming Soon' && p.status !== 'Discontinued') {
-        if (p.stock <= 0) p.status = 'Out of Stock';
-        else if (p.stock <= p.minStockLevel) p.status = 'Low Stock';
-        else p.status = 'In Stock';
+      if (p.status !== "Coming Soon" && p.status !== "Discontinued") {
+        if (p.stock <= 0) p.status = "Out of Stock";
+        else if (p.stock <= p.minStockLevel) p.status = "Low Stock";
+        else p.status = "In Stock";
       }
     }
     this.saveToDisk();
     return this.data.products[idx];
   }
   deleteProduct(id: string): boolean {
-    const p = this.data.products.find(item => item.id === id);
+    const p = this.data.products.find((item) => item.id === id);
     if (!p) return false;
-    this.data.products = this.data.products.filter(item => item.id !== id);
-    const cat = this.data.categories.find(c => c.name === p.category);
+    this.data.products = this.data.products.filter((item) => item.id !== id);
+    const cat = this.data.categories.find((c) => c.name === p.category);
     if (cat && cat.productCount > 0) cat.productCount--;
     this.saveToDisk();
     return true;
@@ -389,7 +442,7 @@ class DataStore {
     return this.data.customers;
   }
   getCustomerById(id: string): Customer | undefined {
-    return this.data.customers.find(c => c.id === id);
+    return this.data.customers.find((c) => c.id === id);
   }
   addCustomer(customer: Customer): Customer {
     this.data.customers.unshift(customer);
@@ -397,7 +450,7 @@ class DataStore {
     return customer;
   }
   updateCustomer(id: string, updates: Partial<Customer>): Customer | null {
-    const idx = this.data.customers.findIndex(c => c.id === id);
+    const idx = this.data.customers.findIndex((c) => c.id === id);
     if (idx === -1) return null;
     this.data.customers[idx] = { ...this.data.customers[idx], ...updates };
     this.saveToDisk();
@@ -413,16 +466,19 @@ class DataStore {
   }
   addSubscriber(sub: Subscriber): Subscriber {
     this.data.subscribers.unshift(sub);
-    const cust = this.data.customers.find(c => c.id === sub.customerId);
+    const cust = this.data.customers.find((c) => c.id === sub.customerId);
     if (cust) {
       cust.subscriptionId = sub.id;
-      cust.subscriptionStatus = 'Active';
+      cust.subscriptionStatus = "Active";
     }
     this.saveToDisk();
     return sub;
   }
-  updateSubscriber(id: string, updates: Partial<Subscriber>): Subscriber | null {
-    const idx = this.data.subscribers.findIndex(s => s.id === id);
+  updateSubscriber(
+    id: string,
+    updates: Partial<Subscriber>,
+  ): Subscriber | null {
+    const idx = this.data.subscribers.findIndex((s) => s.id === id);
     if (idx === -1) return null;
     this.data.subscribers[idx] = { ...this.data.subscribers[idx], ...updates };
     this.saveToDisk();
@@ -439,7 +495,7 @@ class DataStore {
     return supplier;
   }
   updateSupplier(id: string, updates: Partial<Supplier>): Supplier | null {
-    const idx = this.data.suppliers.findIndex(s => s.id === id);
+    const idx = this.data.suppliers.findIndex((s) => s.id === id);
     if (idx === -1) return null;
     this.data.suppliers[idx] = { ...this.data.suppliers[idx], ...updates };
     this.saveToDisk();
@@ -455,28 +511,45 @@ class DataStore {
     this.saveToDisk();
     return po;
   }
-  updatePurchaseOrder(id: string, updates: Partial<PurchaseOrder>): PurchaseOrder | null {
-    const idx = this.data.purchaseOrders.findIndex(p => p.id === id);
+  updatePurchaseOrder(
+    id: string,
+    updates: Partial<PurchaseOrder>,
+  ): PurchaseOrder | null {
+    const idx = this.data.purchaseOrders.findIndex((p) => p.id === id);
     if (idx === -1) return null;
-    this.data.purchaseOrders[idx] = { ...this.data.purchaseOrders[idx], ...updates };
+    this.data.purchaseOrders[idx] = {
+      ...this.data.purchaseOrders[idx],
+      ...updates,
+    };
     this.saveToDisk();
     return this.data.purchaseOrders[idx];
   }
   // Receive PO: increases product stock and adds batches
-  receivePurchaseOrder(id: string, receivedData: { items: { productId: string; receivedQty: number; batchNumber: string; expiryDate: string; purchaseCost: number }[] }): PurchaseOrder | null {
-    const po = this.data.purchaseOrders.find(p => p.id === id);
+  receivePurchaseOrder(
+    id: string,
+    receivedData: {
+      items: {
+        productId: string;
+        receivedQty: number;
+        batchNumber: string;
+        expiryDate: string;
+        purchaseCost: number;
+      }[];
+    },
+  ): PurchaseOrder | null {
+    const po = this.data.purchaseOrders.find((p) => p.id === id);
     if (!po) return null;
 
-    receivedData.items.forEach(rec => {
-      const prod = this.data.products.find(p => p.id === rec.productId);
+    receivedData.items.forEach((rec) => {
+      const prod = this.data.products.find((p) => p.id === rec.productId);
       if (prod) {
         const qtyBefore = prod.stock;
         prod.stock += rec.receivedQty;
         prod.batchNumber = rec.batchNumber;
         prod.expiryDate = rec.expiryDate;
         prod.purchasePrice = rec.purchaseCost;
-        if (prod.stock > prod.minStockLevel) prod.status = 'In Stock';
-        else if (prod.stock > 0) prod.status = 'Low Stock';
+        if (prod.stock > prod.minStockLevel) prod.status = "In Stock";
+        else if (prod.stock > 0) prod.status = "Low Stock";
 
         // Add to product batches
         if (!prod.batches) prod.batches = [];
@@ -484,7 +557,7 @@ class DataStore {
           id: `b-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
           productId: prod.id,
           batchNumber: rec.batchNumber,
-          mfgDate: new Date().toISOString().split('T')[0],
+          mfgDate: new Date().toISOString().split("T")[0],
           expiryDate: rec.expiryDate,
           purchaseCost: rec.purchaseCost,
           sellingPrice: prod.sellingPrice,
@@ -492,12 +565,12 @@ class DataStore {
           initialQuantity: rec.receivedQty,
           currentStock: rec.receivedQty,
           supplierId: po.supplierId,
-          status: 'Active'
+          status: "Active",
         });
 
         // Record Inventory Movement
         this.addInventoryMovement({
-          type: 'PURCHASE_RECEIPT',
+          type: "PURCHASE_RECEIPT",
           productId: prod.id,
           productName: prod.name,
           sku: prod.sku,
@@ -506,33 +579,34 @@ class DataStore {
           quantityBefore: qtyBefore,
           quantityAfter: prod.stock,
           reason: `Goods Received PO #${po.orderNumber}`,
-          referenceType: 'PurchaseOrder',
+          referenceType: "PurchaseOrder",
           referenceId: po.id,
           referenceNumber: po.orderNumber,
-          actor: 'Store Manager'
+          actor: "Store Manager",
         });
       }
 
       // update PO item received qty
-      const poItem = po.items.find(i => i.productId === rec.productId);
+      const poItem = po.items.find((i) => i.productId === rec.productId);
       if (poItem) {
-        poItem.receivedQuantity = (poItem.receivedQuantity || 0) + rec.receivedQty;
+        poItem.receivedQuantity =
+          (poItem.receivedQuantity || 0) + rec.receivedQty;
         poItem.batchNumber = rec.batchNumber;
         poItem.expiryDate = rec.expiryDate;
       }
     });
 
-    po.status = 'Received';
-    po.receivedDate = new Date().toISOString().split('T')[0];
+    po.status = "Received";
+    po.receivedDate = new Date().toISOString().split("T")[0];
 
     this.addAuditLog({
-      eventType: 'PURCHASE_RECEIPT',
-      severity: 'info',
-      actorName: 'Store Manager',
-      actorRole: 'Manager',
+      eventType: "PURCHASE_RECEIPT",
+      severity: "info",
+      actorName: "Store Manager",
+      actorRole: "Manager",
       details: `Received inward goods for PO #${po.orderNumber} from ${po.supplierName}`,
-      entityType: 'PurchaseOrder',
-      entityId: po.orderNumber
+      entityType: "PurchaseOrder",
+      entityId: po.orderNumber,
     });
 
     this.saveToDisk();
@@ -544,53 +618,65 @@ class DataStore {
     return this.data.sales;
   }
   getSaleById(id: string): SaleInvoice | undefined {
-    return this.data.sales.find(s => s.id === id);
+    return this.data.sales.find((s) => s.id === id);
   }
   getSaleByBillNumber(billNumber: string): SaleInvoice | undefined {
-    return this.data.sales.find(s => s.billNumber.toLowerCase() === billNumber.toLowerCase());
+    return this.data.sales.find(
+      (s) => s.billNumber.toLowerCase() === billNumber.toLowerCase(),
+    );
   }
 
-  createSale(saleData: Omit<SaleInvoice, 'id' | 'billNumber' | 'date'> & { billNumber?: string }): SaleInvoice {
+  createSale(
+    saleData: Omit<SaleInvoice, "id" | "billNumber" | "date"> & {
+      billNumber?: string;
+    },
+  ): SaleInvoice {
     const invoiceCount = this.data.sales.length + 1050;
-    const billNumber = saleData.billNumber || `${this.data.settings.invoicePrefix || 'MED-2026-'}${invoiceCount}`;
+    const billNumber =
+      saleData.billNumber ||
+      `${this.data.settings.invoicePrefix || "MED-2026-"}${invoiceCount}`;
     const newInvoice: SaleInvoice = {
       ...saleData,
       id: `inv-${Date.now()}`,
       billNumber,
       date: new Date().toISOString(),
-      status: 'Completed',
+      status: "Completed",
     };
 
     // Automated Inventory Deduction & FIFO Batch Allocation
     newInvoice.items.forEach((item: CartItem) => {
-      const prod = this.data.products.find(p => p.id === item.productId);
+      const prod = this.data.products.find((p) => p.id === item.productId);
       if (prod) {
         const qtyBefore = prod.stock;
         prod.stock = Math.max(0, prod.stock - item.quantity);
         prod.totalSalesCount = (prod.totalSalesCount || 0) + item.quantity;
 
         // Auto update product status
-        if (prod.stock <= 0) prod.status = 'Out of Stock';
-        else if (prod.stock <= prod.minStockLevel) prod.status = 'Low Stock';
-        else prod.status = 'In Stock';
+        if (prod.stock <= 0) prod.status = "Out of Stock";
+        else if (prod.stock <= prod.minStockLevel) prod.status = "Low Stock";
+        else prod.status = "In Stock";
 
         // Deduct from batches using FIFO if available
         if (prod.batches && prod.batches.length > 0) {
           let qtyToDeduct = item.quantity;
           // Sort batches by earliest expiry date (FIFO)
-          prod.batches.sort((a, b) => new Date(a.expiryDate).getTime() - new Date(b.expiryDate).getTime());
+          prod.batches.sort(
+            (a, b) =>
+              new Date(a.expiryDate).getTime() -
+              new Date(b.expiryDate).getTime(),
+          );
           for (const b of prod.batches) {
             if (qtyToDeduct <= 0) break;
             const deduction = Math.min(b.currentStock, qtyToDeduct);
             b.currentStock -= deduction;
             qtyToDeduct -= deduction;
-            if (b.currentStock <= 0) b.status = 'Expired';
+            if (b.currentStock <= 0) b.status = "Expired";
           }
         }
 
         // Record Inventory Movement
         this.addInventoryMovement({
-          type: 'SALE',
+          type: "SALE",
           productId: prod.id,
           productName: prod.name,
           sku: prod.sku,
@@ -599,26 +685,31 @@ class DataStore {
           quantityBefore: qtyBefore,
           quantityAfter: prod.stock,
           reason: `Sale Bill #${newInvoice.billNumber}`,
-          referenceType: 'Sale',
+          referenceType: "Sale",
           referenceId: newInvoice.id,
           referenceNumber: newInvoice.billNumber,
-          actor: newInvoice.staffName || 'Cashier'
+          actor: newInvoice.staffName || "Cashier",
         });
       }
     });
 
     // Update customer stats & loyalty points
     if (newInvoice.customerId) {
-      const cust = this.data.customers.find(c => c.id === newInvoice.customerId);
+      const cust = this.data.customers.find(
+        (c) => c.id === newInvoice.customerId,
+      );
       if (cust) {
         cust.totalPurchases = (cust.totalPurchases || 0) + 1;
         cust.totalSpent = (cust.totalSpent || 0) + newInvoice.grandTotal;
-        cust.lastPurchaseDate = new Date().toISOString().split('T')[0];
-        const pointsEarned = Math.floor((newInvoice.grandTotal / 100) * (this.data.settings.loyaltyPointsPer100 || 5));
+        cust.lastPurchaseDate = new Date().toISOString().split("T")[0];
+        const pointsEarned = Math.floor(
+          (newInvoice.grandTotal / 100) *
+            (this.data.settings.loyaltyPointsPer100 || 5),
+        );
         cust.loyaltyPoints = (cust.loyaltyPoints || 0) + pointsEarned;
-        if (cust.totalSpent > 50000) cust.loyaltyTier = 'Platinum';
-        else if (cust.totalSpent > 25000) cust.loyaltyTier = 'Gold';
-        else if (cust.totalSpent > 10000) cust.loyaltyTier = 'Silver';
+        if (cust.totalSpent > 50000) cust.loyaltyTier = "Platinum";
+        else if (cust.totalSpent > 25000) cust.loyaltyTier = "Gold";
+        else if (cust.totalSpent > 10000) cust.loyaltyTier = "Silver";
       }
     }
 
@@ -626,22 +717,22 @@ class DataStore {
 
     // Audit Log
     this.addAuditLog({
-      eventType: 'SALE',
-      severity: 'info',
-      actorName: newInvoice.staffName || 'Cashier',
-      actorRole: 'Pharmacist',
+      eventType: "SALE",
+      severity: "info",
+      actorName: newInvoice.staffName || "Cashier",
+      actorRole: "Pharmacist",
       details: `Sale Bill #${newInvoice.billNumber} created for ₹${newInvoice.grandTotal} (${newInvoice.paymentMethod})`,
-      entityType: 'Sale',
-      entityId: newInvoice.billNumber
+      entityType: "Sale",
+      entityId: newInvoice.billNumber,
     });
 
     // Add notification for sale
     this.addNotification({
       id: `notif-${Date.now()}`,
-      title: 'New Sale Completed',
-      message: `Bill #${newInvoice.billNumber} of ₹${newInvoice.grandTotal.toLocaleString('en-IN')} completed via ${newInvoice.paymentMethod}.`,
-      type: 'sale',
-      severity: 'success',
+      title: "New Sale Completed",
+      message: `Bill #${newInvoice.billNumber} of ₹${newInvoice.grandTotal.toLocaleString("en-IN")} completed via ${newInvoice.paymentMethod}.`,
+      type: "sale",
+      severity: "success",
       read: false,
       link: `/sales`,
       createdAt: new Date().toISOString(),
@@ -655,34 +746,40 @@ class DataStore {
   getReturns(): ReturnRecord[] {
     return this.data.returns;
   }
-  processReturn(returnData: Omit<ReturnRecord, 'id' | 'returnNumber' | 'date'>): ReturnRecord {
-    const returnNumber = `RET-2026-${String(this.data.returns.length + 1).padStart(4, '0')}`;
+  processReturn(
+    returnData: Omit<ReturnRecord, "id" | "returnNumber" | "date">,
+  ): ReturnRecord {
+    const returnNumber = `RET-2026-${String(this.data.returns.length + 1).padStart(4, "0")}`;
     const newReturn: ReturnRecord = {
       ...returnData,
       id: `ret-${Date.now()}`,
       returnNumber,
       date: new Date().toISOString(),
-      status: 'Processed'
+      status: "Processed",
     };
 
     // Update original invoice status
-    const inv = this.data.sales.find(s => s.id === returnData.originalInvoiceId || s.billNumber === returnData.billNumber);
+    const inv = this.data.sales.find(
+      (s) =>
+        s.id === returnData.originalInvoiceId ||
+        s.billNumber === returnData.billNumber,
+    );
     if (inv) {
-      inv.status = 'Partially Refunded';
+      inv.status = "Partially Refunded";
     }
 
     // Restock items if condition is 'Restockable'
-    returnData.items.forEach(retItem => {
-      if (retItem.condition === 'Restockable') {
-        const prod = this.data.products.find(p => p.id === retItem.productId);
+    returnData.items.forEach((retItem) => {
+      if (retItem.condition === "Restockable") {
+        const prod = this.data.products.find((p) => p.id === retItem.productId);
         if (prod) {
           const qtyBefore = prod.stock;
           prod.stock += retItem.quantity;
-          if (prod.stock > prod.minStockLevel) prod.status = 'In Stock';
-          else if (prod.stock > 0) prod.status = 'Low Stock';
+          if (prod.stock > prod.minStockLevel) prod.status = "In Stock";
+          else if (prod.stock > 0) prod.status = "Low Stock";
 
           this.addInventoryMovement({
-            type: 'RETURN_RESTOCK',
+            type: "RETURN_RESTOCK",
             productId: prod.id,
             productName: prod.name,
             sku: prod.sku,
@@ -691,23 +788,23 @@ class DataStore {
             quantityBefore: qtyBefore,
             quantityAfter: prod.stock,
             reason: `Return Restock #${newReturn.returnNumber} (${retItem.reason})`,
-            referenceType: 'Return',
+            referenceType: "Return",
             referenceId: newReturn.id,
             referenceNumber: newReturn.returnNumber,
-            actor: returnData.staffName || 'Pharmacist'
+            actor: returnData.staffName || "Pharmacist",
           });
         }
       }
     });
 
     this.addAuditLog({
-      eventType: 'RETURN',
-      severity: 'info',
-      actorName: returnData.staffName || 'Pharmacist',
-      actorRole: 'Pharmacist',
+      eventType: "RETURN",
+      severity: "info",
+      actorName: returnData.staffName || "Pharmacist",
+      actorRole: "Pharmacist",
       details: `Processed Return #${newReturn.returnNumber} for Bill #${returnData.billNumber} (Refund: ₹${returnData.totalRefund})`,
-      entityType: 'Return',
-      entityId: newReturn.returnNumber
+      entityType: "Return",
+      entityId: newReturn.returnNumber,
     });
 
     this.data.returns.unshift(newReturn);
@@ -719,23 +816,25 @@ class DataStore {
   getStockAdjustments(): StockAdjustment[] {
     return this.data.stockAdjustments;
   }
-  createStockAdjustment(adj: Omit<StockAdjustment, 'id' | 'date'>): StockAdjustment {
+  createStockAdjustment(
+    adj: Omit<StockAdjustment, "id" | "date">,
+  ): StockAdjustment {
     const newAdj: StockAdjustment = {
       ...adj,
       id: `adj-${Date.now()}`,
       date: new Date().toISOString(),
     };
 
-    const prod = this.data.products.find(p => p.id === adj.productId);
+    const prod = this.data.products.find((p) => p.id === adj.productId);
     if (prod) {
       const qtyBefore = prod.stock;
       prod.stock = adj.quantityAfter;
-      if (prod.stock <= 0) prod.status = 'Out of Stock';
-      else if (prod.stock <= prod.minStockLevel) prod.status = 'Low Stock';
-      else prod.status = 'In Stock';
+      if (prod.stock <= 0) prod.status = "Out of Stock";
+      else if (prod.stock <= prod.minStockLevel) prod.status = "Low Stock";
+      else prod.status = "In Stock";
 
       this.addInventoryMovement({
-        type: 'ADJUSTMENT',
+        type: "ADJUSTMENT",
         productId: prod.id,
         productName: prod.name,
         sku: prod.sku,
@@ -743,20 +842,20 @@ class DataStore {
         quantityDelta: adj.quantityChanged,
         quantityBefore: qtyBefore,
         quantityAfter: prod.stock,
-        reason: `${adj.reason}${adj.notes ? ` - ${adj.notes}` : ''}`,
-        referenceType: 'StockAdjustment',
+        reason: `${adj.reason}${adj.notes ? ` - ${adj.notes}` : ""}`,
+        referenceType: "StockAdjustment",
         referenceId: newAdj.id,
-        actor: adj.staffName || 'Manager'
+        actor: adj.staffName || "Manager",
       });
 
       this.addAuditLog({
-        eventType: 'STOCK_ADJUSTMENT',
-        severity: 'warning',
-        actorName: adj.staffName || 'Manager',
-        actorRole: 'Manager',
-        details: `Adjusted stock for ${prod.name} (${adj.quantityChanged > 0 ? '+' : ''}${adj.quantityChanged}): ${adj.reason}`,
-        entityType: 'Product',
-        entityId: prod.id
+        eventType: "STOCK_ADJUSTMENT",
+        severity: "warning",
+        actorName: adj.staffName || "Manager",
+        actorRole: "Manager",
+        details: `Adjusted stock for ${prod.name} (${adj.quantityChanged > 0 ? "+" : ""}${adj.quantityChanged}): ${adj.reason}`,
+        entityType: "Product",
+        entityId: prod.id,
       });
     }
 
@@ -779,14 +878,14 @@ class DataStore {
     return user;
   }
   updateUser(id: string, updates: Partial<User>): User | null {
-    const idx = this.data.users.findIndex(u => u.id === id);
+    const idx = this.data.users.findIndex((u) => u.id === id);
     if (idx === -1) return null;
     this.data.users[idx] = { ...this.data.users[idx], ...updates };
     this.saveToDisk();
     return this.data.users[idx];
   }
   deleteUser(id: string): boolean {
-    const idx = this.data.users.findIndex(u => u.id === id);
+    const idx = this.data.users.findIndex((u) => u.id === id);
     if (idx === -1) return false;
     this.data.users.splice(idx, 1);
     this.saveToDisk();
@@ -803,7 +902,7 @@ class DataStore {
     return notif;
   }
   markNotificationAsRead(id: string): boolean {
-    const n = this.data.notifications.find(item => item.id === id);
+    const n = this.data.notifications.find((item) => item.id === id);
     if (n) {
       n.read = true;
       this.saveToDisk();
@@ -812,7 +911,9 @@ class DataStore {
     return false;
   }
   markAllNotificationsRead(): void {
-    this.data.notifications.forEach(n => { n.read = true; });
+    this.data.notifications.forEach((n) => {
+      n.read = true;
+    });
     this.saveToDisk();
   }
   clearNotifications(): void {
@@ -827,13 +928,13 @@ class DataStore {
   updateSettings(updates: Partial<StoreSettings>): StoreSettings {
     this.data.settings = { ...this.data.settings, ...updates };
     this.addAuditLog({
-      eventType: 'SETTINGS_CHANGE',
-      severity: 'warning',
-      actorName: 'Store Owner',
-      actorRole: 'Store Owner',
-      details: `Updated store configuration parameters: ${Object.keys(updates).join(', ')}`,
-      entityType: 'StoreSettings',
-      entityId: 'settings'
+      eventType: "SETTINGS_CHANGE",
+      severity: "warning",
+      actorName: "Store Owner",
+      actorRole: "Store Owner",
+      details: `Updated store configuration parameters: ${Object.keys(updates).join(", ")}`,
+      entityType: "StoreSettings",
+      entityId: "settings",
     });
     this.saveToDisk();
     return this.data.settings;
@@ -842,16 +943,20 @@ class DataStore {
   // --- INVENTORY MOVEMENTS LEDGER ---
   getInventoryMovements(productId?: string): InventoryMovement[] {
     if (productId) {
-      return this.data.inventoryMovements.filter(m => m.productId === productId);
+      return this.data.inventoryMovements.filter(
+        (m) => m.productId === productId,
+      );
     }
     return this.data.inventoryMovements;
   }
 
-  addInventoryMovement(mov: Omit<InventoryMovement, 'id' | 'timestamp'>): InventoryMovement {
+  addInventoryMovement(
+    mov: Omit<InventoryMovement, "id" | "timestamp">,
+  ): InventoryMovement {
     const newMov: InventoryMovement = {
       ...mov,
       id: `mov-${Date.now()}-${crypto.randomInt(1000, 9999)}`,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     };
     this.data.inventoryMovements.unshift(newMov);
     // Keep max 2000 ledger entries in JSON store
@@ -867,11 +972,11 @@ class DataStore {
     return this.data.auditLogs;
   }
 
-  addAuditLog(log: Omit<AuditLog, 'id' | 'timestamp'>): AuditLog {
+  addAuditLog(log: Omit<AuditLog, "id" | "timestamp">): AuditLog {
     const newLog: AuditLog = {
       ...log,
       id: `aud-${Date.now()}-${crypto.randomInt(1000, 9999)}`,
-      timestamp: new Date().toISOString()
+      timestamp: new Date().toISOString(),
     };
     this.data.auditLogs.unshift(newLog);
     // Keep max 2000 audit logs
@@ -902,7 +1007,7 @@ class DataStore {
   }
 
   addInboxQuery(
-    input: Omit<CustomerQueryItem, 'id' | 'timestamp' | 'read' | 'replies'>
+    input: Omit<CustomerQueryItem, "id" | "timestamp" | "read" | "replies">,
   ): CustomerQueryItem {
     if (!Array.isArray(this.data.inboxQueries)) {
       this.data.inboxQueries = [];
@@ -913,27 +1018,30 @@ class DataStore {
       timestamp: new Date().toISOString(),
       read: false,
       starred: false,
-      replies: []
+      replies: [],
     };
     this.data.inboxQueries.unshift(item);
 
     // Also push an unread notification for Admin bell
     this.data.notifications.unshift({
       id: `notif-${Date.now()}`,
-      type: 'subscriber',
+      type: "subscriber",
       title: `New Customer Query: ${item.subject}`,
       message: `${item.name} (${item.email}) sent a message (${item.refCode}).`,
       timestamp: new Date().toISOString(),
-      read: false
+      read: false,
     });
 
     this.saveToDisk();
     return item;
   }
 
-  updateInboxQuery(id: string, patch: Partial<CustomerQueryItem>): CustomerQueryItem | null {
+  updateInboxQuery(
+    id: string,
+    patch: Partial<CustomerQueryItem>,
+  ): CustomerQueryItem | null {
     if (!Array.isArray(this.data.inboxQueries)) return null;
-    const idx = this.data.inboxQueries.findIndex(q => q.id === id);
+    const idx = this.data.inboxQueries.findIndex((q) => q.id === id);
     if (idx === -1) return null;
     this.data.inboxQueries[idx] = { ...this.data.inboxQueries[idx], ...patch };
     this.saveToDisk();
@@ -943,7 +1051,7 @@ class DataStore {
   deleteInboxQuery(id: string): boolean {
     if (!Array.isArray(this.data.inboxQueries)) return false;
     const before = this.data.inboxQueries.length;
-    this.data.inboxQueries = this.data.inboxQueries.filter(q => q.id !== id);
+    this.data.inboxQueries = this.data.inboxQueries.filter((q) => q.id !== id);
     if (this.data.inboxQueries.length !== before) {
       this.saveToDisk();
       return true;
@@ -953,48 +1061,51 @@ class DataStore {
 
   // --- RAG KNOWLEDGE BASE / GUIDELINES ---
   getKnowledgeDocs(): KnowledgeDoc[] {
-    if (!Array.isArray(this.data.knowledgeDocs) || this.data.knowledgeDocs.length === 0) {
+    if (
+      !Array.isArray(this.data.knowledgeDocs) ||
+      this.data.knowledgeDocs.length === 0
+    ) {
       this.data.knowledgeDocs = [
         {
-          id: 'kb-privacy',
-          title: 'Mediseba Privacy & DPDP Act 2023 Policy',
-          category: 'Privacy Policy',
+          id: "kb-privacy",
+          title: "Mediseba Privacy & DPDP Act 2023 Policy",
+          category: "Privacy Policy",
           content:
-            'Mediseba strictly protects patient medical records, prescriptions, and personal contact information under the Digital Personal Data Protection (DPDP) Act 2023. Prescriptions are encrypted and reviewed solely by licensed B.Pharm pharmacists. We never sell or share customer data with third-party advertisers.',
-          updatedAt: new Date().toISOString()
+            "Mediseba strictly protects patient medical records, prescriptions, and personal contact information under the Digital Personal Data Protection (DPDP) Act 2023. Prescriptions are encrypted and reviewed solely by licensed B.Pharm pharmacists. We never sell or share customer data with third-party advertisers.",
+          updatedAt: new Date().toISOString(),
         },
         {
-          id: 'kb-refund',
-          title: 'Refund, Return & Replacement Policy',
-          category: 'Refund & Return Policy',
+          id: "kb-refund",
+          title: "Refund, Return & Replacement Policy",
+          category: "Refund & Return Policy",
           content:
-            'Unopened, tamper-evident OTC healthcare items and daily wellness goods may be returned within 7 days of delivery for a full refund or replacement. Under the Drugs and Cosmetics Act 1940, opened prescription medicines, refrigerated 2°C–8°C cold-chain biologics/insulin, and infant formulas cannot be returned unless damaged or incorrect upon delivery. Approved refunds are processed within 3–5 business days to the original payment method.',
-          updatedAt: new Date().toISOString()
+            "Unopened, tamper-evident OTC healthcare items and daily wellness goods may be returned within 7 days of delivery for a full refund or replacement. Under the Drugs and Cosmetics Act 1940, opened prescription medicines, refrigerated 2°C–8°C cold-chain biologics/insulin, and infant formulas cannot be returned unless damaged or incorrect upon delivery. Approved refunds are processed within 3–5 business days to the original payment method.",
+          updatedAt: new Date().toISOString(),
         },
         {
-          id: 'kb-rx',
-          title: 'Prescription Verification & Product Availability Policy',
-          category: 'Product & Rx Policy',
+          id: "kb-rx",
+          title: "Prescription Verification & Product Availability Policy",
+          category: "Product & Rx Policy",
           content:
-            'Schedule H and H1 medicines require a valid doctor prescription with RMP registration number. Our registered pharmacists verify uploaded prescriptions within 10 minutes before dispatch. Express 2-hour delivery is available across Mumbai Central (free on orders above ₹499).',
-          updatedAt: new Date().toISOString()
+            "Schedule H and H1 medicines require a valid doctor prescription with RMP registration number. Our registered pharmacists verify uploaded prescriptions within 10 minutes before dispatch. Express 2-hour delivery is available across Mumbai Central (free on orders above ₹499).",
+          updatedAt: new Date().toISOString(),
         },
         {
-          id: 'kb-tech',
-          title: 'Technical & Account Support Guidelines',
-          category: 'Technical Support',
+          id: "kb-tech",
+          title: "Technical & Account Support Guidelines",
+          category: "Technical Support",
           content:
-            'Customers can sign in using Google, Facebook, Email & Password, or Mobile OTP. Sessions automatically log out after 1 hour of inactivity for security. Guests can browse and add items to their bag for their current browser session, and must sign in to complete checkout. For order tracking, use Track Order with your Order ID (e.g., MED-ORD-8821). For technical issues, submit a query via Contact Us.',
-          updatedAt: new Date().toISOString()
+            "Customers can sign in using Google, Facebook, Email & Password, or Mobile OTP. Sessions automatically log out after 1 hour of inactivity for security. Guests can browse and add items to their bag for their current browser session, and must sign in to complete checkout. For order tracking, use Track Order with your Order ID (e.g., MED-ORD-8821). For technical issues, submit a query via Contact Us.",
+          updatedAt: new Date().toISOString(),
         },
         {
-          id: 'kb-clinical',
-          title: 'General Symptom & Fever Educational Guidelines',
-          category: 'Clinical Guidelines',
+          id: "kb-clinical",
+          title: "General Symptom & Fever Educational Guidelines",
+          category: "Clinical Guidelines",
           content:
-            'For mild fever or body ache, general educational guidance includes staying hydrated with oral rehydration salts (ORS) and rest; over-the-counter antipyretics such as Paracetamol are commonly discussed for temporary fever relief, while seeking urgent medical care if fever exceeds 102°F (38.9°C), lasts beyond 48 hours, or is accompanied by breathing difficulty or rash. Never take any pill or medication without proper consultation and approval from a licensed doctor.',
-          updatedAt: new Date().toISOString()
-        }
+            "For mild fever or body ache, general educational guidance includes staying hydrated with oral rehydration salts (ORS) and rest; over-the-counter antipyretics such as Paracetamol are commonly discussed for temporary fever relief, while seeking urgent medical care if fever exceeds 102°F (38.9°C), lasts beyond 48 hours, or is accompanied by breathing difficulty or rash. Never take any pill or medication without proper consultation and approval from a licensed doctor.",
+          updatedAt: new Date().toISOString(),
+        },
       ];
       this.saveToDisk();
     }

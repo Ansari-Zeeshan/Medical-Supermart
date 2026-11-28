@@ -1,6 +1,13 @@
-import React, { useState, useEffect } from 'react';
-import { Phone, ShieldCheck, KeyRound, ArrowRight, CheckCircle2, RefreshCw } from 'lucide-react';
-import { Modal } from '../common/Modal.js';
+import React, { useState, useEffect } from "react";
+import {
+  Phone,
+  ShieldCheck,
+  KeyRound,
+  ArrowRight,
+  CheckCircle2,
+  RefreshCw,
+} from "lucide-react";
+import { Modal } from "../common/Modal.js";
 
 interface PhoneVerifyModalProps {
   isOpen: boolean;
@@ -13,43 +20,56 @@ export const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({
   isOpen,
   onClose,
   currentPhone,
-  onVerified
+  onVerified,
 }) => {
-  const [step, setStep] = useState<'enter_phone' | 'verify_otp'>('enter_phone');
-  const [newDigits, setNewDigits] = useState('');
-  const [otpInput, setOtpInput] = useState('');
-  const [generatedOtp, setGeneratedOtp] = useState('');
-  const [error, setError] = useState('');
+  const [step, setStep] = useState<"enter_phone" | "verify_otp">("enter_phone");
+  const [newDigits, setNewDigits] = useState("");
+  const [otpInput, setOtpInput] = useState("");
+  const [generatedOtp, setGeneratedOtp] = useState("");
+  const [error, setError] = useState("");
   const [resendTimer, setResendTimer] = useState(0);
 
   useEffect(() => {
     if (!isOpen) {
-      setStep('enter_phone');
-      setNewDigits('');
-      setOtpInput('');
-      setGeneratedOtp('');
-      setError('');
+      setStep("enter_phone");
+      setNewDigits("");
+      setOtpInput("");
+      setGeneratedOtp("");
+      setError("");
       setResendTimer(0);
     }
   }, [isOpen]);
 
   useEffect(() => {
     if (resendTimer <= 0) return;
-    const t = setTimeout(() => setResendTimer(r => r - 1), 1000);
+    const t = setTimeout(() => setResendTimer((r) => r - 1), 1000);
     return () => clearTimeout(t);
   }, [resendTimer]);
 
   const sendOtp = () => {
-    const clean = newDigits.replace(/\D/g, '');
+    const clean = newDigits.replace(/\D/g, "");
+
     if (clean.length !== 10) {
-      setError('Please enter a valid 10-digit mobile number.');
+      setError("Please enter a valid 10-digit mobile number.");
       return;
     }
-    const code = Math.floor(100000 + Math.random() * 900000).toString();
+
+    // Generate a cryptographically secure 6-digit OTP
+    const max = 0x100000000; // 2^32
+    const range = 900000;
+    const limit = Math.floor(max / range) * range;
+    const randomValues = new Uint32Array(1);
+
+    do {
+      window.crypto.getRandomValues(randomValues);
+    } while (randomValues[0] >= limit);
+
+    const code = (100000 + (randomValues[0] % range)).toString();
+
     setGeneratedOtp(code);
-    setOtpInput('');
-    setError('');
-    setStep('verify_otp');
+    setOtpInput("");
+    setError("");
+    setStep("verify_otp");
     setResendTimer(30);
   };
 
@@ -60,16 +80,16 @@ export const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({
 
   const handleVerifySubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanOtp = otpInput.replace(/\D/g, '');
+    const cleanOtp = otpInput.replace(/\D/g, "");
     if (cleanOtp.length !== 6) {
-      setError('Please enter the complete 6-digit OTP.');
+      setError("Please enter the complete 6-digit OTP.");
       return;
     }
     if (cleanOtp !== generatedOtp) {
-      setError('Invalid 6-digit OTP. Please check the code and try again.');
+      setError("Invalid 6-digit OTP. Please check the code and try again.");
       return;
     }
-    const clean = newDigits.replace(/\D/g, '');
+    const clean = newDigits.replace(/\D/g, "");
     const formatted = `+91 ${clean.slice(0, 5)} ${clean.slice(5)}`;
     onVerified(formatted);
     onClose();
@@ -87,7 +107,9 @@ export const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({
       <div className="space-y-4">
         <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--hair)] text-xs flex items-center justify-between">
           <span className="text-[var(--muted)]">Current Number:</span>
-          <span className="font-mono font-bold text-[var(--ink)]">{currentPhone}</span>
+          <span className="font-mono font-bold text-[var(--ink)]">
+            {currentPhone}
+          </span>
         </div>
 
         {error && (
@@ -96,7 +118,7 @@ export const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({
           </div>
         )}
 
-        {step === 'enter_phone' ? (
+        {step === "enter_phone" ? (
           <form onSubmit={handleSendSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <label className="text-xs font-bold text-[var(--ink)] block">
@@ -110,9 +132,11 @@ export const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({
                   type="tel"
                   maxLength={10}
                   value={newDigits}
-                  onChange={e => {
-                    setNewDigits(e.target.value.replace(/\D/g, '').slice(0, 10));
-                    setError('');
+                  onChange={(e) => {
+                    setNewDigits(
+                      e.target.value.replace(/\D/g, "").slice(0, 10),
+                    );
+                    setError("");
                   }}
                   placeholder="98XXXXXXXX"
                   autoFocus
@@ -146,7 +170,7 @@ export const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({
                 <span>6-Digit OTP Delivered to +91 {newDigits}</span>
               </p>
               <p className="text-[11px] text-[var(--muted)]">
-                SMS Verification Code (Demo):{' '}
+                SMS Verification Code (Demo):{" "}
                 <strong className="font-mono text-[var(--ink)] bg-[#F4C24A]/25 px-1.5 py-0.5 rounded">
                   {generatedOtp}
                 </strong>
@@ -161,7 +185,7 @@ export const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({
                 </label>
                 <button
                   type="button"
-                  onClick={() => setStep('enter_phone')}
+                  onClick={() => setStep("enter_phone")}
                   className="text-[11px] font-bold text-[#86600A] dark:text-[#F4C24A] hover:underline cursor-pointer"
                 >
                   Change Number
@@ -172,9 +196,9 @@ export const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({
                 inputMode="numeric"
                 maxLength={6}
                 value={otpInput}
-                onChange={e => {
-                  setOtpInput(e.target.value.replace(/\D/g, '').slice(0, 6));
-                  setError('');
+                onChange={(e) => {
+                  setOtpInput(e.target.value.replace(/\D/g, "").slice(0, 6));
+                  setError("");
                 }}
                 placeholder="• • • • • •"
                 autoFocus
@@ -190,7 +214,9 @@ export const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({
                 className="text-xs font-bold text-[var(--muted)] hover:text-[var(--ink)] disabled:opacity-50 flex items-center gap-1 cursor-pointer"
               >
                 <RefreshCw className="w-3 h-3" />
-                <span>{resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Resend OTP'}</span>
+                <span>
+                  {resendTimer > 0 ? `Resend in ${resendTimer}s` : "Resend OTP"}
+                </span>
               </button>
 
               <button

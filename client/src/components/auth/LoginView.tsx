@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Lock,
   Mail,
@@ -20,41 +20,44 @@ import {
   Copy,
   Check,
   X,
-  Loader2
-} from 'lucide-react';
-import { useAuth } from '../../context/AuthContext.js';
-import { useTheme } from '../../context/ThemeContext.js';
-import { Button } from '../common/Button.js';
-import { api } from '../../services/api.js';
-import { validatePasswordStrength } from '../../utils/passwordPolicy.js';
+  Loader2,
+} from "lucide-react";
+import { useAuth } from "../../context/AuthContext.js";
+import { useTheme } from "../../context/ThemeContext.js";
+import { Button } from "../common/Button.js";
+import { api } from "../../services/api.js";
+import { validatePasswordStrength } from "../../utils/passwordPolicy.js";
 
 interface LoginViewProps {
   onLoginSuccess?: () => void;
   onBackToPublic?: () => void;
 }
 
-export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPublic }) => {
+export const LoginView: React.FC<LoginViewProps> = ({
+  onLoginSuccess,
+  onBackToPublic,
+}) => {
   const { login, loading } = useAuth();
   const { theme, toggleTheme } = useTheme();
 
   // Login form state
-  const [email, setEmail] = useState<string>('owner@mediseba.com');
-  const [password, setPassword] = useState<string>('Owner@Med2026');
+  const [email, setEmail] = useState<string>("owner@mediseba.com");
+  const [password, setPassword] = useState<string>("Owner@Med2026");
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   // 2FA Challenge state
   const [is2FAStep, setIs2FAStep] = useState(false);
-  const [otpCode, setOtpCode] = useState('');
+  const [otpCode, setOtpCode] = useState("");
 
   // Password reset modal state
   const [isForgotModalOpen, setIsForgotModalOpen] = useState(false);
   const [forgotStep, setForgotStep] = useState<1 | 2>(1);
-  const [recoveryEmail, setRecoveryEmail] = useState('');
-  const [recoveryOtp, setRecoveryOtp] = useState('');
-  const [resetNewPassword, setResetNewPassword] = useState('');
-  const [resetConfirmPassword, setResetConfirmPassword] = useState('');
+  const [recoveryEmail, setRecoveryEmail] = useState("");
+  const [recoveryOtp, setRecoveryOtp] = useState("");
+  const [resetNewPassword, setResetNewPassword] = useState("");
+  const [resetConfirmPassword, setResetConfirmPassword] = useState("");
   const [resetLoading, setResetLoading] = useState(false);
   const [resetError, setResetError] = useState<string | null>(null);
   const [forgotSuccess, setForgotSuccess] = useState<string | null>(null);
@@ -66,14 +69,39 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
   const [copiedRole, setCopiedRole] = useState<string | null>(null);
 
   const defaultRolesList = [
-    { role: 'Store Owner', email: 'owner@mediseba.com', pass: 'Owner@Med2026', scope: 'Full Admin & Financial Control' },
-    { role: 'Cashier', email: 'cashier@mediseba.com', pass: 'Cashier@Med2026', scope: 'POS Counter & Customer Billing' },
-    { role: 'Inventory Manager', email: 'inventory@mediseba.com', pass: 'Inventory@Med2026', scope: 'Stock, POs & Supplier Receipts' },
-    { role: 'Viewer', email: 'viewer@mediseba.com', pass: 'Viewer@Med2026', scope: 'Read-Only Audit & Reports' },
-    { role: 'Pharmacist', email: 'pharmacist@mediseba.com', pass: 'Pharma@Med2026', scope: 'Prescription & Clinical Verifications' }
+    {
+      role: "Store Owner",
+      email: "owner@mediseba.com",
+      pass: "Owner@Med2026",
+      scope: "Full Admin & Financial Control",
+    },
+    {
+      role: "Cashier",
+      email: "cashier@mediseba.com",
+      pass: "Cashier@Med2026",
+      scope: "POS Counter & Customer Billing",
+    },
+    {
+      role: "Inventory Manager",
+      email: "inventory@mediseba.com",
+      pass: "Inventory@Med2026",
+      scope: "Stock, POs & Supplier Receipts",
+    },
+    {
+      role: "Viewer",
+      email: "viewer@mediseba.com",
+      pass: "Viewer@Med2026",
+      scope: "Read-Only Audit & Reports",
+    },
+    {
+      role: "Pharmacist",
+      email: "pharmacist@mediseba.com",
+      pass: "Pharma@Med2026",
+      scope: "Prescription & Clinical Verifications",
+    },
   ];
 
-  const handleApplyCredential = (item: typeof defaultRolesList[0]) => {
+  const handleApplyCredential = (item: (typeof defaultRolesList)[0]) => {
     setEmail(item.email);
     setPassword(item.pass);
     setError(null);
@@ -86,11 +114,11 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
     setError(null);
 
     if (!email) {
-      setError('Please enter your work email address.');
+      setError("Please enter your work email address.");
       return;
     }
     if (!password) {
-      setError('Please enter your security password.');
+      setError("Please enter your security password.");
       return;
     }
 
@@ -98,7 +126,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
       const res = await login({
         email,
         password,
-        otp: is2FAStep ? otpCode : undefined
+        otp: is2FAStep ? otpCode : undefined,
       });
 
       // If backend responded with 2FA requirement
@@ -112,7 +140,10 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
         onLoginSuccess();
       }
     } catch (err: any) {
-      setError(err?.message || 'Authentication failed. Please verify your credentials.');
+      setError(
+        err?.message ||
+          "Authentication failed. Please verify your credentials.",
+      );
     }
   };
 
@@ -121,7 +152,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
     setError(null);
 
     if (!otpCode || otpCode.length < 6) {
-      setError('Please enter the 6-digit authentication code.');
+      setError("Please enter the 6-digit authentication code.");
       return;
     }
 
@@ -129,22 +160,25 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
       await login({
         email,
         password,
-        otp: otpCode.trim()
+        otp: otpCode.trim(),
       });
 
       if (onLoginSuccess) {
         onLoginSuccess();
       }
     } catch (err: any) {
-      setError(err?.message || 'Invalid 2FA code. Please check your authenticator app.');
+      setError(
+        err?.message ||
+          "Invalid 2FA code. Please check your authenticator app.",
+      );
     }
   };
 
   const handleProceedToOtpStep = (e: React.FormEvent) => {
     e.preventDefault();
     setResetError(null);
-    if (!recoveryEmail || !recoveryEmail.includes('@')) {
-      setResetError('Please enter a valid registered terminal email.');
+    if (!recoveryEmail || !recoveryEmail.includes("@")) {
+      setResetError("Please enter a valid registered terminal email.");
       return;
     }
     setForgotStep(2);
@@ -155,17 +189,22 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
     setResetError(null);
 
     if (!recoveryOtp || recoveryOtp.trim().length !== 6) {
-      setResetError('Please enter the 6-digit Authenticator verification code.');
+      setResetError(
+        "Please enter the 6-digit Authenticator verification code.",
+      );
       return;
     }
 
     if (!resetPasswordValidation.isValid) {
-      setResetError(resetPasswordValidation.message || 'Password does not meet required policy criteria.');
+      setResetError(
+        resetPasswordValidation.message ||
+          "Password does not meet required policy criteria.",
+      );
       return;
     }
 
     if (resetNewPassword !== resetConfirmPassword) {
-      setResetError('New passwords do not match.');
+      setResetError("New passwords do not match.");
       return;
     }
 
@@ -174,10 +213,13 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
       const res = await api.resetPassword({
         email: recoveryEmail.trim(),
         otp: recoveryOtp.trim(),
-        newPassword: resetNewPassword
+        newPassword: resetNewPassword,
       });
 
-      setForgotSuccess(res.message || 'Password successfully reset and hashed. You may now sign in.');
+      setForgotSuccess(
+        res.message ||
+          "Password successfully reset and hashed. You may now sign in.",
+      );
       setEmail(recoveryEmail.trim());
       setPassword(resetNewPassword);
 
@@ -185,13 +227,16 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
         setIsForgotModalOpen(false);
         setForgotSuccess(null);
         setForgotStep(1);
-        setRecoveryEmail('');
-        setRecoveryOtp('');
-        setResetNewPassword('');
-        setResetConfirmPassword('');
+        setRecoveryEmail("");
+        setRecoveryOtp("");
+        setResetNewPassword("");
+        setResetConfirmPassword("");
       }, 2500);
     } catch (err: any) {
-      setResetError(err.message || 'Failed to reset password. Please check your Authenticator OTP code.');
+      setResetError(
+        err.message ||
+          "Failed to reset password. Please check your Authenticator OTP code.",
+      );
     } finally {
       setResetLoading(false);
     }
@@ -212,15 +257,21 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
             <ArrowLeft className="w-3.5 h-3.5 text-[#F4C24A]" />
             <span>Return to Public Storefront</span>
           </button>
-        ) : <div />}
+        ) : (
+          <div />
+        )}
 
         <div className="flex items-center gap-3">
           <button
             onClick={toggleTheme}
             className="p-2.5 rounded-2xl text-[var(--muted)] hover:text-[var(--ink)] bg-[var(--card)] border border-[var(--edge)] shadow-xs transition-colors cursor-pointer"
-            title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
+            title={`Switch to ${theme === "light" ? "Dark" : "Light"} Mode`}
           >
-            {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4 text-[#F4C24A]" />}
+            {theme === "light" ? (
+              <Moon className="w-4 h-4" />
+            ) : (
+              <Sun className="w-4 h-4 text-[#F4C24A]" />
+            )}
           </button>
         </div>
       </div>
@@ -239,7 +290,8 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
           </span>
         </div>
         <p className="text-xs text-[var(--muted)] font-medium max-w-sm mx-auto">
-          Restricted management console for Store Owner, Pharmacist, Cashier & Inventory Auditor.
+          Restricted management console for Store Owner, Pharmacist, Cashier &
+          Inventory Auditor.
         </p>
       </div>
 
@@ -267,15 +319,19 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
             {/* Standard Login Form */}
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[var(--ink)] block">
+                <label
+                  htmlFor="staff-email"
+                  className="text-xs font-semibold text-[var(--ink)] block"
+                >
                   Work Email Address
                 </label>
                 <div className="relative">
                   <Mail className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
+                    id="staff-email"
                     type="email"
                     value={email}
-                    onChange={e => {
+                    onChange={(e) => {
                       setEmail(e.target.value);
                       setError(null);
                     }}
@@ -288,7 +344,10 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs font-semibold text-[var(--ink)] block">
+                  <label
+                    htmlFor="staff-password"
+                    className="text-xs font-semibold text-[var(--ink)] block"
+                  >
                     Security Password
                   </label>
                   <button
@@ -305,9 +364,10 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                 <div className="relative">
                   <Lock className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
-                    type={showPassword ? 'text' : 'password'}
+                    id="staff-password"
+                    type={showPassword ? "text" : "password"}
                     value={password}
-                    onChange={e => setPassword(e.target.value)}
+                    onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter hashed password"
                     required
                     className="w-full pl-10 pr-10 py-2.5 text-xs bg-white/60 dark:bg-white/5 border border-[var(--edge)] rounded-xl text-[var(--ink)] placeholder-[var(--muted)] focus:outline-hidden focus:border-[#F4C24A] transition-all"
@@ -317,7 +377,11 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--muted)] hover:text-[var(--ink)] cursor-pointer"
                   >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    {showPassword ? (
+                      <EyeOff className="w-4 h-4" />
+                    ) : (
+                      <Eye className="w-4 h-4" />
+                    )}
                   </button>
                 </div>
               </div>
@@ -328,7 +392,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                   <input
                     type="checkbox"
                     checked={rememberMe}
-                    onChange={e => setRememberMe(e.target.checked)}
+                    onChange={(e) => setRememberMe(e.target.checked)}
                     className="rounded border-[var(--edge)] accent-[#F4C24A] cursor-pointer"
                   />
                   <span>Remember this terminal session</span>
@@ -344,7 +408,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                 icon={<ArrowRight className="w-4 h-4 stroke-[2.5]" />}
                 className="w-full justify-center font-bold text-xs py-3 mt-2 shadow-sm shadow-[#F4C24A]/25"
               >
-                {loading ? 'Authenticating Terminal...' : 'Sign In to Terminal'}
+                {loading ? "Authenticating Terminal..." : "Sign In to Terminal"}
               </Button>
             </form>
           </>
@@ -364,15 +428,21 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                 <ArrowLeft className="w-4 h-4" />
               </button>
               <div>
-                <h2 className="text-base font-bold text-[var(--ink)]">Two-Factor Authentication</h2>
-                <p className="text-[11px] text-[var(--muted)]">Security verification required for {email}</p>
+                <h2 className="text-base font-bold text-[var(--ink)]">
+                  Two-Factor Authentication
+                </h2>
+                <p className="text-[11px] text-[var(--muted)]">
+                  Security verification required for {email}
+                </p>
               </div>
             </div>
 
             <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 dark:text-amber-400 flex items-start gap-2.5">
               <Smartphone className="w-5 h-5 shrink-0 mt-0.5 text-[#F4C24A]" />
               <p className="text-[11px] leading-relaxed">
-                Open <strong>Google Authenticator</strong>, <strong>1Password</strong>, or your TOTP mobile app and enter the 6-digit code for Mediseba ERP.
+                Open <strong>Google Authenticator</strong>,{" "}
+                <strong>1Password</strong>, or your TOTP mobile app and enter
+                the 6-digit code for Mediseba ERP.
               </p>
             </div>
 
@@ -385,16 +455,19 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
 
             <form onSubmit={handleVerify2FA} className="space-y-4">
               <div className="space-y-1.5 text-center">
-                <label className="text-xs font-semibold text-[var(--ink)] block">
+                <label
+                  htmlFor="two-factor-otp"
+                  className="text-xs font-semibold text-[var(--ink)] block"
+                >
                   6-Digit OTP Security Code
                 </label>
                 <input
+                  id="two-factor-otp"
                   type="text"
                   maxLength={6}
-                  autoFocus
                   value={otpCode}
-                  onChange={e => {
-                    setOtpCode(e.target.value.replace(/\D/g, ''));
+                  onChange={(e) => {
+                    setOtpCode(e.target.value.replace(/\D/g, ""));
                     setError(null);
                   }}
                   placeholder="000000"
@@ -410,7 +483,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                 icon={<ArrowRight className="w-4 h-4 stroke-[2.5]" />}
                 className="w-full justify-center font-bold text-xs py-3 shadow-sm shadow-[#F4C24A]/25"
               >
-                {loading ? 'Verifying OTP Code...' : 'Verify & Enter Terminal'}
+                {loading ? "Verifying OTP Code..." : "Verify & Enter Terminal"}
               </Button>
             </form>
           </div>
@@ -427,16 +500,22 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
               <Info className="w-3.5 h-3.5 text-[#F4C24A]" />
               Staff Login Credentials Reference
             </span>
-            {showCredentialsHelper ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+            {showCredentialsHelper ? (
+              <ChevronUp className="w-3.5 h-3.5" />
+            ) : (
+              <ChevronDown className="w-3.5 h-3.5" />
+            )}
           </button>
 
           {showCredentialsHelper && (
             <div className="space-y-1.5 p-2.5 rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] text-[11px]">
               <p className="text-[10px] text-[var(--muted)] mb-1">
-                Click any role to populate its bcrypt-hashed account into the form:
+                Click any role to populate its bcrypt-hashed account into the
+                form:
               </p>
               {defaultRolesList.map((item) => (
-                <div
+                <button
+                  type="button"
                   key={item.role}
                   onClick={() => handleApplyCredential(item)}
                   className="p-2 rounded-xl border border-[var(--edge)] bg-white/40 dark:bg-white/5 hover:border-[#F4C24A] transition-all cursor-pointer flex items-center justify-between gap-2"
@@ -448,12 +527,18 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                         {item.pass}
                       </span>
                     </p>
-                    <p className="text-[10px] text-[var(--muted)] truncate">{item.email}</p>
+                    <p className="text-[10px] text-[var(--muted)] truncate">
+                      {item.email}
+                    </p>
                   </div>
                   <div className="shrink-0 text-[10px] font-semibold text-[#F4C24A]">
-                    {copiedRole === item.role ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3 h-3 text-[var(--muted)]" />}
+                    {copiedRole === item.role ? (
+                      <Check className="w-3.5 h-3.5 text-emerald-500" />
+                    ) : (
+                      <Copy className="w-3 h-3 text-[var(--muted)]" />
+                    )}
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           )}
@@ -479,8 +564,12 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                   <KeyRound className="w-5 h-5 stroke-[2.2]" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-[var(--ink)]">Reset Terminal Access</h3>
-                  <p className="text-[11px] text-[var(--muted)]">2FA Authenticator Verification</p>
+                  <h3 className="text-sm font-bold text-[var(--ink)]">
+                    Reset Terminal Access
+                  </h3>
+                  <p className="text-[11px] text-[var(--muted)]">
+                    2FA Authenticator Verification
+                  </p>
                 </div>
               </div>
               <button
@@ -501,7 +590,10 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
             <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-900/90 dark:text-amber-200/90 flex items-start gap-2">
               <Info className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
               <p className="text-[11px] leading-relaxed">
-                <strong>Notice:</strong> To reset your password, you must verify your identity using a 6-digit code from your Authenticator app (Google Authenticator, Microsoft Authenticator, Authy, or 1Password).
+                <strong>Notice:</strong> To reset your password, you must verify
+                your identity using a 6-digit code from your Authenticator app
+                (Google Authenticator, Microsoft Authenticator, Authy, or
+                1Password).
               </p>
             </div>
 
@@ -515,28 +607,34 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
             {forgotSuccess ? (
               <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs flex items-center gap-2.5">
                 <CheckCircle2 className="w-5 h-5 shrink-0" />
-                <span className="font-semibold leading-relaxed">{forgotSuccess}</span>
+                <span className="font-semibold leading-relaxed">
+                  {forgotSuccess}
+                </span>
               </div>
             ) : forgotStep === 1 ? (
               <form onSubmit={handleProceedToOtpStep} className="space-y-4">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[var(--ink)] block">
+                  <label
+                    htmlFor="recovery-email"
+                    className="text-xs font-semibold text-[var(--ink)] block"
+                  >
                     Registered Terminal Email
                   </label>
                   <input
+                    id="recovery-email"
                     type="email"
                     value={recoveryEmail}
-                    onChange={e => {
+                    onChange={(e) => {
                       setRecoveryEmail(e.target.value);
                       setResetError(null);
                     }}
                     placeholder="e.g. owner@mediseba.com"
                     required
-                    autoFocus
                     className="w-full px-3.5 py-2.5 text-xs bg-white/60 dark:bg-white/5 border border-[var(--edge)] rounded-xl text-[var(--ink)] focus:outline-hidden focus:border-[#F4C24A]"
                   />
                   <p className="text-[11px] text-[var(--muted)]">
-                    Enter the staff account email associated with your Authenticator setup.
+                    Enter the staff account email associated with your
+                    Authenticator setup.
                   </p>
                 </div>
 
@@ -553,18 +651,25 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                     type="submit"
                     variant="brand"
                     size="sm"
-                    disabled={!recoveryEmail || !recoveryEmail.includes('@')}
+                    disabled={!recoveryEmail || !recoveryEmail.includes("@")}
                   >
                     Next: Verify Authenticator Code
                   </Button>
                 </div>
               </form>
             ) : (
-              <form onSubmit={handleResetPasswordWithOtp} className="space-y-3.5">
+              <form
+                onSubmit={handleResetPasswordWithOtp}
+                className="space-y-3.5"
+              >
                 <div className="p-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] flex items-center justify-between text-xs">
                   <div className="truncate">
-                    <span className="text-[10px] text-[var(--muted)] block">Resetting access for:</span>
-                    <span className="font-bold text-[var(--ink)] truncate block">{recoveryEmail}</span>
+                    <span className="text-[10px] text-[var(--muted)] block">
+                      Resetting access for:
+                    </span>
+                    <span className="font-bold text-[var(--ink)] truncate block">
+                      {recoveryEmail}
+                    </span>
                   </div>
                   <button
                     type="button"
@@ -576,35 +681,43 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[var(--ink)] block">
+                  <label
+                    htmlFor="recovery-otp"
+                    className="text-xs font-semibold text-[var(--ink)] block"
+                  >
                     6-Digit Authenticator Code
                   </label>
                   <input
+                    id="recovery-otp"
                     type="text"
                     maxLength={6}
                     value={recoveryOtp}
-                    onChange={e => {
-                      setRecoveryOtp(e.target.value.replace(/\D/g, ''));
+                    onChange={(e) => {
+                      setRecoveryOtp(e.target.value.replace(/\D/g, ""));
                       setResetError(null);
                     }}
                     placeholder="000 000"
-                    autoFocus
                     required
                     className="w-full text-center tracking-[0.35em] font-mono text-lg font-bold py-2 px-3 bg-white/60 dark:bg-white/5 border border-[var(--edge)] rounded-xl text-[var(--ink)] focus:outline-hidden focus:border-[#F4C24A]"
                   />
                   <p className="text-[10px] text-[var(--muted)] text-center">
-                    Check Google Authenticator, Microsoft Authenticator, Authy, or 1Password
+                    Check Google Authenticator, Microsoft Authenticator, Authy,
+                    or 1Password
                   </p>
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[var(--ink)] block">
+                  <label
+                    htmlFor="reset-new-password"
+                    className="text-xs font-semibold text-[var(--ink)] block"
+                  >
                     New Terminal Password
                   </label>
                   <input
+                    id="reset-new-password"
                     type="password"
                     value={resetNewPassword}
-                    onChange={e => {
+                    onChange={(e) => {
                       setResetNewPassword(e.target.value);
                       setResetError(null);
                     }}
@@ -618,30 +731,56 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                 {resetNewPassword.length > 0 && (
                   <div className="p-3 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] space-y-2 text-[11px]">
                     <div className="flex items-center justify-between">
-                      <span className="font-bold text-[var(--ink)]">Password Policy Checklist</span>
-                      <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${resetPasswordValidation.isValid ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400' : 'bg-amber-500/10 text-amber-600 dark:text-amber-400'}`}>
-                        {resetPasswordValidation.isValid ? 'All Criteria Met' : 'Incomplete'}
+                      <span className="font-bold text-[var(--ink)]">
+                        Password Policy Checklist
+                      </span>
+                      <span
+                        className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${resetPasswordValidation.isValid ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400" : "bg-amber-500/10 text-amber-600 dark:text-amber-400"}`}
+                      >
+                        {resetPasswordValidation.isValid
+                          ? "All Criteria Met"
+                          : "Incomplete"}
                       </span>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                      <span className={`flex items-center gap-1.5 ${resetPasswordValidation.checks.hasMinLength ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-[var(--muted)]'}`}>
-                        <Check className={`w-3.5 h-3.5 ${resetPasswordValidation.checks.hasMinLength ? 'opacity-100' : 'opacity-25'}`} />
+                      <span
+                        className={`flex items-center gap-1.5 ${resetPasswordValidation.checks.hasMinLength ? "text-emerald-600 dark:text-emerald-400 font-semibold" : "text-[var(--muted)]"}`}
+                      >
+                        <Check
+                          className={`w-3.5 h-3.5 ${resetPasswordValidation.checks.hasMinLength ? "opacity-100" : "opacity-25"}`}
+                        />
                         At least 8 characters
                       </span>
-                      <span className={`flex items-center gap-1.5 ${resetPasswordValidation.checks.hasUpperCase ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-[var(--muted)]'}`}>
-                        <Check className={`w-3.5 h-3.5 ${resetPasswordValidation.checks.hasUpperCase ? 'opacity-100' : 'opacity-25'}`} />
+                      <span
+                        className={`flex items-center gap-1.5 ${resetPasswordValidation.checks.hasUpperCase ? "text-emerald-600 dark:text-emerald-400 font-semibold" : "text-[var(--muted)]"}`}
+                      >
+                        <Check
+                          className={`w-3.5 h-3.5 ${resetPasswordValidation.checks.hasUpperCase ? "opacity-100" : "opacity-25"}`}
+                        />
                         1 Uppercase letter (A-Z)
                       </span>
-                      <span className={`flex items-center gap-1.5 ${resetPasswordValidation.checks.hasLowerCase ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-[var(--muted)]'}`}>
-                        <Check className={`w-3.5 h-3.5 ${resetPasswordValidation.checks.hasLowerCase ? 'opacity-100' : 'opacity-25'}`} />
+                      <span
+                        className={`flex items-center gap-1.5 ${resetPasswordValidation.checks.hasLowerCase ? "text-emerald-600 dark:text-emerald-400 font-semibold" : "text-[var(--muted)]"}`}
+                      >
+                        <Check
+                          className={`w-3.5 h-3.5 ${resetPasswordValidation.checks.hasLowerCase ? "opacity-100" : "opacity-25"}`}
+                        />
                         1 Lowercase letter (a-z)
                       </span>
-                      <span className={`flex items-center gap-1.5 ${resetPasswordValidation.checks.hasNumber ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-[var(--muted)]'}`}>
-                        <Check className={`w-3.5 h-3.5 ${resetPasswordValidation.checks.hasNumber ? 'opacity-100' : 'opacity-25'}`} />
+                      <span
+                        className={`flex items-center gap-1.5 ${resetPasswordValidation.checks.hasNumber ? "text-emerald-600 dark:text-emerald-400 font-semibold" : "text-[var(--muted)]"}`}
+                      >
+                        <Check
+                          className={`w-3.5 h-3.5 ${resetPasswordValidation.checks.hasNumber ? "opacity-100" : "opacity-25"}`}
+                        />
                         1 Number (0-9)
                       </span>
-                      <span className={`flex items-center gap-1.5 sm:col-span-2 ${resetPasswordValidation.checks.hasSpecialChar ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-[var(--muted)]'}`}>
-                        <Check className={`w-3.5 h-3.5 ${resetPasswordValidation.checks.hasSpecialChar ? 'opacity-100' : 'opacity-25'}`} />
+                      <span
+                        className={`flex items-center gap-1.5 sm:col-span-2 ${resetPasswordValidation.checks.hasSpecialChar ? "text-emerald-600 dark:text-emerald-400 font-semibold" : "text-[var(--muted)]"}`}
+                      >
+                        <Check
+                          className={`w-3.5 h-3.5 ${resetPasswordValidation.checks.hasSpecialChar ? "opacity-100" : "opacity-25"}`}
+                        />
                         1 Special symbol (!@#$%^&*()_+-=[]&#123;&#125;)
                       </span>
                     </div>
@@ -649,13 +788,17 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                 )}
 
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-[var(--ink)] block">
+                  <label
+                    htmlFor="reset-confirm-password"
+                    className="text-xs font-semibold text-[var(--ink)] block"
+                  >
                     Confirm New Password
                   </label>
                   <input
+                    id="reset-confirm-password"
                     type="password"
                     value={resetConfirmPassword}
-                    onChange={e => {
+                    onChange={(e) => {
                       setResetConfirmPassword(e.target.value);
                       setResetError(null);
                     }}
@@ -663,9 +806,12 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                     required
                     className="w-full px-3.5 py-2 text-xs bg-white/60 dark:bg-white/5 border border-[var(--edge)] rounded-xl text-[var(--ink)] focus:outline-hidden focus:border-[#F4C24A]"
                   />
-                  {resetConfirmPassword.length > 0 && resetNewPassword !== resetConfirmPassword && (
-                    <p className="text-[11px] text-rose-500 font-medium">Passwords do not match.</p>
-                  )}
+                  {resetConfirmPassword.length > 0 &&
+                    resetNewPassword !== resetConfirmPassword && (
+                      <p className="text-[11px] text-rose-500 font-medium">
+                        Passwords do not match.
+                      </p>
+                    )}
                 </div>
 
                 <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--edge)]">
@@ -681,10 +827,23 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess, onBackToPu
                     type="submit"
                     variant="brand"
                     size="sm"
-                    disabled={resetLoading || recoveryOtp.trim().length !== 6 || !resetPasswordValidation.isValid || resetNewPassword !== resetConfirmPassword}
-                    icon={resetLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <CheckCircle2 className="w-3.5 h-3.5 stroke-[2.5]" />}
+                    disabled={
+                      resetLoading ||
+                      recoveryOtp.trim().length !== 6 ||
+                      !resetPasswordValidation.isValid ||
+                      resetNewPassword !== resetConfirmPassword
+                    }
+                    icon={
+                      resetLoading ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      ) : (
+                        <CheckCircle2 className="w-3.5 h-3.5 stroke-[2.5]" />
+                      )
+                    }
                   >
-                    {resetLoading ? 'Resetting Password...' : 'Reset & Save Password'}
+                    {resetLoading
+                      ? "Resetting Password..."
+                      : "Reset & Save Password"}
                   </Button>
                 </div>
               </form>
