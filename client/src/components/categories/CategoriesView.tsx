@@ -31,7 +31,7 @@ export const CategoriesView: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchCats();
+    void fetchCats();
   }, []);
 
   useEffect(() => {
@@ -74,7 +74,7 @@ export const CategoriesView: React.FC = () => {
         await api.createCategory({ name, description, color });
       }
       setIsModalOpen(false);
-      fetchCats();
+      void fetchCats();
     } catch (err) {
       console.error(err);
     }
@@ -90,7 +90,7 @@ export const CategoriesView: React.FC = () => {
       setDeleting(true);
       await api.deleteCategory(deleteTarget.id);
       setDeleteTarget(null);
-      fetchCats();
+      void fetchCats();
     } catch (err) {
       console.error(err);
     } finally {
@@ -176,10 +176,10 @@ export const CategoriesView: React.FC = () => {
       >
         <form onSubmit={handleSave} className="space-y-5">
           <div className="modal-stagger">
-            <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+            <label htmlFor="field-categoriesview-179" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
               Category Title *
             </label>
-            <input
+            <input id="field-categoriesview-179"
               type="text"
               required
               value={name}
@@ -190,10 +190,10 @@ export const CategoriesView: React.FC = () => {
           </div>
 
           <div className="modal-stagger">
-            <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+            <label htmlFor="field-categoriesview-193" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
               Description
             </label>
-            <textarea
+            <textarea id="field-categoriesview-193"
               rows={3}
               value={description}
               onChange={e => setDescription(e.target.value)}
@@ -203,11 +203,11 @@ export const CategoriesView: React.FC = () => {
           </div>
 
           <div className="modal-stagger">
-            <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+            <label htmlFor="field-categoriesview-206" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
               Accent Color
             </label>
             <div className="flex items-center gap-3">
-              <input
+              <input id="field-categoriesview-206"
                 type="color"
                 value={color}
                 onChange={e => setColor(e.target.value)}

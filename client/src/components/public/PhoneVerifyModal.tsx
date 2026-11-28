@@ -121,14 +121,14 @@ export const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({
         {step === "enter_phone" ? (
           <form onSubmit={handleSendSubmit} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[var(--ink)] block">
+              <label htmlFor="field-phoneverifymodal-124" className="text-xs font-bold text-[var(--ink)] block">
                 Enter New 10-Digit Mobile Number
               </label>
               <div className="flex items-center gap-2">
                 <span className="px-3 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] text-xs font-mono font-bold text-[var(--muted)]">
                   +91
                 </span>
-                <input
+                <input id="field-phoneverifymodal-124"
                   type="tel"
                   maxLength={10}
                   value={newDigits}
@@ -139,7 +139,6 @@ export const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({
                     setError("");
                   }}
                   placeholder="98XXXXXXXX"
-                  autoFocus
                   className="flex-1 px-3.5 py-2.5 text-sm font-mono rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] text-[var(--ink)] focus:outline-hidden focus:border-[#F4C24A]"
                 />
               </div>
@@ -201,7 +200,6 @@ export const PhoneVerifyModal: React.FC<PhoneVerifyModalProps> = ({
                   setError("");
                 }}
                 placeholder="• • • • • •"
-                autoFocus
                 className="w-full px-4 py-3 text-center text-lg tracking-[0.45em] font-mono font-extrabold rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] text-[var(--ink)] focus:outline-hidden focus:border-[#F4C24A]"
               />
             </div>

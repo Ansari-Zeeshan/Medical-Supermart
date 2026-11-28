@@ -46,7 +46,7 @@ export const CustomersView: React.FC<CustomersViewProps> = ({
   };
 
   useEffect(() => {
-    fetchCustomers();
+    void fetchCustomers();
   }, [debouncedSearch]);
 
   // Top 5 customers for the lifetime spend bars

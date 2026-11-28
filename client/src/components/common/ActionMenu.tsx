@@ -58,7 +58,7 @@ export const ActionMenu: React.FC<ActionMenuProps> = ({
     <div ref={menuRef} className={`relative inline-block text-left ${className}`}>
       {/* Trigger */}
       {trigger ? (
-        <div onClick={() => setIsOpen(!isOpen)} className="cursor-pointer">
+        <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setIsOpen(!isOpen); } }} onClick={() => setIsOpen(!isOpen)} className="cursor-pointer">
           {trigger}
         </div>
       ) : (

@@ -428,8 +428,8 @@ export const SettingsView: React.FC = () => {
             <form onSubmit={handleSaveProfile} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Full name</label>
-                  <input
+                  <label htmlFor="field-settingsview-431" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Full name</label>
+                  <input id="field-settingsview-431"
                     type="text"
                     value={profileName}
                     onChange={e => setProfileName(e.target.value)}
@@ -439,8 +439,8 @@ export const SettingsView: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Role & Authority</label>
-                  <input
+                  <label htmlFor="field-settingsview-442" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Role & Authority</label>
+                  <input id="field-settingsview-442"
                     type="text"
                     value={profileRole}
                     disabled
@@ -449,8 +449,8 @@ export const SettingsView: React.FC = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Email address</label>
-                  <input
+                  <label htmlFor="field-settingsview-452" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Email address</label>
+                  <input id="field-settingsview-452"
                     type="email"
                     value={profileEmail}
                     onChange={e => setProfileEmail(e.target.value)}
@@ -463,8 +463,8 @@ export const SettingsView: React.FC = () => {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Contact telephone</label>
-                  <input
+                  <label htmlFor="field-settingsview-466" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Contact telephone</label>
+                  <input id="field-settingsview-466"
                     type="text"
                     value={profilePhone}
                     onChange={e => setProfilePhone(e.target.value)}
@@ -502,8 +502,8 @@ export const SettingsView: React.FC = () => {
             {/* Store Identity */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Company / Supermart Name</label>
-                <input
+                <label htmlFor="field-settingsview-505" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Company / Supermart Name</label>
+                <input id="field-settingsview-505"
                   type="text"
                   value={settings.storeName}
                   onChange={e => handleSettingsField('storeName', e.target.value)}
@@ -512,8 +512,8 @@ export const SettingsView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">City / District</label>
-                <input
+                <label htmlFor="field-settingsview-515" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">City / District</label>
+                <input id="field-settingsview-515"
                   type="text"
                   value={settings.address.split(',')[3]?.trim() || 'Mumbai'}
                   onChange={e => {
@@ -780,7 +780,7 @@ export const SettingsView: React.FC = () => {
                           size="xs"
                           icon={codeCopied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
                           onClick={() => {
-                            navigator.clipboard.writeText('MEDISEBA-AUTH-7X9K-2026');
+                            void navigator.clipboard.writeText('MEDISEBA-AUTH-7X9K-2026');
                             setCodeCopied(true);
                             setTimeout(() => setCodeCopied(false), 2000);
                           }}
@@ -791,11 +791,11 @@ export const SettingsView: React.FC = () => {
                     </div>
 
                     <div className="space-y-2">
-                      <label className="text-xs font-semibold text-[var(--ink)] block">
+                      <label htmlFor="field-settingsview-794" className="text-xs font-semibold text-[var(--ink)] block">
                         Test 6-Digit TOTP Verification Code
                       </label>
                       <div className="flex items-center gap-3">
-                        <input
+                        <input id="field-settingsview-794"
                           type="text"
                           maxLength={6}
                           placeholder="000 000"
@@ -907,9 +907,9 @@ export const SettingsView: React.FC = () => {
 
             <form onSubmit={handleChangePassword} className="space-y-4 max-w-xl">
               <div>
-                <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Current Password</label>
+                <label htmlFor="field-settingsview-910" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Current Password</label>
                 <div className="relative">
-                  <input
+                  <input id="field-settingsview-910"
                     type={showCurrentPassword ? 'text' : 'password'}
                     value={currentPassword}
                     onChange={e => setCurrentPassword(e.target.value)}
@@ -928,9 +928,9 @@ export const SettingsView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">New Password</label>
+                <label htmlFor="field-settingsview-931" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">New Password</label>
                 <div className="relative">
-                  <input
+                  <input id="field-settingsview-931"
                     type={showNewPassword ? 'text' : 'password'}
                     value={newPassword}
                     onChange={e => setNewPassword(e.target.value)}
@@ -983,8 +983,8 @@ export const SettingsView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Confirm New Password</label>
-                <input
+                <label htmlFor="field-settingsview-986" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">Confirm New Password</label>
+                <input id="field-settingsview-986"
                   type="password"
                   value={confirmPassword}
                   onChange={e => setConfirmPassword(e.target.value)}
@@ -1139,18 +1139,17 @@ export const SettingsView: React.FC = () => {
                   </div>
                 )}
 
-                <form onSubmit={e => { e.preventDefault(); executePasswordChange(authOtpCode); }} className="space-y-4">
+                <form onSubmit={e => { e.preventDefault(); void executePasswordChange(authOtpCode); }} className="space-y-4">
                   <div className="space-y-1.5">
-                    <label className="text-xs font-bold text-[var(--ink)] block text-center">
+                    <label htmlFor="field-settingsview-1144" className="text-xs font-bold text-[var(--ink)] block text-center">
                       6-Digit Authenticator Code
                     </label>
-                    <input
+                    <input id="field-settingsview-1144"
                       type="text"
                       maxLength={6}
                       value={authOtpCode}
                       onChange={e => setAuthOtpCode(e.target.value.replace(/\D/g, ''))}
                       placeholder="000 000"
-                      autoFocus
                       className="w-full text-center tracking-[0.4em] font-mono text-xl font-bold py-2.5 px-4 bg-black/5 dark:bg-white/5 border border-[var(--edge)] rounded-xl text-[var(--ink)] focus:outline-hidden focus:border-[#F4C24A]"
                     />
                   </div>
@@ -1374,7 +1373,7 @@ export const SettingsView: React.FC = () => {
 
           {/* Theme Option */}
           <div className="space-y-3">
-            <label className="text-sm font-bold text-[var(--ink)] block">Theme</label>
+            <span className="text-sm font-bold text-[var(--ink)] block">Theme</span>
             <p className="text-xs text-[var(--muted)]">
               Dark is charcoal and warm gold; light is warm sand paper.
             </p>
@@ -1422,7 +1421,7 @@ export const SettingsView: React.FC = () => {
 
           {/* Sound / Barcode Scanner Feedback */}
           <div className="space-y-3 pt-3 border-t border-[var(--hair)]">
-            <label className="text-sm font-bold text-[var(--ink)] block">Counter Audio Feedback</label>
+            <span className="text-sm font-bold text-[var(--ink)] block">Counter Audio Feedback</span>
             <p className="text-xs text-[var(--muted)]">
               Audio cues for successful barcode scanning and cash drawer alerts.
             </p>
@@ -1468,10 +1467,10 @@ export const SettingsView: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">
+              <label htmlFor="field-settingsview-1470" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">
                 Drug License (D.L.) Credentials
               </label>
-              <input
+              <input id="field-settingsview-1470"
                 type="text"
                 value={settings.dlNumber}
                 onChange={e => handleSettingsField('dlNumber', e.target.value)}
@@ -1483,10 +1482,10 @@ export const SettingsView: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">
+              <label htmlFor="field-settingsview-1485" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">
                 GSTIN Registration Number
               </label>
-              <input
+              <input id="field-settingsview-1485"
                 type="text"
                 value={settings.gstNumber}
                 onChange={e => handleSettingsField('gstNumber', e.target.value)}
@@ -1498,10 +1497,10 @@ export const SettingsView: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">
+              <label htmlFor="field-settingsview-1500" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">
                 Standard GST Rate %
               </label>
-              <input
+              <input id="field-settingsview-1500"
                 type="number"
                 value={settings.defaultTaxRate}
                 onChange={e => handleSettingsField('defaultTaxRate', Number(e.target.value))}
@@ -1510,10 +1509,10 @@ export const SettingsView: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">
+              <label htmlFor="field-settingsview-1512" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">
                 Invoice Bill Prefix
               </label>
-              <input
+              <input id="field-settingsview-1512"
                 type="text"
                 value={settings.invoicePrefix}
                 onChange={e => handleSettingsField('invoicePrefix', e.target.value)}
@@ -1522,10 +1521,10 @@ export const SettingsView: React.FC = () => {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">
+              <label htmlFor="field-settingsview-1524" className="block text-xs font-semibold mb-1.5 text-[var(--ink)]">
                 Tax Receipt Footer Legal Note
               </label>
-              <textarea
+              <textarea id="field-settingsview-1524"
                 rows={2}
                 value={settings.receiptFooter}
                 onChange={e => handleSettingsField('receiptFooter', e.target.value)}
@@ -1536,7 +1535,7 @@ export const SettingsView: React.FC = () => {
             {/* Inventory Depletion Rules */}
             <div className="sm:col-span-2 space-y-3 pt-2">
               <label className="flex items-center gap-3 p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--hair)] cursor-pointer">
-                <input
+                <span className="sr-only">Toggle option</span><input
                   type="checkbox"
                   checked={settings.enableFifo}
                   onChange={e => handleSettingsField('enableFifo', e.target.checked)}
@@ -1553,7 +1552,7 @@ export const SettingsView: React.FC = () => {
               </label>
 
               <label className="flex items-center gap-3 p-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--hair)] cursor-pointer">
-                <input
+                <span className="sr-only">Toggle option</span><input
                   type="checkbox"
                   checked={settings.allowNegativeStock}
                   onChange={e => handleSettingsField('allowNegativeStock', e.target.checked)}
@@ -1594,7 +1593,7 @@ export const SettingsView: React.FC = () => {
 
             <form onSubmit={handlePublishOffer} className="space-y-3">
               <div>
-                <label className="block text-xs font-semibold mb-1 text-[var(--ink)]">Campaign Type</label>
+                <span className="block text-xs font-semibold mb-1 text-[var(--ink)]">Campaign Type</span>
                 <div className="grid grid-cols-3 gap-2">
                   {(['Sale', 'Offer', 'News'] as const).map(t => (
                     <button
@@ -1614,8 +1613,8 @@ export const SettingsView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1 text-[var(--ink)]">Title / Headline *</label>
-                <input
+                <label htmlFor="field-settingsview-1616" className="block text-xs font-semibold mb-1 text-[var(--ink)]">Title / Headline *</label>
+                <input id="field-settingsview-1616"
                   type="text"
                   required
                   value={offerTitle}
@@ -1627,8 +1626,8 @@ export const SettingsView: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold mb-1 text-[var(--ink)]">Promo Code *</label>
-                  <input
+                  <label htmlFor="field-settingsview-1629" className="block text-xs font-semibold mb-1 text-[var(--ink)]">Promo Code *</label>
+                  <input id="field-settingsview-1629"
                     type="text"
                     required
                     value={offerCode}
@@ -1638,8 +1637,8 @@ export const SettingsView: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold mb-1 text-[var(--ink)]">Discount Badge *</label>
-                  <input
+                  <label htmlFor="field-settingsview-1640" className="block text-xs font-semibold mb-1 text-[var(--ink)]">Discount Badge *</label>
+                  <input id="field-settingsview-1640"
                     type="text"
                     required
                     value={offerDiscount}
@@ -1651,8 +1650,8 @@ export const SettingsView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1 text-[var(--ink)]">Description</label>
-                <textarea
+                <label htmlFor="field-settingsview-1653" className="block text-xs font-semibold mb-1 text-[var(--ink)]">Description</label>
+                <textarea id="field-settingsview-1653"
                   rows={2}
                   value={offerDesc}
                   onChange={e => setOfferDesc(e.target.value)}
@@ -1662,8 +1661,8 @@ export const SettingsView: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1 text-[var(--ink)]">Valid Till</label>
-                <input
+                <label htmlFor="field-settingsview-1664" className="block text-xs font-semibold mb-1 text-[var(--ink)]">Valid Till</label>
+                <input id="field-settingsview-1664"
                   type="text"
                   value={offerValidTill}
                   onChange={e => setOfferValidTill(e.target.value)}

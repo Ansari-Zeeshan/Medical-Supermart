@@ -281,9 +281,9 @@ export const PublicProductsCatalogView: React.FC<PublicProductsCatalogViewProps>
 
       {/* 2. Prescription Filter (SegmentTabs with Translating Pill) */}
       <div className="space-y-2.5">
-        <label className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] block">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] block">
           Prescription Requirement
-        </label>
+        </span>
         <SegmentTabs
           tabs={[
             { key: 'all', label: 'All' },
@@ -301,9 +301,9 @@ export const PublicProductsCatalogView: React.FC<PublicProductsCatalogViewProps>
       {/* 3. Category Filter List */}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <label className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] block">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] block">
             Formulation Category
-          </label>
+          </span>
           <span className="text-[10px] text-[var(--muted)] font-mono">
             {products.length} Items
           </span>
@@ -347,9 +347,9 @@ export const PublicProductsCatalogView: React.FC<PublicProductsCatalogViewProps>
       {/* 4. Price Range Filter */}
       <div className="space-y-3 pt-1 border-t border-[var(--edge)]">
         <div className="flex items-center justify-between">
-          <label className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] block">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] block">
             Price Range
-          </label>
+          </span>
           <span className="text-xs font-bold text-[#86600A] dark:text-[#F4C24A] font-mono">
             ₹{minPrice} — ₹{maxPrice >= 5000 ? '5,000+' : maxPrice}
           </span>
@@ -406,9 +406,9 @@ export const PublicProductsCatalogView: React.FC<PublicProductsCatalogViewProps>
 
       {/* 5. Fast Delivery & Discount Toggles */}
       <div className="space-y-2.5 pt-2 border-t border-[var(--edge)]">
-        <label className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] block">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] block">
           Stock & Offers
-        </label>
+        </span>
 
         {/* In Stock Only Checkbox */}
         <label className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 cursor-pointer text-xs font-medium text-[var(--ink)] transition-colors">
@@ -688,7 +688,7 @@ export const PublicProductsCatalogView: React.FC<PublicProductsCatalogViewProps>
                       >
                         <div>
                           {/* Elevated Studio Product Image Container */}
-                          <div
+                          <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onViewProductDetails(product, activeVariant.id); } }}
                             onClick={() => onViewProductDetails(product, activeVariant.id)}
                             className="h-28 sm:h-32 w-full rounded-xl bg-gradient-to-b from-slate-50 to-slate-100/90 dark:from-white/[0.04] dark:to-white/[0.01] border border-[var(--hair)] flex items-center justify-center relative overflow-hidden mb-2.5 cursor-pointer group-hover:border-[#F4C24A]/40 transition-colors"
                             title="Click to view product details"
@@ -766,7 +766,7 @@ export const PublicProductsCatalogView: React.FC<PublicProductsCatalogViewProps>
                           </div>
 
                           {/* Product Details (Clickable for More Details) */}
-                          <div
+                          <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onViewProductDetails(product, activeVariant.id); } }}
                             onClick={() => onViewProductDetails(product, activeVariant.id)}
                             className="space-y-1 cursor-pointer"
                             title="Click to view complete details"
@@ -799,7 +799,7 @@ export const PublicProductsCatalogView: React.FC<PublicProductsCatalogViewProps>
 
                           {/* Multi-Variant Chips Row */}
                           {variants.length > 1 && (
-                            <div
+                            <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); } }}
                               className="flex items-center gap-1 overflow-x-auto py-1.5 no-scrollbar"
                               style={{ scrollbarWidth: 'none' }}
                               onClick={e => e.stopPropagation()}
@@ -939,7 +939,7 @@ export const PublicProductsCatalogView: React.FC<PublicProductsCatalogViewProps>
       {isMobileFilterOpen && (
         <div className="fixed inset-0 z-50 flex justify-end lg:hidden animate-in fade-in duration-300">
           {/* Frosted Backdrop */}
-          <div
+          <div aria-hidden="true"
             className="fixed inset-0 bg-black/60 backdrop-blur-sm cursor-pointer"
             onClick={() => setIsMobileFilterOpen(false)}
           />

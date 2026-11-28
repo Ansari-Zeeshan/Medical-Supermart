@@ -310,7 +310,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Top Header / Brand Logo (Wharf Style) */}
       <div className={`flex flex-col gap-3 ${collapsed ? 'p-2.5 items-center' : 'p-4'}`}>
         <div className={`flex items-center w-full ${collapsed ? 'flex-col gap-2.5 items-center justify-center' : 'justify-between'}`}>
-          <div
+          <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelectTab('dashboard'); } }}
             onClick={() => onSelectTab('dashboard')}
             className="flex items-center gap-2.5 cursor-pointer group shrink-0"
           >
@@ -343,7 +343,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Quick Search Activity Pill (Ctrl K) */}
         {!collapsed && (
-          <div
+          <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); document.getElementById('global-search-input')?.focus(); } }}
             onClick={() => {
               const searchInput = document.getElementById('global-search-input');
               if (searchInput) searchInput.focus();

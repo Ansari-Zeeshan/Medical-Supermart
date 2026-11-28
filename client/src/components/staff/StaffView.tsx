@@ -324,7 +324,7 @@ export const StaffView: React.FC<StaffViewProps> = ({ initialTab = 'team' }) => 
   };
 
   useEffect(() => {
-    loadData();
+    void loadData();
   }, []);
 
   // Filter out any customer accounts
@@ -372,7 +372,7 @@ export const StaffView: React.FC<StaffViewProps> = ({ initialTab = 'team' }) => 
       await api.updateStaff(memberId, { role: newRole });
     } catch (err) {
       console.error('Failed to update role:', err);
-      loadData();
+      void loadData();
     }
   };
 
@@ -387,7 +387,7 @@ export const StaffView: React.FC<StaffViewProps> = ({ initialTab = 'team' }) => 
         await api.deleteStaff(memberId);
       } catch (err) {
         console.error('Failed to remove teammate:', err);
-        loadData();
+        void loadData();
       }
     }
   };
@@ -604,7 +604,7 @@ export const StaffView: React.FC<StaffViewProps> = ({ initialTab = 'team' }) => 
                     </div>
 
                     {/* Role & Actions Controls */}
-                    <div className="flex items-center gap-3 shrink-0" onClick={e => e.stopPropagation()}>
+                    <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); } }} className="flex items-center gap-3 shrink-0" onClick={e => e.stopPropagation()}>
                       <div className="w-[105px] flex items-center justify-end shrink-0">
                         {isOwner ? (
                           <span className="px-2.5 py-1 rounded-full text-xs font-bold inline-flex items-center gap-1.5 bg-[#F4C24A]/15 text-[#F4C24A] border border-[#F4C24A]/30 shrink-0">
@@ -1116,10 +1116,10 @@ export const StaffView: React.FC<StaffViewProps> = ({ initialTab = 'team' }) => 
       >
         <form onSubmit={handleInviteSubmit} className="space-y-4">
           <div className="modal-stagger">
-            <label className="block text-xs font-bold mb-1 text-[var(--ink)]">
+            <label htmlFor="field-staffview-1119" className="block text-xs font-bold mb-1 text-[var(--ink)]">
               Full Name *
             </label>
-            <input
+            <input id="field-staffview-1119"
               type="text"
               required
               value={name}
@@ -1130,10 +1130,10 @@ export const StaffView: React.FC<StaffViewProps> = ({ initialTab = 'team' }) => 
           </div>
 
           <div className="modal-stagger">
-            <label className="block text-xs font-bold mb-1 text-[var(--ink)]">
+            <label htmlFor="field-staffview-1133" className="block text-xs font-bold mb-1 text-[var(--ink)]">
               Work Email *
             </label>
-            <input
+            <input id="field-staffview-1133"
               type="email"
               required
               value={email}
@@ -1144,9 +1144,9 @@ export const StaffView: React.FC<StaffViewProps> = ({ initialTab = 'team' }) => 
           </div>
 
           <div className="modal-stagger">
-            <label className="block text-xs font-bold mb-1 text-[var(--ink)]">
+            <span className="block text-xs font-bold mb-1 text-[var(--ink)]">
               Assigned Role *
-            </label>
+            </span>
             <SelectDropdown
               className="w-full"
               align="left"
@@ -1163,10 +1163,10 @@ export const StaffView: React.FC<StaffViewProps> = ({ initialTab = 'team' }) => 
           </div>
 
           <div className="modal-stagger">
-            <label className="block text-xs font-bold mb-1 text-[var(--ink)]">
+            <label htmlFor="field-staffview-1166" className="block text-xs font-bold mb-1 text-[var(--ink)]">
               Contact Phone (Optional)
             </label>
-            <input
+            <input id="field-staffview-1166"
               type="text"
               value={phone}
               onChange={e => setPhone(e.target.value)}

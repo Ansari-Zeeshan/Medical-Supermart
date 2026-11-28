@@ -207,7 +207,7 @@ export const InboxView: React.FC<InboxViewProps> = ({ onNavigateTab }) => {
       }
     };
 
-    loadCustomerQueries();
+    void loadCustomerQueries();
     window.addEventListener('mediseba_inbox_updated', loadCustomerQueries);
     return () => {
       active = false;
@@ -531,7 +531,7 @@ export const InboxView: React.FC<InboxViewProps> = ({ onNavigateTab }) => {
                 const isUnread = !msg.read;
 
                 return (
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleSelectMessage(msg); } }}
                     key={msg.id}
                     onClick={() => handleSelectMessage(msg)}
                     className={`p-3 transition-colors cursor-pointer relative flex flex-col gap-1.5 ${
@@ -977,8 +977,8 @@ export const InboxView: React.FC<InboxViewProps> = ({ onNavigateTab }) => {
 
             <form onSubmit={handleCreateNote} className="space-y-3.5 text-xs">
               <div className="space-y-1">
-                <label className="font-semibold text-[var(--ink)]">Alert / Note Subject</label>
-                <input
+                <label htmlFor="field-inboxview-980" className="font-semibold text-[var(--ink)]">Alert / Note Subject</label>
+                <input id="field-inboxview-980"
                   type="text"
                   value={newSubject}
                   onChange={e => setNewSubject(e.target.value)}
@@ -990,8 +990,8 @@ export const InboxView: React.FC<InboxViewProps> = ({ onNavigateTab }) => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="font-semibold text-[var(--ink)]">Category</label>
-                  <select
+                  <label htmlFor="field-inboxview-993" className="font-semibold text-[var(--ink)]">Category</label>
+                  <select id="field-inboxview-993"
                     value={newCategory}
                     onChange={e => setNewCategory(e.target.value as any)}
                     className="w-full px-3.5 py-2 bg-white/60 dark:bg-white/5 border border-[var(--edge)] rounded-xl text-[var(--ink)] focus:outline-hidden focus:border-[#F4C24A]"
@@ -1005,8 +1005,8 @@ export const InboxView: React.FC<InboxViewProps> = ({ onNavigateTab }) => {
                 </div>
 
                 <div className="space-y-1">
-                  <label className="font-semibold text-[var(--ink)]">Priority</label>
-                  <select
+                  <label htmlFor="field-inboxview-1008" className="font-semibold text-[var(--ink)]">Priority</label>
+                  <select id="field-inboxview-1008"
                     value={newPriority}
                     onChange={e => setNewPriority(e.target.value as any)}
                     className="w-full px-3.5 py-2 bg-white/60 dark:bg-white/5 border border-[var(--edge)] rounded-xl text-[var(--ink)] focus:outline-hidden focus:border-[#F4C24A]"
@@ -1020,8 +1020,8 @@ export const InboxView: React.FC<InboxViewProps> = ({ onNavigateTab }) => {
               </div>
 
               <div className="space-y-1">
-                <label className="font-semibold text-[var(--ink)]">Note Body & Operational Guidance</label>
-                <textarea
+                <label htmlFor="field-inboxview-1023" className="font-semibold text-[var(--ink)]">Note Body & Operational Guidance</label>
+                <textarea id="field-inboxview-1023"
                   rows={4}
                   value={newBody}
                   onChange={e => setNewBody(e.target.value)}
@@ -1033,12 +1033,12 @@ export const InboxView: React.FC<InboxViewProps> = ({ onNavigateTab }) => {
 
               {/* Attachment in Compose Modal */}
               <div className="space-y-1.5">
-                <label className="font-semibold text-[var(--ink)] flex items-center justify-between">
+                <label htmlFor="field-inboxview-1036" className="font-semibold text-[var(--ink)] flex items-center justify-between">
                   <span>Attach File or Prescription Scan</span>
                   <span className="text-[10px] text-[var(--muted)]">All file types supported • Max 15 MB</span>
                 </label>
 
-                <input
+                <input id="field-inboxview-1036"
                   type="file"
                   ref={composeFileInputRef}
                   onChange={(e) => handleFileChange(e, setComposeAttachment, setComposeFileError)}

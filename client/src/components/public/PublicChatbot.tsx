@@ -256,7 +256,7 @@ export const PublicChatbot: React.FC = () => {
           <form
             onSubmit={e => {
               e.preventDefault();
-              handleSendMessage();
+              void handleSendMessage();
             }}
             className="p-3 border-t border-[var(--edge)] bg-[var(--card-solid)] flex items-center gap-2"
           >

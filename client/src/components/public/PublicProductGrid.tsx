@@ -217,7 +217,7 @@ export const PublicProductGrid: React.FC<PublicProductGridProps> = ({
                 </div>
 
                 {/* Product Image Box */}
-                <div
+                <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onViewProductDetails(product); } }}
                   onClick={() => onViewProductDetails(product)}
                   className="w-full aspect-[4/3] rounded-2xl bg-white dark:bg-neutral-900 border border-[var(--hair)] p-4 flex flex-col items-center justify-center relative cursor-pointer overflow-hidden group-hover:bg-[#F4C24A]/5 transition-colors"
                 >
@@ -238,7 +238,7 @@ export const PublicProductGrid: React.FC<PublicProductGridProps> = ({
 
                 {/* Product Details */}
                 <div className="pt-3 flex-1 flex flex-col justify-between space-y-2">
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onViewProductDetails(product); } }}
                     onClick={() => onViewProductDetails(product)}
                     className="cursor-pointer space-y-1"
                   >

@@ -71,13 +71,13 @@ export const PointOfSale: React.FC<PointOfSaleProps> = ({
         setLoading(false);
       }
     };
-    init();
+    void init();
   }, []);
 
   // Search products when debounced distinct query changes (100ms)
   useEffect(() => {
     let active = true;
-    (async () => {
+    void (async () => {
       try {
         const res = await api.searchPosProducts(debouncedSearchQuery);
         if (active) setProducts(res || []);
@@ -387,7 +387,7 @@ export const PointOfSale: React.FC<PointOfSaleProps> = ({
                 const isOutOfStock = product.stock <= 0;
 
                 return (
-                  <div
+                  <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); !isOutOfStock && addToCart(product); } }}
                     key={product.id}
                     onClick={() => !isOutOfStock && addToCart(product)}
                     className={`pos-product-card rounded-2xl p-3 border border-[var(--edge)] bg-white/70 dark:bg-white/5 shadow-xs hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between group select-none ${
@@ -718,8 +718,8 @@ export const PointOfSale: React.FC<PointOfSaleProps> = ({
 
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="block text-[10px] text-[var(--muted)] font-semibold mb-0.5">Amount Tendered (₹)</label>
-                      <input
+                      <label htmlFor="field-pointofsale-721" className="block text-[10px] text-[var(--muted)] font-semibold mb-0.5">Amount Tendered (₹)</label>
+                      <input id="field-pointofsale-721"
                         type="number"
                         value={amountReceived}
                         onChange={e => setAmountReceived(e.target.value)}
@@ -728,7 +728,7 @@ export const PointOfSale: React.FC<PointOfSaleProps> = ({
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] text-[var(--muted)] font-semibold mb-0.5">Change to Return (₹)</label>
+                      <span className="block text-[10px] text-[var(--muted)] font-semibold mb-0.5">Change to Return (₹)</span>
                       <div className="w-full px-2.5 py-1.5 text-xs font-mono font-bold text-[#10B981] bg-white/80 dark:bg-black/30 border border-[var(--edge)] rounded-xl">
                         ₹{changeReturned.toFixed(2)}
                       </div>

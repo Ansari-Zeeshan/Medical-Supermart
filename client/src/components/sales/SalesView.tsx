@@ -61,14 +61,14 @@ export const SalesView: React.FC<SalesViewProps> = ({
   // Re-fetch on filter changes (100ms distinct debounce)
   useEffect(() => {
     setPage(1);
-    fetchSales(1, false);
+    void fetchSales(1, false);
   }, [debouncedSearch, dateRange, paymentMethod]);
 
   const handleLoadMore = () => {
     if (loading || loadingMore || sales.length >= totalCount) return;
     const nextPage = page + 1;
     setPage(nextPage);
-    fetchSales(nextPage, true);
+    void fetchSales(nextPage, true);
   };
 
   // Define Columns for Common DataTable Component
@@ -170,7 +170,7 @@ export const SalesView: React.FC<SalesViewProps> = ({
       width: 'w-24',
       align: 'right',
       render: (sale) => (
-        <div className="flex items-center justify-end gap-1" onClick={(e) => e.stopPropagation()}>
+        <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); } }} className="flex items-center justify-end gap-1" onClick={(e) => e.stopPropagation()}>
           <Tooltip content="View & Print Tax Invoice" position="left">
             <button
               type="button"

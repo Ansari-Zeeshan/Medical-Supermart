@@ -54,7 +54,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   };
 
   useEffect(() => {
-    loadData();
+    void loadData();
   }, []);
 
   // Trigger GSAP entrance animations ONCE when data lands (deduplicated)
@@ -227,7 +227,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
         {/* Right: 4 Wharf Side Metric Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
           {/* Card 1: Orders */}
-          <div
+          <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigateTab('sales'); } }}
             onClick={() => onNavigateTab('sales')}
             className="wharf-card p-4 sm:p-5 flex flex-col justify-between cursor-pointer group"
           >
@@ -260,7 +260,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
 
           {/* Card 2: Running Low / Stock Alerts (Wharf Style with item pills) */}
-          <div
+          <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigateTab('low_stock'); } }}
             onClick={() => onNavigateTab('low_stock')}
             className="wharf-card p-4 sm:p-5 flex flex-col justify-between cursor-pointer group"
           >
@@ -293,7 +293,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
           </div>
 
           {/* Card 3: Average Order Value */}
-          <div
+          <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigateTab('reports'); } }}
             onClick={() => onNavigateTab('reports')}
             className="wharf-card p-4 sm:p-5 flex flex-col justify-between cursor-pointer group"
           >

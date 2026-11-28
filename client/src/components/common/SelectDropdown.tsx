@@ -57,7 +57,7 @@ export const SelectDropdown: React.FC<SelectDropdownProps> = ({
     const shouldOpenUpward = spaceBelow < 260 && rect.top > 260;
     setOpenUpward(shouldOpenUpward);
 
-    const parsedMinWidth = parseInt(minWidth, 10) || 190;
+    const parsedMinWidth = Number.parseInt(minWidth, 10) || 190;
     const targetWidth = Math.max(rect.width, parsedMinWidth);
 
     const pos: { top?: number; bottom?: number; left?: number; right?: number; width: number } = {

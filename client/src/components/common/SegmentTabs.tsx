@@ -81,7 +81,7 @@ export const SegmentTabs: React.FC<SegmentTabsProps> = ({
     window.addEventListener('resize', handleResize);
 
     if (document.fonts?.ready) {
-      document.fonts.ready.then(updatePosition);
+      void document.fonts.ready.then(updatePosition);
     }
 
     return () => {

@@ -307,9 +307,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
             {product.flavors && product.flavors.length > 0 && (
               <div className="space-y-1.5 p-3 rounded-2xl bg-black/[0.02] dark:bg-white/[0.02] border border-[var(--edge)]">
                 <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-bold text-[var(--ink)] uppercase tracking-wider flex items-center gap-1.5">
+                  <span className="text-[11px] font-bold text-[var(--ink)] uppercase tracking-wider flex items-center gap-1.5">
                     <span>✨ Variety / Scent / Formulation</span>
-                  </label>
+                  </span>
                   <span className="text-[10px] text-[#86600A] dark:text-[#F4C24A] font-bold">
                     {selectedFlavor}
                   </span>

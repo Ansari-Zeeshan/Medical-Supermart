@@ -135,7 +135,7 @@ export const PublicAnnouncementsBlogs: React.FC<PublicAnnouncementsBlogsProps> =
     });
 
   const handleCopyCode = (id: string, code: string) => {
-    navigator.clipboard?.writeText(code);
+    void navigator.clipboard?.writeText(code);
     setCopiedCodeId(id);
     setTimeout(() => setCopiedCodeId(null), 2000);
   };
@@ -143,7 +143,7 @@ export const PublicAnnouncementsBlogs: React.FC<PublicAnnouncementsBlogsProps> =
   const featuredBlog = blogs.find(b => b.featured) || blogs[0];
 
   const handleShare = () => {
-    navigator.clipboard.writeText(window.location.href);
+    void navigator.clipboard.writeText(window.location.href);
     setCopiedLink(true);
     setTimeout(() => setCopiedLink(false), 2000);
   };
@@ -316,7 +316,7 @@ export const PublicAnnouncementsBlogs: React.FC<PublicAnnouncementsBlogsProps> =
 
       {/* Featured Big Article */}
       {selectedCategory === 'All' && !searchQuery && featuredBlog && (
-        <div
+        <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveReadingBlog(featuredBlog); } }}
           onClick={() => setActiveReadingBlog(featuredBlog)}
           className="wharf-card rounded-[28px] overflow-hidden border border-[var(--edge)] cursor-pointer group hover:border-[#F4C24A] transition-all grid grid-cols-1 lg:grid-cols-12 shadow-[var(--shadow)]"
         >
@@ -369,7 +369,7 @@ export const PublicAnnouncementsBlogs: React.FC<PublicAnnouncementsBlogsProps> =
           {filteredBlogs.map(blog => {
             const isPinned = pinnedBlogIds.includes(blog.id);
             return (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveReadingBlog(blog); } }}
                 key={blog.id}
                 onClick={() => setActiveReadingBlog(blog)}
                 className={`wharf-card rounded-[22px] overflow-hidden border cursor-pointer group hover:-translate-y-1 transition-all flex flex-col justify-between shadow-[var(--shadow)] ${

@@ -46,8 +46,8 @@ router.get('/', (req, res) => {
   else if (sort === 'expiry_asc') products.sort((a, b) => new Date(a.expiryDate).getTime() - new Date(b.expiryDate).getTime());
 
   const total = products.length;
-  const pNum = parseInt(page as string, 10);
-  const pLimit = parseInt(limit as string, 10);
+  const pNum = Number.parseInt(page as string, 10);
+  const pLimit = Number.parseInt(limit as string, 10);
   const paginated = products.slice((pNum - 1) * pLimit, pNum * pLimit);
 
   res.json({

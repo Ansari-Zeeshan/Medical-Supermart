@@ -43,7 +43,7 @@ export const KpiCard: React.FC<KpiCardProps> = ({
   };
 
   return (
-    <div
+    <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick?.(); } }}
       onClick={onClick}
       className={`wharf-card p-5 flex flex-col justify-between transition-all duration-200 ${
         onClick ? 'cursor-pointer' : ''

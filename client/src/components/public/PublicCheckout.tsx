@@ -366,7 +366,7 @@ export const PublicCheckout: React.FC<PublicCheckoutProps> = ({
                 {addresses.map(addr => {
                   const isSelected = selectedAddressId === addr.id;
                   return (
-                    <div
+                    <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedAddressId(addr.id); } }}
                       key={addr.id}
                       onClick={() => setSelectedAddressId(addr.id)}
                       className={`p-4 rounded-2xl border transition-all cursor-pointer relative ${
@@ -393,9 +393,9 @@ export const PublicCheckout: React.FC<PublicCheckoutProps> = ({
 
               {/* 1B: Delivery Speed Divider */}
               <div className="pt-4 border-t border-[var(--hair)] space-y-3">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] block">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--muted)] block">
                   Choose Delivery Slot
-                </label>
+                </span>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {[
                     {

@@ -84,7 +84,7 @@ export const StockAlertsView: React.FC<StockAlertsViewProps> = ({
         setLoading(false);
       }
     };
-    loadData();
+    void loadData();
   }, []);
 
   // Build map of supplier names and last movement timestamp per product
@@ -100,7 +100,7 @@ export const StockAlertsView: React.FC<StockAlertsViewProps> = ({
     const map: Record<string, number> = {};
     movements.forEach(m => {
       const ts = new Date(m.timestamp).getTime();
-      if (!isNaN(ts) && (!map[m.productId] || ts > map[m.productId])) {
+      if (!Number.isNaN(ts) && (!map[m.productId] || ts > map[m.productId])) {
         map[m.productId] = ts;
       }
     });
@@ -351,7 +351,7 @@ export const StockAlertsView: React.FC<StockAlertsViewProps> = ({
       width: 'w-[96px]',
       align: 'right',
       render: (item) => (
-        <div className="flex items-center justify-end gap-1" onClick={(e) => e.stopPropagation()}>
+        <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); } }} className="flex items-center justify-end gap-1" onClick={(e) => e.stopPropagation()}>
           <Tooltip content="Reorder Purchase Order" position="left">
             <button
               type="button"

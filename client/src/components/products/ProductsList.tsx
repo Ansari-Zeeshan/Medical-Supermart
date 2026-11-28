@@ -105,12 +105,12 @@ export const ProductsList: React.FC<ProductsListProps> = ({
   }, []);
 
   useEffect(() => {
-    fetchProducts(1, false);
+    void fetchProducts(1, false);
   }, [debouncedSearch, selectedCategory, selectedStatus, selectedPrescription, sortBy]);
 
   const handleLoadMore = () => {
     if (page < totalPages && !loadingMore && !loading) {
-      fetchProducts(page + 1, true);
+      void fetchProducts(page + 1, true);
     }
   };
 
@@ -124,7 +124,7 @@ export const ProductsList: React.FC<ProductsListProps> = ({
       setDeleting(true);
       await api.deleteProduct(deleteTarget.id);
       setDeleteTarget(null);
-      fetchProducts();
+      void fetchProducts();
     } catch (err) {
       console.error('Delete error:', err);
     } finally {
@@ -570,7 +570,7 @@ export const ProductsList: React.FC<ProductsListProps> = ({
                   const isOos = product.stock === 0;
 
                   return (
-                    <div
+                    <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onViewProduct(product); } }}
                       key={product.id}
                       onClick={() => onViewProduct(product)}
                       className="wharf-card rounded-[20px] overflow-hidden flex flex-col group cursor-pointer transition-all duration-200 hover:-translate-y-1 hover:shadow-xl relative select-none"

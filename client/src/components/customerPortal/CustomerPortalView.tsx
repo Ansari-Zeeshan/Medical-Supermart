@@ -30,7 +30,7 @@ export const CustomerPortalView: React.FC<CustomerPortalViewProps> = ({ onViewIn
         setLoading(false);
       }
     };
-    fetchPortalData();
+    void fetchPortalData();
   }, []);
 
   // GSAP 4-stage entrance

@@ -30,7 +30,7 @@ export const SubscribersView: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchSubscribers();
+    void fetchSubscribers();
   }, []);
 
   useEffect(() => {
@@ -62,7 +62,7 @@ export const SubscribersView: React.FC = () => {
   const handleToggleAutoRenew = async (sub: Subscriber) => {
     try {
       await api.updateSubscriber(sub.id, { autoRenew: !sub.autoRenew });
-      fetchSubscribers();
+      void fetchSubscribers();
     } catch (err) {
       console.error(err);
     }
@@ -72,7 +72,7 @@ export const SubscribersView: React.FC = () => {
     if (window.confirm('Cancel this recurring refill subscription?')) {
       try {
         await api.updateSubscriber(id, { status: 'Cancelled' });
-        fetchSubscribers();
+        void fetchSubscribers();
       } catch (err) {
         console.error(err);
       }

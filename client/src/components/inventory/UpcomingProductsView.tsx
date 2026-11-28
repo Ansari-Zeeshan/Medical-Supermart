@@ -106,7 +106,7 @@ export const UpcomingProductsView: React.FC<UpcomingProductsViewProps> = ({
         if (mounted) setLoading(false);
       }
     };
-    loadAll();
+    void loadAll();
     return () => {
       mounted = false;
     };
@@ -962,10 +962,10 @@ export const UpcomingProductsView: React.FC<UpcomingProductsViewProps> = ({
             ) : (
               <form onSubmit={handleRecordPreOrder} className="space-y-3">
                 <div>
-                  <label className="block text-xs font-bold text-[var(--muted)] mb-1">
+                  <label htmlFor="field-upcomingproductsview-965" className="block text-xs font-bold text-[var(--muted)] mb-1">
                     Customer Full Name *
                   </label>
-                  <input
+                  <input id="field-upcomingproductsview-965"
                     type="text"
                     required
                     value={customerName}
@@ -976,10 +976,10 @@ export const UpcomingProductsView: React.FC<UpcomingProductsViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[var(--muted)] mb-1">
+                  <label htmlFor="field-upcomingproductsview-979" className="block text-xs font-bold text-[var(--muted)] mb-1">
                     Customer Phone (for SMS / WhatsApp alert) *
                   </label>
-                  <input
+                  <input id="field-upcomingproductsview-979"
                     type="tel"
                     required
                     value={customerPhone}

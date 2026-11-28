@@ -225,11 +225,11 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
               </div>
             </div>
           ) : (
-            <div
+            <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInputRef.current?.click(); } }}
               onDragOver={e => e.preventDefault()}
               onDrop={e => {
                 e.preventDefault();
-                handleFileChange(e.dataTransfer.files?.[0]);
+                void handleFileChange(e.dataTransfer.files?.[0]);
               }}
               onClick={() => fileInputRef.current?.click()}
               className="border-2 border-dashed border-[var(--edge)] hover:border-[#F4C24A] rounded-xl p-3.5 bg-[var(--backdrop)]/60 hover:bg-[#F4C24A]/5 transition-all cursor-pointer space-y-2"
@@ -240,7 +240,7 @@ export const ImageUploadField: React.FC<ImageUploadFieldProps> = ({
                 accept="image/*,video/*"
                 className="hidden"
                 onChange={e => {
-                  handleFileChange(e.target.files?.[0]);
+                  void handleFileChange(e.target.files?.[0]);
                   e.target.value = '';
                 }}
               />

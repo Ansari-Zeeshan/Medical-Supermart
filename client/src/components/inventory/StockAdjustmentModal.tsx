@@ -70,9 +70,9 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
         )}
 
         <div className="modal-stagger">
-          <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+          <span className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
             Select Product
-          </label>
+          </span>
           <SelectDropdown
             className="w-full"
             align="left"
@@ -105,10 +105,10 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
         </div>
 
         <div className="modal-stagger">
-          <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+          <label htmlFor="field-stockadjustmentmodal-108" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
             Adjustment Quantity <span className="font-normal text-[var(--muted)]">(Positive to add, Negative to deduct)</span>
           </label>
-          <input
+          <input id="field-stockadjustmentmodal-108"
             type="number"
             required
             value={quantityChanged}
@@ -118,9 +118,9 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
         </div>
 
         <div className="modal-stagger">
-          <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+          <span className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
             Adjustment Reason *
-          </label>
+          </span>
           <SelectDropdown
             className="w-full"
             align="left"
@@ -138,10 +138,10 @@ export const StockAdjustmentModal: React.FC<StockAdjustmentModalProps> = ({
         </div>
 
         <div className="modal-stagger">
-          <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+          <label htmlFor="field-stockadjustmentmodal-141" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
             Audit Remarks / Notes
           </label>
-          <textarea
+          <textarea id="field-stockadjustmentmodal-141"
             rows={3}
             value={notes}
             onChange={e => setNotes(e.target.value)}

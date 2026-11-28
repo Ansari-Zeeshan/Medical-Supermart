@@ -67,11 +67,11 @@ export const AddCustomerModal: React.FC<AddCustomerModalProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
           {/* Customer Name */}
           <div className="modal-stagger">
-            <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+            <label htmlFor="field-addcustomermodal-70" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
               Customer Full Name *
             </label>
             <div className="relative flex items-center">
-              <input
+              <input id="field-addcustomermodal-70"
                 type="text"
                 required
                 value={name}
@@ -84,11 +84,11 @@ export const AddCustomerModal: React.FC<AddCustomerModalProps> = ({
 
           {/* Phone Number */}
           <div className="modal-stagger">
-            <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+            <label htmlFor="field-addcustomermodal-87" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
               Phone Number *
             </label>
             <div className="relative flex items-center">
-              <input
+              <input id="field-addcustomermodal-87"
                 type="text"
                 required
                 value={phone}
@@ -101,10 +101,10 @@ export const AddCustomerModal: React.FC<AddCustomerModalProps> = ({
 
           {/* Email */}
           <div className="modal-stagger">
-            <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+            <label htmlFor="field-addcustomermodal-104" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
               Email Address
             </label>
-            <input
+            <input id="field-addcustomermodal-104"
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
@@ -115,10 +115,10 @@ export const AddCustomerModal: React.FC<AddCustomerModalProps> = ({
 
           {/* Pincode */}
           <div className="modal-stagger">
-            <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+            <label htmlFor="field-addcustomermodal-118" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
               Area Pincode
             </label>
-            <input
+            <input id="field-addcustomermodal-118"
               type="text"
               value={pincode}
               onChange={e => setPincode(e.target.value)}
@@ -129,10 +129,10 @@ export const AddCustomerModal: React.FC<AddCustomerModalProps> = ({
 
           {/* Delivery Address */}
           <div className="modal-stagger sm:col-span-2">
-            <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+            <label htmlFor="field-addcustomermodal-132" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
               Delivery Address & Apartment
             </label>
-            <input
+            <input id="field-addcustomermodal-132"
               type="text"
               value={street}
               onChange={e => setStreet(e.target.value)}

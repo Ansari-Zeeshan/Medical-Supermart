@@ -50,7 +50,7 @@ export const ExpiryManagementView: React.FC<ExpiryManagementViewProps> = ({
   };
 
   useEffect(() => {
-    loadProducts();
+    void loadProducts();
   }, []);
 
   // Classify products strictly into Expired, Next 3 Months (Warning), and Next 6 Months (Alert)
@@ -72,7 +72,7 @@ export const ExpiryManagementView: React.FC<ExpiryManagementViewProps> = ({
       if (!dateStr) return;
 
       const expDate = new Date(dateStr);
-      if (isNaN(expDate.getTime())) return;
+      if (Number.isNaN(expDate.getTime())) return;
 
       const diffMs = expDate.getTime() - now.getTime();
       const daysDiff = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
@@ -285,7 +285,7 @@ export const ExpiryManagementView: React.FC<ExpiryManagementViewProps> = ({
       width: 'w-[96px]',
       align: 'right',
       render: (item) => (
-        <div className="flex items-center justify-end gap-1" onClick={(e) => e.stopPropagation()}>
+        <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); } }} className="flex items-center justify-end gap-1" onClick={(e) => e.stopPropagation()}>
           <Tooltip content="Reorder Fresh Stock" position="left">
             <button
               type="button"

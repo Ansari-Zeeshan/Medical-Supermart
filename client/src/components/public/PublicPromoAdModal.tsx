@@ -42,7 +42,7 @@ export const PublicPromoAdModal: React.FC<PublicPromoAdModalProps> = ({
   if (!isOpen) return null;
 
   const handleCopy = () => {
-    navigator.clipboard?.writeText(featuredOffer.code);
+    void navigator.clipboard?.writeText(featuredOffer.code);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -59,7 +59,7 @@ export const PublicPromoAdModal: React.FC<PublicPromoAdModalProps> = ({
       aria-label="Special Pharmacy Offer Advertisement"
     >
       {/* Backdrop */}
-      <div
+      <div aria-hidden="true"
         onClick={onClose}
         className="absolute inset-0 bg-[#0B0D0C]/75 backdrop-blur-sm cursor-pointer"
       />

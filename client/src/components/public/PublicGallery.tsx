@@ -194,7 +194,7 @@ export const PublicGallery: React.FC<PublicGalleryProps> = ({
             className="relative w-full"
           >
             {gallery.map(item => (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveLightboxItem(item); } }}
                 key={item.id}
                 data-gallery-id={item.id}
                 data-category={item.category}

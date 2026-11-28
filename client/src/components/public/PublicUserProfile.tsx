@@ -617,7 +617,7 @@ export const PublicUserProfile: React.FC<PublicUserProfileProps> = ({
                       <button
                         type="button"
                         onClick={() => {
-                          navigator.clipboard?.writeText(offer.code);
+                          void navigator.clipboard?.writeText(offer.code);
                           setCopiedOfferId(offer.id);
                           setTimeout(() => setCopiedOfferId(null), 2000);
                         }}
@@ -748,8 +748,8 @@ export const PublicUserProfile: React.FC<PublicUserProfileProps> = ({
 
           <form onSubmit={handleSaveProfile} className="space-y-4">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[var(--ink)]">Full Name</label>
-              <input
+              <label htmlFor="field-publicuserprofile-751" className="text-xs font-bold text-[var(--ink)]">Full Name</label>
+              <input id="field-publicuserprofile-751"
                 type="text"
                 value={name}
                 onChange={e => setName(e.target.value)}
@@ -759,14 +759,14 @@ export const PublicUserProfile: React.FC<PublicUserProfileProps> = ({
 
             {/* Locked Mobile Number Field + Edit Number OTP Trigger */}
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[var(--ink)] flex items-center justify-between">
+              <label htmlFor="field-publicuserprofile-762" className="text-xs font-bold text-[var(--ink)] flex items-center justify-between">
                 <span>Registered Phone Number</span>
                 <span className="text-[10px] text-[var(--muted)] font-normal flex items-center gap-1">
                   <Lock className="w-3 h-3" /> OTP Protected
                 </span>
               </label>
               <div className="flex items-center gap-2">
-                <input
+                <input id="field-publicuserprofile-762"
                   type="tel"
                   value={customer.phone}
                   disabled
@@ -788,8 +788,8 @@ export const PublicUserProfile: React.FC<PublicUserProfileProps> = ({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[var(--ink)]">Email Address</label>
-              <input
+              <label htmlFor="field-publicuserprofile-791" className="text-xs font-bold text-[var(--ink)]">Email Address</label>
+              <input id="field-publicuserprofile-791"
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}

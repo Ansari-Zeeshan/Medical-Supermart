@@ -62,7 +62,7 @@ export const InventoryOverview: React.FC<InventoryOverviewProps> = ({
   };
 
   useEffect(() => {
-    loadData();
+    void loadData();
   }, []);
 
   useEffect(() => {
@@ -215,7 +215,7 @@ export const InventoryOverview: React.FC<InventoryOverviewProps> = ({
       width: 'w-[96px]',
       align: 'right',
       render: (item) => (
-        <div className="flex items-center justify-end gap-1" onClick={(e) => e.stopPropagation()}>
+        <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); } }} className="flex items-center justify-end gap-1" onClick={(e) => e.stopPropagation()}>
           {item.stock <= item.minStockLevel && (
             <Tooltip content="Reorder Purchase Order" position="left">
               <button

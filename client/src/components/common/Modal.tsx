@@ -172,7 +172,7 @@ export const Modal: React.FC<ModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
       {/* Frosted Dark Backdrop with Blur */}
-      <div
+      <div aria-hidden="true"
         ref={backdropRef}
         className="fixed inset-0 bg-black/65 dark:bg-black/80 backdrop-blur-md transition-opacity cursor-pointer"
         onClick={() => !loading && animateAndClose()}

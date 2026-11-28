@@ -514,7 +514,7 @@ export const AddressMapPickerModal: React.FC<AddressMapPickerModalProps> = ({
             </span>
           </div>
 
-          <div
+          <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleMapClick?.(e as any); } }}
             onClick={handleMapClick}
             className={`relative w-full ${
               mapMode === 'pin' ? 'h-52' : 'h-32'
@@ -565,7 +565,7 @@ export const AddressMapPickerModal: React.FC<AddressMapPickerModalProps> = ({
             </div>
 
             {/* Zoom Controls */}
-            <div
+            <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); } }}
               className="absolute bottom-2.5 right-2.5 flex flex-col gap-1 z-20"
               onClick={e => e.stopPropagation()}
             >
@@ -618,8 +618,8 @@ export const AddressMapPickerModal: React.FC<AddressMapPickerModalProps> = ({
           </div>
 
           <div className="space-y-1">
-            <label className="text-[11px] font-bold text-[var(--muted)] uppercase">Recipient Name *</label>
-            <input
+            <label htmlFor="field-addressmappickermodal-621" className="text-[11px] font-bold text-[var(--muted)] uppercase">Recipient Name *</label>
+            <input id="field-addressmappickermodal-621"
               type="text"
               required
               value={name}
@@ -629,8 +629,8 @@ export const AddressMapPickerModal: React.FC<AddressMapPickerModalProps> = ({
           </div>
 
           <div className="space-y-1">
-            <label className="text-[11px] font-bold text-[var(--muted)] uppercase">Contact Phone *</label>
-            <input
+            <label htmlFor="field-addressmappickermodal-632" className="text-[11px] font-bold text-[var(--muted)] uppercase">Contact Phone *</label>
+            <input id="field-addressmappickermodal-632"
               type="tel"
               required
               value={phone}
@@ -640,8 +640,8 @@ export const AddressMapPickerModal: React.FC<AddressMapPickerModalProps> = ({
           </div>
 
           <div className="sm:col-span-2 space-y-1">
-            <label className="text-[11px] font-bold text-[var(--muted)] uppercase">Flat / Building / Street Address *</label>
-            <input
+            <label htmlFor="field-addressmappickermodal-643" className="text-[11px] font-bold text-[var(--muted)] uppercase">Flat / Building / Street Address *</label>
+            <input id="field-addressmappickermodal-643"
               type="text"
               required
               placeholder="e.g. Dargha Road, Near Nizampura"
@@ -652,8 +652,8 @@ export const AddressMapPickerModal: React.FC<AddressMapPickerModalProps> = ({
           </div>
 
           <div className="space-y-1">
-            <label className="text-[11px] font-bold text-[var(--muted)] uppercase">Area / Locality *</label>
-            <input
+            <label htmlFor="field-addressmappickermodal-655" className="text-[11px] font-bold text-[var(--muted)] uppercase">Area / Locality *</label>
+            <input id="field-addressmappickermodal-655"
               type="text"
               required
               placeholder="e.g. Dargha Road / Nizampura"
@@ -665,8 +665,8 @@ export const AddressMapPickerModal: React.FC<AddressMapPickerModalProps> = ({
 
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1">
-              <label className="text-[11px] font-bold text-[var(--muted)] uppercase">City *</label>
-              <input
+              <label htmlFor="field-addressmappickermodal-668" className="text-[11px] font-bold text-[var(--muted)] uppercase">City *</label>
+              <input id="field-addressmappickermodal-668"
                 type="text"
                 required
                 value={city}
@@ -675,8 +675,8 @@ export const AddressMapPickerModal: React.FC<AddressMapPickerModalProps> = ({
               />
             </div>
             <div className="space-y-1">
-              <label className="text-[11px] font-bold text-[var(--muted)] uppercase">Pincode *</label>
-              <input
+              <label htmlFor="field-addressmappickermodal-678" className="text-[11px] font-bold text-[var(--muted)] uppercase">Pincode *</label>
+              <input id="field-addressmappickermodal-678"
                 type="text"
                 required
                 maxLength={6}

@@ -86,8 +86,8 @@ export const ReceiveStockModal: React.FC<ReceiveStockModalProps> = ({
 
               <div className="grid grid-cols-3 gap-2">
                 <div>
-                  <label className="block text-[10px] text-[#7C7C96] mb-0.5">Received Qty</label>
-                  <input
+                  <label htmlFor="field-receivestockmodal-89" className="block text-[10px] text-[#7C7C96] mb-0.5">Received Qty</label>
+                  <input id="field-receivestockmodal-89"
                     type="number"
                     required
                     value={item.receivedQty}
@@ -96,8 +96,8 @@ export const ReceiveStockModal: React.FC<ReceiveStockModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] text-[#7C7C96] mb-0.5">Batch Number</label>
-                  <input
+                  <label htmlFor="field-receivestockmodal-99" className="block text-[10px] text-[#7C7C96] mb-0.5">Batch Number</label>
+                  <input id="field-receivestockmodal-99"
                     type="text"
                     required
                     value={item.batchNumber}
@@ -106,8 +106,8 @@ export const ReceiveStockModal: React.FC<ReceiveStockModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="block text-[10px] text-[#7C7C96] mb-0.5">Expiry Date</label>
-                  <input
+                  <label htmlFor="field-receivestockmodal-109" className="block text-[10px] text-[#7C7C96] mb-0.5">Expiry Date</label>
+                  <input id="field-receivestockmodal-109"
                     type="date"
                     required
                     value={item.expiryDate}

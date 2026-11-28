@@ -172,8 +172,8 @@ export const ProductEditDrawer: React.FC<ProductEditDrawerProps> = ({
           </h3>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[var(--muted)]">Product Trade Name *</label>
-            <input
+            <label htmlFor="field-producteditdrawer-175" className="text-xs font-semibold text-[var(--muted)]">Product Trade Name *</label>
+            <input id="field-producteditdrawer-175"
               type="text"
               value={formData.name || ''}
               onChange={(e) => handleChange('name', e.target.value)}
@@ -184,8 +184,8 @@ export const ProductEditDrawer: React.FC<ProductEditDrawerProps> = ({
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-[var(--muted)]">Salt Composition / Generic Name</label>
-            <input
+            <label htmlFor="field-producteditdrawer-187" className="text-xs font-semibold text-[var(--muted)]">Salt Composition / Generic Name</label>
+            <input id="field-producteditdrawer-187"
               type="text"
               value={formData.genericName || ''}
               onChange={(e) => handleChange('genericName', e.target.value)}
@@ -196,8 +196,8 @@ export const ProductEditDrawer: React.FC<ProductEditDrawerProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--muted)]">Manufacturer Brand</label>
-              <input
+              <label htmlFor="field-producteditdrawer-199" className="text-xs font-semibold text-[var(--muted)]">Manufacturer Brand</label>
+              <input id="field-producteditdrawer-199"
                 type="text"
                 value={formData.brand || ''}
                 onChange={(e) => handleChange('brand', e.target.value)}
@@ -207,8 +207,8 @@ export const ProductEditDrawer: React.FC<ProductEditDrawerProps> = ({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--muted)]">Packaging Unit</label>
-              <input
+              <label htmlFor="field-producteditdrawer-210" className="text-xs font-semibold text-[var(--muted)]">Packaging Unit</label>
+              <input id="field-producteditdrawer-210"
                 type="text"
                 value={formData.unit || ''}
                 onChange={(e) => handleChange('unit', e.target.value)}
@@ -220,7 +220,7 @@ export const ProductEditDrawer: React.FC<ProductEditDrawerProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--muted)]">Department Category</label>
+              <span className="text-xs font-semibold text-[var(--muted)]">Department Category</span>
               <SelectDropdown
                 size="md"
                 value={formData.category || 'Prescription Medicines'}
@@ -230,7 +230,7 @@ export const ProductEditDrawer: React.FC<ProductEditDrawerProps> = ({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--muted)]">Stock Status</label>
+              <span className="text-xs font-semibold text-[var(--muted)]">Stock Status</span>
               <SelectDropdown
                 size="md"
                 value={formData.status || 'In Stock'}
@@ -260,34 +260,34 @@ export const ProductEditDrawer: React.FC<ProductEditDrawerProps> = ({
 
           <div className="grid grid-cols-3 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--muted)]">Purchase Cost (₹)</label>
-              <input
+              <label htmlFor="field-producteditdrawer-263" className="text-xs font-semibold text-[var(--muted)]">Purchase Cost (₹)</label>
+              <input id="field-producteditdrawer-263"
                 type="number"
                 step="0.01"
                 value={formData.purchasePrice ?? ''}
-                onChange={(e) => handleChange('purchasePrice', parseFloat(e.target.value) || 0)}
+                onChange={(e) => handleChange('purchasePrice', Number.parseFloat(e.target.value) || 0)}
                 className="w-full h-10 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] text-xs font-mono text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[#F4C24A]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--muted)]">Selling Rate (₹)</label>
-              <input
+              <label htmlFor="field-producteditdrawer-274" className="text-xs font-semibold text-[var(--muted)]">Selling Rate (₹)</label>
+              <input id="field-producteditdrawer-274"
                 type="number"
                 step="0.01"
                 value={formData.sellingPrice ?? ''}
-                onChange={(e) => handleChange('sellingPrice', parseFloat(e.target.value) || 0)}
+                onChange={(e) => handleChange('sellingPrice', Number.parseFloat(e.target.value) || 0)}
                 className="w-full h-10 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] text-xs font-mono font-bold text-[#F4C24A] focus:outline-none focus:ring-1 focus:ring-[#F4C24A]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--muted)]">Maximum MRP (₹)</label>
-              <input
+              <label htmlFor="field-producteditdrawer-285" className="text-xs font-semibold text-[var(--muted)]">Maximum MRP (₹)</label>
+              <input id="field-producteditdrawer-285"
                 type="number"
                 step="0.01"
                 value={formData.mrp ?? ''}
-                onChange={(e) => handleChange('mrp', parseFloat(e.target.value) || 0)}
+                onChange={(e) => handleChange('mrp', Number.parseFloat(e.target.value) || 0)}
                 className="w-full h-10 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] text-xs font-mono text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[#F4C24A]"
               />
             </div>
@@ -303,8 +303,8 @@ export const ProductEditDrawer: React.FC<ProductEditDrawerProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--muted)]">Active Batch Code</label>
-              <input
+              <label htmlFor="field-producteditdrawer-306" className="text-xs font-semibold text-[var(--muted)]">Active Batch Code</label>
+              <input id="field-producteditdrawer-306"
                 type="text"
                 value={formData.batchNumber || ''}
                 onChange={(e) => handleChange('batchNumber', e.target.value)}
@@ -313,8 +313,8 @@ export const ProductEditDrawer: React.FC<ProductEditDrawerProps> = ({
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--muted)]">Expiry Date</label>
-              <input
+              <label htmlFor="field-producteditdrawer-316" className="text-xs font-semibold text-[var(--muted)]">Expiry Date</label>
+              <input id="field-producteditdrawer-316"
                 type="date"
                 value={formData.expiryDate ? formData.expiryDate.substring(0, 10) : ''}
                 onChange={(e) => handleChange('expiryDate', e.target.value)}
@@ -325,21 +325,21 @@ export const ProductEditDrawer: React.FC<ProductEditDrawerProps> = ({
 
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--muted)]">Current Stock Quantity</label>
-              <input
+              <label htmlFor="field-producteditdrawer-328" className="text-xs font-semibold text-[var(--muted)]">Current Stock Quantity</label>
+              <input id="field-producteditdrawer-328"
                 type="number"
                 value={formData.stock ?? ''}
-                onChange={(e) => handleChange('stock', parseInt(e.target.value) || 0)}
+                onChange={(e) => handleChange('stock', Number.parseInt(e.target.value) || 0)}
                 className="w-full h-10 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] text-xs font-mono text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[#F4C24A]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--muted)]">Minimum Alert Threshold</label>
-              <input
+              <label htmlFor="field-producteditdrawer-338" className="text-xs font-semibold text-[var(--muted)]">Minimum Alert Threshold</label>
+              <input id="field-producteditdrawer-338"
                 type="number"
                 value={formData.minStockLevel ?? ''}
-                onChange={(e) => handleChange('minStockLevel', parseInt(e.target.value) || 10)}
+                onChange={(e) => handleChange('minStockLevel', Number.parseInt(e.target.value) || 10)}
                 className="w-full h-10 px-3.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] text-xs font-mono text-[var(--ink)] focus:outline-none focus:ring-1 focus:ring-[#F4C24A]"
               />
             </div>

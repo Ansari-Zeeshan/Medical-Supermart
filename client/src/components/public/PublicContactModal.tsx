@@ -135,8 +135,8 @@ export const PublicContactModal: React.FC<PublicContactModalProps> = ({
           <form onSubmit={handleSubmit} className="space-y-3.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-[var(--ink)]">Patient / Your Name *</label>
-                <input
+                <label htmlFor="field-publiccontactmodal-138" className="text-[11px] font-bold text-[var(--ink)]">Patient / Your Name *</label>
+                <input id="field-publiccontactmodal-138"
                   type="text"
                   required
                   value={name}
@@ -147,8 +147,8 @@ export const PublicContactModal: React.FC<PublicContactModalProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-[var(--ink)]">Mobile Number *</label>
-                <input
+                <label htmlFor="field-publiccontactmodal-150" className="text-[11px] font-bold text-[var(--ink)]">Mobile Number *</label>
+                <input id="field-publiccontactmodal-150"
                   type="tel"
                   required
                   value={phone}
@@ -161,8 +161,8 @@ export const PublicContactModal: React.FC<PublicContactModalProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-[var(--ink)]">Email Address (Optional)</label>
-                <input
+                <label htmlFor="field-publiccontactmodal-164" className="text-[11px] font-bold text-[var(--ink)]">Email Address (Optional)</label>
+                <input id="field-publiccontactmodal-164"
                   type="email"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
@@ -172,7 +172,7 @@ export const PublicContactModal: React.FC<PublicContactModalProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="text-[11px] font-bold text-[var(--ink)]">Inquiry Nature</label>
+                <span className="text-[11px] font-bold text-[var(--ink)]">Inquiry Nature</span>
                 <SelectDropdown
                   value={topic}
                   onChange={setTopic}
@@ -190,8 +190,8 @@ export const PublicContactModal: React.FC<PublicContactModalProps> = ({
             </div>
 
             <div className="space-y-1">
-              <label className="text-[11px] font-bold text-[var(--ink)]">Message / Details *</label>
-              <textarea
+              <label htmlFor="field-publiccontactmodal-193" className="text-[11px] font-bold text-[var(--ink)]">Message / Details *</label>
+              <textarea id="field-publiccontactmodal-193"
                 required
                 rows={3}
                 value={message}

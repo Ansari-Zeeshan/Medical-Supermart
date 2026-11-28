@@ -47,8 +47,8 @@ router.get('/', (req, res) => {
   }
 
   const total = sales.length;
-  const pNum = parseInt(page as string, 10);
-  const pLimit = parseInt(limit as string, 10);
+  const pNum = Number.parseInt(page as string, 10);
+  const pLimit = Number.parseInt(limit as string, 10);
   const paginated = sales.slice((pNum - 1) * pLimit, pNum * pLimit);
 
   // Total summary of filtered results

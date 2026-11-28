@@ -316,7 +316,7 @@ export const PublicHomeView: React.FC<PublicHomeViewProps> = ({
                       }
 
                       return (
-                        <div
+                        <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); !isCurrent && setActiveSlide(idx); } }}
                           key={slide.id}
                           onClick={() => !isCurrent && setActiveSlide(idx)}
                           style={{

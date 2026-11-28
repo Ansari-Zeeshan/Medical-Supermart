@@ -144,9 +144,9 @@ export const ReturnRequestModal: React.FC<ReturnRequestModalProps> = ({
 
         {/* 1. Select Return Reason (10 Common Reasons + Other) */}
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-[var(--ink)] block">
+          <span className="text-xs font-bold text-[var(--ink)] block">
             Select Reason for Return *
-          </label>
+          </span>
           <SelectDropdown
             value={selectedReason}
             onChange={val => {
@@ -165,10 +165,10 @@ export const ReturnRequestModal: React.FC<ReturnRequestModalProps> = ({
         {/* Custom Reason Textarea if "Other" is selected */}
         {isOtherSelected && (
           <div className="space-y-1.5 animate-in fade-in duration-200">
-            <label className="text-xs font-bold text-[var(--ink)] block">
+            <label htmlFor="field-returnrequestmodal-168" className="text-xs font-bold text-[var(--ink)] block">
               Custom Return Reason *
             </label>
-            <textarea
+            <textarea id="field-returnrequestmodal-168"
               rows={3}
               value={customReason}
               onChange={e => {

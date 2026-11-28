@@ -376,8 +376,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div className="md:col-span-2">
-                <label className={labelClass}>Top Promo Ribbon Text</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-379" className={labelClass}>Top Promo Ribbon Text</label>
+                <input id="field-cmsmanagementview-379"
                   type="text"
                   value={cms.home.promoBannerText}
                   onChange={e =>
@@ -387,8 +387,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Promo Code Badge</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-390" className={labelClass}>Promo Code Badge</label>
+                <input id="field-cmsmanagementview-390"
                   type="text"
                   value={cms.home.promoBannerCode}
                   onChange={e =>
@@ -401,8 +401,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className={labelClass}>Hero Title Prefix</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-404" className={labelClass}>Hero Title Prefix</label>
+                <input id="field-cmsmanagementview-404"
                   type="text"
                   value={cms.home.heroTitle}
                   onChange={e =>
@@ -412,8 +412,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Highlighted Gold Text</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-415" className={labelClass}>Highlighted Gold Text</label>
+                <input id="field-cmsmanagementview-415"
                   type="text"
                   value={cms.home.heroTitleHighlight}
                   onChange={e =>
@@ -423,8 +423,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Hero Title Suffix</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-426" className={labelClass}>Hero Title Suffix</label>
+                <input id="field-cmsmanagementview-426"
                   type="text"
                   value={cms.home.heroTitleSuffix}
                   onChange={e =>
@@ -436,8 +436,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
             </div>
 
             <div>
-              <label className={labelClass}>Hero Badge</label>
-              <input
+              <label htmlFor="field-cmsmanagementview-439" className={labelClass}>Hero Badge</label>
+              <input id="field-cmsmanagementview-439"
                 type="text"
                 value={cms.home.heroBadge}
                 onChange={e =>
@@ -448,8 +448,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
             </div>
 
             <div>
-              <label className={labelClass}>Hero Subtitle / Description</label>
-              <textarea
+              <label htmlFor="field-cmsmanagementview-451" className={labelClass}>Hero Subtitle / Description</label>
+              <textarea id="field-cmsmanagementview-451"
                 rows={3}
                 value={cms.home.heroSubtitle}
                 onChange={e =>
@@ -461,8 +461,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div>
-                <label className={labelClass}>Primary CTA Label</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-464" className={labelClass}>Primary CTA Label</label>
+                <input id="field-cmsmanagementview-464"
                   type="text"
                   value={cms.home.heroPrimaryCta}
                   onChange={e =>
@@ -472,8 +472,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Secondary CTA Label</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-475" className={labelClass}>Secondary CTA Label</label>
+                <input id="field-cmsmanagementview-475"
                   type="text"
                   value={cms.home.heroSecondaryCta}
                   onChange={e =>
@@ -483,8 +483,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Rating Score</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-486" className={labelClass}>Rating Score</label>
+                <input id="field-cmsmanagementview-486"
                   type="text"
                   value={cms.home.ratingScore}
                   onChange={e =>
@@ -494,8 +494,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Rating Subtext</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-497" className={labelClass}>Rating Subtext</label>
+                <input id="field-cmsmanagementview-497"
                   type="text"
                   value={cms.home.ratingSubtext}
                   onChange={e =>
@@ -508,8 +508,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className={labelClass}>Spotlight Card Title</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-511" className={labelClass}>Spotlight Card Title</label>
+                <input id="field-cmsmanagementview-511"
                   type="text"
                   value={cms.home.heroSpotlightTitle}
                   onChange={e =>
@@ -519,8 +519,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Spotlight Card Subtitle</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-522" className={labelClass}>Spotlight Card Subtitle</label>
+                <input id="field-cmsmanagementview-522"
                   type="text"
                   value={cms.home.heroSpotlightSubtitle}
                   onChange={e =>
@@ -674,8 +674,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className={labelClass}>Banner Badge</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-677" className={labelClass}>Banner Badge</label>
+                <input id="field-cmsmanagementview-677"
                   type="text"
                   value={cms.about.bannerBadge}
                   onChange={e =>
@@ -685,8 +685,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Banner Title</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-688" className={labelClass}>Banner Title</label>
+                <input id="field-cmsmanagementview-688"
                   type="text"
                   value={cms.about.bannerTitle}
                   onChange={e =>
@@ -698,8 +698,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
             </div>
 
             <div>
-              <label className={labelClass}>Story Heading</label>
-              <input
+              <label htmlFor="field-cmsmanagementview-701" className={labelClass}>Story Heading</label>
+              <input id="field-cmsmanagementview-701"
                 type="text"
                 value={cms.about.storyTitle}
                 onChange={e =>
@@ -711,8 +711,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className={labelClass}>Story Paragraph 1</label>
-                <textarea
+                <label htmlFor="field-cmsmanagementview-714" className={labelClass}>Story Paragraph 1</label>
+                <textarea id="field-cmsmanagementview-714"
                   rows={4}
                   value={cms.about.storyParagraph1}
                   onChange={e =>
@@ -722,8 +722,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Story Paragraph 2</label>
-                <textarea
+                <label htmlFor="field-cmsmanagementview-725" className={labelClass}>Story Paragraph 2</label>
+                <textarea id="field-cmsmanagementview-725"
                   rows={4}
                   value={cms.about.storyParagraph2}
                   onChange={e =>
@@ -1399,8 +1399,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className={labelClass}>Store Brand Name</label>
-              <input
+              <label htmlFor="field-cmsmanagementview-1402" className={labelClass}>Store Brand Name</label>
+              <input id="field-cmsmanagementview-1402"
                 type="text"
                 value={cms.contactFooter.brandName}
                 onChange={e =>
@@ -1413,8 +1413,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
               />
             </div>
             <div>
-              <label className={labelClass}>Brand Status Badge</label>
-              <input
+              <label htmlFor="field-cmsmanagementview-1416" className={labelClass}>Brand Status Badge</label>
+              <input id="field-cmsmanagementview-1416"
                 type="text"
                 value={cms.contactFooter.brandBadge}
                 onChange={e =>
@@ -1427,8 +1427,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
               />
             </div>
             <div>
-              <label className={labelClass}>Dispensing Hours</label>
-              <input
+              <label htmlFor="field-cmsmanagementview-1430" className={labelClass}>Dispensing Hours</label>
+              <input id="field-cmsmanagementview-1430"
                 type="text"
                 value={cms.contactFooter.hours}
                 onChange={e =>
@@ -1443,8 +1443,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
           </div>
 
           <div>
-            <label className={labelClass}>Footer Brand Tagline</label>
-            <textarea
+            <label htmlFor="field-cmsmanagementview-1446" className={labelClass}>Footer Brand Tagline</label>
+            <textarea id="field-cmsmanagementview-1446"
               rows={2}
               value={cms.contactFooter.brandTagline}
               onChange={e =>
@@ -1459,8 +1459,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className={labelClass}>Drug Licenses</label>
-              <input
+              <label htmlFor="field-cmsmanagementview-1462" className={labelClass}>Drug Licenses</label>
+              <input id="field-cmsmanagementview-1462"
                 type="text"
                 value={cms.contactFooter.drugLicenses}
                 onChange={e =>
@@ -1473,8 +1473,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
               />
             </div>
             <div>
-              <label className={labelClass}>PCI Pharmacist Registration</label>
-              <input
+              <label htmlFor="field-cmsmanagementview-1476" className={labelClass}>PCI Pharmacist Registration</label>
+              <input id="field-cmsmanagementview-1476"
                 type="text"
                 value={cms.contactFooter.pciRegistration}
                 onChange={e =>
@@ -1490,8 +1490,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label className={labelClass}>Primary Helpline Phone</label>
-              <input
+              <label htmlFor="field-cmsmanagementview-1493" className={labelClass}>Primary Helpline Phone</label>
+              <input id="field-cmsmanagementview-1493"
                 type="text"
                 value={cms.contactFooter.phone}
                 onChange={e =>
@@ -1504,8 +1504,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
               />
             </div>
             <div>
-              <label className={labelClass}>Emergency Refill Phone</label>
-              <input
+              <label htmlFor="field-cmsmanagementview-1507" className={labelClass}>Emergency Refill Phone</label>
+              <input id="field-cmsmanagementview-1507"
                 type="text"
                 value={cms.contactFooter.emergencyPhone}
                 onChange={e =>
@@ -1518,8 +1518,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
               />
             </div>
             <div>
-              <label className={labelClass}>Support Email</label>
-              <input
+              <label htmlFor="field-cmsmanagementview-1521" className={labelClass}>Support Email</label>
+              <input id="field-cmsmanagementview-1521"
                 type="email"
                 value={cms.contactFooter.email}
                 onChange={e =>
@@ -1534,8 +1534,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
           </div>
 
           <div>
-            <label className={labelClass}>Store Address</label>
-            <input
+            <label htmlFor="field-cmsmanagementview-1537" className={labelClass}>Store Address</label>
+            <input id="field-cmsmanagementview-1537"
               type="text"
               value={cms.contactFooter.address}
               onChange={e =>
@@ -1722,8 +1722,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className={labelClass}>Product / Deal Name</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-1725" className={labelClass}>Product / Deal Name</label>
+                <input id="field-cmsmanagementview-1725"
                   type="text"
                   value={editingDeal.name}
                   onChange={e => setEditingDeal({ ...editingDeal, name: e.target.value })}
@@ -1731,8 +1731,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Category</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-1734" className={labelClass}>Category</label>
+                <input id="field-cmsmanagementview-1734"
                   type="text"
                   value={editingDeal.category}
                   onChange={e => setEditingDeal({ ...editingDeal, category: e.target.value })}
@@ -1740,8 +1740,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Offer Price (₹)</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-1743" className={labelClass}>Offer Price (₹)</label>
+                <input id="field-cmsmanagementview-1743"
                   type="number"
                   value={editingDeal.price}
                   onChange={e => {
@@ -1756,8 +1756,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>MRP (₹)</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-1759" className={labelClass}>MRP (₹)</label>
+                <input id="field-cmsmanagementview-1759"
                   type="number"
                   value={editingDeal.mrp}
                   onChange={e => {
@@ -1772,8 +1772,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Pack Unit</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-1775" className={labelClass}>Pack Unit</label>
+                <input id="field-cmsmanagementview-1775"
                   type="text"
                   value={editingDeal.unit}
                   onChange={e => setEditingDeal({ ...editingDeal, unit: e.target.value })}
@@ -1781,8 +1781,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Rating (1–5)</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-1784" className={labelClass}>Rating (1–5)</label>
+                <input id="field-cmsmanagementview-1784"
                   type="number"
                   step="0.1"
                   max="5"
@@ -1834,8 +1834,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className={labelClass}>Full Name</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-1837" className={labelClass}>Full Name</label>
+                <input id="field-cmsmanagementview-1837"
                   type="text"
                   value={editingMember.name}
                   onChange={e => setEditingMember({ ...editingMember, name: e.target.value })}
@@ -1843,8 +1843,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Role / Title</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-1846" className={labelClass}>Role / Title</label>
+                <input id="field-cmsmanagementview-1846"
                   type="text"
                   value={editingMember.role}
                   onChange={e => setEditingMember({ ...editingMember, role: e.target.value })}
@@ -1852,8 +1852,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Qualification</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-1855" className={labelClass}>Qualification</label>
+                <input id="field-cmsmanagementview-1855"
                   type="text"
                   value={editingMember.qualification}
                   onChange={e => setEditingMember({ ...editingMember, qualification: e.target.value })}
@@ -1861,8 +1861,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>License ID</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-1864" className={labelClass}>License ID</label>
+                <input id="field-cmsmanagementview-1864"
                   type="text"
                   value={editingMember.license}
                   onChange={e => setEditingMember({ ...editingMember, license: e.target.value })}
@@ -1871,8 +1871,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
               </div>
             </div>
             <div>
-              <label className={labelClass}>Experience</label>
-              <input
+              <label htmlFor="field-cmsmanagementview-1874" className={labelClass}>Experience</label>
+              <input id="field-cmsmanagementview-1874"
                 type="text"
                 value={editingMember.experience}
                 onChange={e => setEditingMember({ ...editingMember, experience: e.target.value })}
@@ -1880,8 +1880,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
               />
             </div>
             <div>
-              <label className={labelClass}>Short Bio</label>
-              <textarea
+              <label htmlFor="field-cmsmanagementview-1883" className={labelClass}>Short Bio</label>
+              <textarea id="field-cmsmanagementview-1883"
                 rows={2}
                 value={editingMember.bio}
                 onChange={e => setEditingMember({ ...editingMember, bio: e.target.value })}
@@ -1931,10 +1931,10 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="sm:col-span-2">
-                <label className={labelClass}>
+                <label htmlFor="field-cmsmanagementview-1934" className={labelClass}>
                   Article Title <span className="text-red-500">*</span>
                 </label>
-                <input
+                <input id="field-cmsmanagementview-1934"
                   type="text"
                   required
                   value={editingBlog.title}
@@ -1953,7 +1953,7 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 )}
               </div>
               <div>
-                <label className={labelClass}>Category</label>
+                <span className={labelClass}>Category</span>
                 <SelectDropdown
                   value={editingBlog.category}
                   onChange={val => setEditingBlog({ ...editingBlog, category: val })}
@@ -1971,8 +1971,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Author</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-1974" className={labelClass}>Author</label>
+                <input id="field-cmsmanagementview-1974"
                   type="text"
                   value={editingBlog.author}
                   onChange={e => setEditingBlog({ ...editingBlog, author: e.target.value })}
@@ -1981,8 +1981,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
               </div>
             </div>
             <div>
-              <label className={labelClass}>Excerpt</label>
-              <textarea
+              <label htmlFor="field-cmsmanagementview-1984" className={labelClass}>Excerpt</label>
+              <textarea id="field-cmsmanagementview-1984"
                 rows={2}
                 value={editingBlog.excerpt}
                 onChange={e => setEditingBlog({ ...editingBlog, excerpt: e.target.value })}
@@ -1990,8 +1990,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
               />
             </div>
             <div>
-              <label className={labelClass}>Full Content</label>
-              <textarea
+              <label htmlFor="field-cmsmanagementview-1993" className={labelClass}>Full Content</label>
+              <textarea id="field-cmsmanagementview-1993"
                 rows={5}
                 value={editingBlog.content}
                 onChange={e => setEditingBlog({ ...editingBlog, content: e.target.value })}
@@ -2050,8 +2050,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
         {editingGallery && (
           <div className="space-y-4">
             <div>
-              <label className={labelClass}>Photo Title</label>
-              <input
+              <label htmlFor="field-cmsmanagementview-2053" className={labelClass}>Photo Title</label>
+              <input id="field-cmsmanagementview-2053"
                 type="text"
                 value={editingGallery.title}
                 onChange={e => setEditingGallery({ ...editingGallery, title: e.target.value })}
@@ -2060,7 +2060,7 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className={labelClass}>Category</label>
+                <span className={labelClass}>Category</span>
                 <SelectDropdown
                   value={editingGallery.category}
                   onChange={val =>
@@ -2081,8 +2081,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Date</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-2084" className={labelClass}>Date</label>
+                <input id="field-cmsmanagementview-2084"
                   type="text"
                   value={editingGallery.date}
                   onChange={e => setEditingGallery({ ...editingGallery, date: e.target.value })}
@@ -2090,8 +2090,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Location</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-2093" className={labelClass}>Location</label>
+                <input id="field-cmsmanagementview-2093"
                   type="text"
                   value={editingGallery.location}
                   onChange={e => setEditingGallery({ ...editingGallery, location: e.target.value })}
@@ -2100,8 +2100,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
               </div>
             </div>
             <div>
-              <label className={labelClass}>Description</label>
-              <textarea
+              <label htmlFor="field-cmsmanagementview-2103" className={labelClass}>Description</label>
+              <textarea id="field-cmsmanagementview-2103"
                 rows={3}
                 value={editingGallery.description}
                 onChange={e => setEditingGallery({ ...editingGallery, description: e.target.value })}
@@ -2147,7 +2147,7 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
         {editingFaq && (
           <div className="space-y-4">
             <div>
-              <label className={labelClass}>Category</label>
+              <span className={labelClass}>Category</span>
               <SelectDropdown
                 value={editingFaq.category}
                 onChange={val =>
@@ -2168,8 +2168,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
               />
             </div>
             <div>
-              <label className={labelClass}>Question</label>
-              <input
+              <label htmlFor="field-cmsmanagementview-2171" className={labelClass}>Question</label>
+              <input id="field-cmsmanagementview-2171"
                 type="text"
                 value={editingFaq.question}
                 onChange={e => setEditingFaq({ ...editingFaq, question: e.target.value })}
@@ -2177,8 +2177,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
               />
             </div>
             <div>
-              <label className={labelClass}>Answer</label>
-              <textarea
+              <label htmlFor="field-cmsmanagementview-2180" className={labelClass}>Answer</label>
+              <textarea id="field-cmsmanagementview-2180"
                 rows={4}
                 value={editingFaq.answer}
                 onChange={e => setEditingFaq({ ...editingFaq, answer: e.target.value })}
@@ -2220,8 +2220,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className={labelClass}>Offer Title</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-2223" className={labelClass}>Offer Title</label>
+                <input id="field-cmsmanagementview-2223"
                   type="text"
                   value={editingOffer.title}
                   onChange={e => setEditingOffer({ ...editingOffer, title: e.target.value })}
@@ -2229,8 +2229,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Promo Code</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-2232" className={labelClass}>Promo Code</label>
+                <input id="field-cmsmanagementview-2232"
                   type="text"
                   value={editingOffer.code}
                   onChange={e =>
@@ -2241,8 +2241,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Discount Badge Label</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-2244" className={labelClass}>Discount Badge Label</label>
+                <input id="field-cmsmanagementview-2244"
                   type="text"
                   value={editingOffer.discountLabel}
                   onChange={e => setEditingOffer({ ...editingOffer, discountLabel: e.target.value })}
@@ -2251,7 +2251,7 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Category</label>
+                <span className={labelClass}>Category</span>
                 <SelectDropdown
                   value={editingOffer.category}
                   onChange={val =>
@@ -2271,8 +2271,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Minimum Order (₹)</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-2274" className={labelClass}>Minimum Order (₹)</label>
+                <input id="field-cmsmanagementview-2274"
                   type="number"
                   value={editingOffer.minOrder || 0}
                   onChange={e =>
@@ -2282,8 +2282,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
                 />
               </div>
               <div>
-                <label className={labelClass}>Valid Till</label>
-                <input
+                <label htmlFor="field-cmsmanagementview-2285" className={labelClass}>Valid Till</label>
+                <input id="field-cmsmanagementview-2285"
                   type="text"
                   value={editingOffer.validTill}
                   onChange={e => setEditingOffer({ ...editingOffer, validTill: e.target.value })}
@@ -2292,8 +2292,8 @@ export const CmsManagementView: React.FC<CmsManagementViewProps> = ({
               </div>
             </div>
             <div>
-              <label className={labelClass}>Description</label>
-              <textarea
+              <label htmlFor="field-cmsmanagementview-2295" className={labelClass}>Description</label>
+              <textarea id="field-cmsmanagementview-2295"
                 rows={2}
                 value={editingOffer.description}
                 onChange={e => setEditingOffer({ ...editingOffer, description: e.target.value })}

@@ -41,7 +41,7 @@ export const PurchaseOrdersView: React.FC<PurchaseOrdersViewProps> = () => {
   };
 
   useEffect(() => {
-    loadData();
+    void loadData();
   }, [selectedStatus]);
 
   useEffect(() => {

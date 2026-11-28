@@ -531,12 +531,12 @@ export const PublicAuthModal: React.FC<PublicAuthModalProps> = ({
           otpStep === 1 ? (
             <form onSubmit={handleSendOtp} className="space-y-3">
               <div>
-                <label className="text-[11px] font-bold text-[var(--muted)] block mb-1">
+                <label htmlFor="field-publicauthmodal-534" className="text-[11px] font-bold text-[var(--muted)] block mb-1">
                   Your Full Name <span className="text-amber-500">*</span>
                 </label>
                 <div className="relative">
                   <User className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-3 pointer-events-none" />
-                  <input
+                  <input id="field-publicauthmodal-534"
                     type="text"
                     required
                     value={userName}
@@ -548,12 +548,12 @@ export const PublicAuthModal: React.FC<PublicAuthModalProps> = ({
               </div>
 
               <div>
-                <label className="text-[11px] font-bold text-[var(--muted)] block mb-1">
+                <label htmlFor="field-publicauthmodal-551" className="text-[11px] font-bold text-[var(--muted)] block mb-1">
                   Mobile Number <span className="text-amber-500">*</span>
                 </label>
                 <div className="relative">
                   <Phone className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-3 pointer-events-none" />
-                  <input
+                  <input id="field-publicauthmodal-551"
                     type="tel"
                     required
                     value={mobileNumber}
@@ -605,7 +605,6 @@ export const PublicAuthModal: React.FC<PublicAuthModalProps> = ({
                 onChange={e => setOtpCode(e.target.value.replace(/\D/g, ''))}
                 placeholder="123456"
                 className="w-full py-2.5 text-center text-lg font-mono font-extrabold tracking-widest rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] focus:border-[#F4C24A] text-[var(--ink)] outline-hidden transition-all"
-                autoFocus
               />
 
               <button

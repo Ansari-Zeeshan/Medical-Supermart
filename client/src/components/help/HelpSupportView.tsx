@@ -230,7 +230,7 @@ export const HelpSupportView: React.FC<HelpSupportViewProps> = ({ onNavigateTab 
   }));
 
   const handleCopy = (text: string, key: string) => {
-    navigator.clipboard.writeText(text);
+    void navigator.clipboard.writeText(text);
     setCopiedKey(key);
     setTimeout(() => setCopiedKey(null), 2000);
   };

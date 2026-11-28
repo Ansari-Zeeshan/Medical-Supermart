@@ -465,7 +465,7 @@ export const ReportsView: React.FC<ReportsViewProps> = ({ initialTab = 'revenue'
         setLoading(false);
       }
     };
-    fetchReports();
+    void fetchReports();
   }, []);
 
   // Entrance GSAP animation

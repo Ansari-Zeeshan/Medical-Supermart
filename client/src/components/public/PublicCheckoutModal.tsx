@@ -289,7 +289,7 @@ export const PublicCheckoutModal: React.FC<PublicCheckoutModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {addresses.map(addr => (
-              <div
+              <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedAddressId(addr.id); } }}
                 key={addr.id}
                 onClick={() => setSelectedAddressId(addr.id)}
                 className={`p-3 rounded-xl border text-xs cursor-pointer transition-all ${
@@ -314,7 +314,7 @@ export const PublicCheckoutModal: React.FC<PublicCheckoutModalProps> = ({
             <form onSubmit={handleAddNewAddress} className="p-3.5 rounded-xl bg-[var(--card)] border border-[var(--edge)] space-y-3 mt-2">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div>
-                  <label className="text-[10px] font-semibold text-[var(--muted)] block mb-1">Tag Type</label>
+                  <span className="text-[10px] font-semibold text-[var(--muted)] block mb-1">Tag Type</span>
                   <SelectDropdown
                     value={newType}
                     onChange={val => setNewType(val as any)}
@@ -328,8 +328,8 @@ export const PublicCheckoutModal: React.FC<PublicCheckoutModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-semibold text-[var(--muted)] block mb-1">Recipient Name</label>
-                  <input
+                  <label htmlFor="field-publiccheckoutmodal-331" className="text-[10px] font-semibold text-[var(--muted)] block mb-1">Recipient Name</label>
+                  <input id="field-publiccheckoutmodal-331"
                     type="text"
                     value={newName}
                     onChange={e => setNewName(e.target.value)}
@@ -338,8 +338,8 @@ export const PublicCheckoutModal: React.FC<PublicCheckoutModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-semibold text-[var(--muted)] block mb-1">Mobile Contact</label>
-                  <input
+                  <label htmlFor="field-publiccheckoutmodal-341" className="text-[10px] font-semibold text-[var(--muted)] block mb-1">Mobile Contact</label>
+                  <input id="field-publiccheckoutmodal-341"
                     type="tel"
                     value={newPhone}
                     onChange={e => setNewPhone(e.target.value)}
@@ -351,8 +351,8 @@ export const PublicCheckoutModal: React.FC<PublicCheckoutModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <div className="sm:col-span-2">
-                  <label className="text-[10px] font-semibold text-[var(--muted)] block mb-1">Flat / Building / Street</label>
-                  <input
+                  <label htmlFor="field-publiccheckoutmodal-354" className="text-[10px] font-semibold text-[var(--muted)] block mb-1">Flat / Building / Street</label>
+                  <input id="field-publiccheckoutmodal-354"
                     type="text"
                     value={newStreet}
                     onChange={e => setNewStreet(e.target.value)}
@@ -362,8 +362,8 @@ export const PublicCheckoutModal: React.FC<PublicCheckoutModalProps> = ({
                   />
                 </div>
                 <div>
-                  <label className="text-[10px] font-semibold text-[var(--muted)] block mb-1">PIN Code</label>
-                  <input
+                  <label htmlFor="field-publiccheckoutmodal-365" className="text-[10px] font-semibold text-[var(--muted)] block mb-1">PIN Code</label>
+                  <input id="field-publiccheckoutmodal-365"
                     type="text"
                     maxLength={6}
                     value={newPincode}
@@ -436,7 +436,7 @@ export const PublicCheckoutModal: React.FC<PublicCheckoutModalProps> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div
+            <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setDeliverySlot('express'); } }}
               onClick={() => setDeliverySlot('express')}
               className={`p-3 rounded-xl border text-xs cursor-pointer transition-all ${
                 deliverySlot === 'express'
@@ -454,7 +454,7 @@ export const PublicCheckoutModal: React.FC<PublicCheckoutModalProps> = ({
               <p className="text-[10px] text-[var(--muted)] mt-1">Guaranteed insulated cold-chain delivery within 120 mins</p>
             </div>
 
-            <div
+            <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setDeliverySlot('standard'); } }}
               onClick={() => setDeliverySlot('standard')}
               className={`p-3 rounded-xl border text-xs cursor-pointer transition-all ${
                 deliverySlot === 'standard'

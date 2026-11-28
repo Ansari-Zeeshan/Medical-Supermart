@@ -34,7 +34,7 @@ export const ReturnsView: React.FC<ReturnsViewProps> = ({ initialInvoiceToReturn
   };
 
   useEffect(() => {
-    fetchReturns();
+    void fetchReturns();
   }, []);
 
   useEffect(() => {
@@ -72,7 +72,7 @@ export const ReturnsView: React.FC<ReturnsViewProps> = ({ initialInvoiceToReturn
   };
 
   const handleLookupBill = () => {
-    performBillLookup(billSearch, true);
+    void performBillLookup(billSearch, true);
   };
 
   const toggleItemSelection = (prodId: string) => {
@@ -131,7 +131,7 @@ export const ReturnsView: React.FC<ReturnsViewProps> = ({ initialInvoiceToReturn
       setSuccessMsg(`Return processed successfully for ₹${Number(totalRefund || 0).toFixed(2)}. Inventory updated according to item condition.`);
       setSelectedItems({});
       setInvoice(null);
-      fetchReturns();
+      void fetchReturns();
     } catch (err: any) {
       alert(err.message || 'Failed to process return.');
     } finally {
@@ -350,8 +350,8 @@ export const ReturnsView: React.FC<ReturnsViewProps> = ({ initialInvoiceToReturn
                       {isSelected && (
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3 pt-2.5 border-t border-[var(--edge)]">
                           <div>
-                            <label className="block text-[10px] text-[var(--muted)] mb-1">Return Quantity</label>
-                            <input
+                            <label htmlFor="field-returnsview-353" className="block text-[10px] text-[var(--muted)] mb-1">Return Quantity</label>
+                            <input id="field-returnsview-353"
                               type="number"
                               min={1}
                               max={item.quantity}
@@ -367,7 +367,7 @@ export const ReturnsView: React.FC<ReturnsViewProps> = ({ initialInvoiceToReturn
                             />
                           </div>
                           <div>
-                            <label className="block text-[10px] text-[var(--muted)] mb-1">Physical Disposition</label>
+                            <span className="block text-[10px] text-[var(--muted)] mb-1">Physical Disposition</span>
                             <SelectDropdown
                               size="sm"
                               align="left"
@@ -387,8 +387,8 @@ export const ReturnsView: React.FC<ReturnsViewProps> = ({ initialInvoiceToReturn
                             />
                           </div>
                           <div>
-                            <label className="block text-[10px] text-[var(--muted)] mb-1">Reason for Return</label>
-                            <input
+                            <label htmlFor="field-returnsview-390" className="block text-[10px] text-[var(--muted)] mb-1">Reason for Return</label>
+                            <input id="field-returnsview-390"
                               type="text"
                               value={selectedItems[item.productId]?.reason || ''}
                               onChange={e => {

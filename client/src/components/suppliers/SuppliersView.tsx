@@ -36,7 +36,7 @@ export const SuppliersView: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchSuppliers();
+    void fetchSuppliers();
   }, [debouncedSearch]);
 
   useEffect(() => {
@@ -68,7 +68,7 @@ export const SuppliersView: React.FC = () => {
         paymentTerms
       });
       setIsModalOpen(false);
-      fetchSuppliers();
+      void fetchSuppliers();
     } catch (err) {
       console.error(err);
     }
@@ -167,8 +167,8 @@ export const SuppliersView: React.FC = () => {
         <form onSubmit={handleSave} className="space-y-6">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
             <div className="modal-stagger">
-              <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">Supplier Name *</label>
-              <input
+              <label htmlFor="field-suppliersview-170" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">Supplier Name *</label>
+              <input id="field-suppliersview-170"
                 type="text"
                 required
                 value={name}
@@ -178,8 +178,8 @@ export const SuppliersView: React.FC = () => {
               />
             </div>
             <div className="modal-stagger">
-              <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">Company Entity</label>
-              <input
+              <label htmlFor="field-suppliersview-181" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">Company Entity</label>
+              <input id="field-suppliersview-181"
                 type="text"
                 value={company}
                 onChange={e => setCompany(e.target.value)}
@@ -188,8 +188,8 @@ export const SuppliersView: React.FC = () => {
               />
             </div>
             <div className="modal-stagger">
-              <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">Phone *</label>
-              <input
+              <label htmlFor="field-suppliersview-191" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">Phone *</label>
+              <input id="field-suppliersview-191"
                 type="text"
                 required
                 value={phone}
@@ -199,8 +199,8 @@ export const SuppliersView: React.FC = () => {
               />
             </div>
             <div className="modal-stagger">
-              <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">Email</label>
-              <input
+              <label htmlFor="field-suppliersview-202" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">Email</label>
+              <input id="field-suppliersview-202"
                 type="email"
                 value={email}
                 onChange={e => setEmail(e.target.value)}
@@ -209,8 +209,8 @@ export const SuppliersView: React.FC = () => {
               />
             </div>
             <div className="modal-stagger">
-              <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">GSTIN Number</label>
-              <input
+              <label htmlFor="field-suppliersview-212" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">GSTIN Number</label>
+              <input id="field-suppliersview-212"
                 type="text"
                 value={gstNumber}
                 onChange={e => setGstNumber(e.target.value)}
@@ -219,8 +219,8 @@ export const SuppliersView: React.FC = () => {
               />
             </div>
             <div className="modal-stagger">
-              <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">Contact Person</label>
-              <input
+              <label htmlFor="field-suppliersview-222" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">Contact Person</label>
+              <input id="field-suppliersview-222"
                 type="text"
                 value={contactPerson}
                 onChange={e => setContactPerson(e.target.value)}
@@ -230,8 +230,8 @@ export const SuppliersView: React.FC = () => {
             </div>
           </div>
           <div className="modal-stagger">
-            <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">Warehouse Address</label>
-            <textarea
+            <label htmlFor="field-suppliersview-233" className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">Warehouse Address</label>
+            <textarea id="field-suppliersview-233"
               rows={2}
               value={address}
               onChange={e => setAddress(e.target.value)}

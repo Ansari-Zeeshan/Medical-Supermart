@@ -295,7 +295,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
         setLoading(false);
       }
     };
-    loadStorefrontData();
+    void loadStorefrontData();
   }, []);
 
   // Cart operations with multi-variant support

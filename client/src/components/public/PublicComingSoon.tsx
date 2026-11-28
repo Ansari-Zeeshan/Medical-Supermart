@@ -285,10 +285,10 @@ export const PublicComingSoon: React.FC<PublicComingSoonProps> = ({ onExploreAll
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-[var(--ink)] block">
+              <label htmlFor="field-publiccomingsoon-288" className="text-xs font-bold text-[var(--ink)] block">
                 Enter your WhatsApp Mobile or Email for launch alert:
               </label>
-              <input
+              <input id="field-publiccomingsoon-288"
                 type="text"
                 required
                 value={contactInput}

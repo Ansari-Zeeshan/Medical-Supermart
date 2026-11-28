@@ -227,7 +227,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
 
   const handleCopySecret = () => {
     if (secretKey) {
-      navigator.clipboard.writeText(secretKey);
+      void navigator.clipboard.writeText(secretKey);
       setCopiedKey(true);
       setTimeout(() => setCopiedKey(false), 2500);
     }
@@ -423,8 +423,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
           <form onSubmit={handleSaveChanges} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[var(--ink)]">Full Legal Name</label>
-                <input
+                <label htmlFor="field-profileview-426" className="text-xs font-semibold text-[var(--ink)]">Full Legal Name</label>
+                <input id="field-profileview-426"
                   type="text"
                   value={name}
                   disabled={!isEditing}
@@ -434,8 +434,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[var(--ink)]">Official Pharmacy Email</label>
-                <input
+                <label htmlFor="field-profileview-437" className="text-xs font-semibold text-[var(--ink)]">Official Pharmacy Email</label>
+                <input id="field-profileview-437"
                   type="email"
                   value={email}
                   disabled={!isEditing}
@@ -445,8 +445,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[var(--ink)]">Primary Phone Number</label>
-                <input
+                <label htmlFor="field-profileview-448" className="text-xs font-semibold text-[var(--ink)]">Primary Phone Number</label>
+                <input id="field-profileview-448"
                   type="text"
                   value={phone}
                   disabled={!isEditing}
@@ -456,8 +456,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[var(--ink)]">Emergency Contact Hotline</label>
-                <input
+                <label htmlFor="field-profileview-459" className="text-xs font-semibold text-[var(--ink)]">Emergency Contact Hotline</label>
+                <input id="field-profileview-459"
                   type="text"
                   value={emergencyContact}
                   disabled={!isEditing}
@@ -468,8 +468,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--ink)]">Designated Store Branch</label>
-              <input
+              <label htmlFor="field-profileview-471" className="text-xs font-semibold text-[var(--ink)]">Designated Store Branch</label>
+              <input id="field-profileview-471"
                 type="text"
                 value={branchName}
                 disabled={!isEditing}
@@ -479,8 +479,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--ink)]">Residential / Clinic Address</label>
-              <input
+              <label htmlFor="field-profileview-482" className="text-xs font-semibold text-[var(--ink)]">Residential / Clinic Address</label>
+              <input id="field-profileview-482"
                 type="text"
                 value={address}
                 disabled={!isEditing}
@@ -490,8 +490,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-[var(--ink)]">Professional Biography & Scope</label>
-              <textarea
+              <label htmlFor="field-profileview-493" className="text-xs font-semibold text-[var(--ink)]">Professional Biography & Scope</label>
+              <textarea id="field-profileview-493"
                 rows={3}
                 value={bio}
                 disabled={!isEditing}
@@ -722,8 +722,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
 
             <form onSubmit={handleChangePassword} className="space-y-3 max-w-md">
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[var(--ink)]">Current Password</label>
-                <input
+                <label htmlFor="field-profileview-725" className="text-xs font-semibold text-[var(--ink)]">Current Password</label>
+                <input id="field-profileview-725"
                   type="password"
                   value={currentPassword}
                   onChange={e => setCurrentPassword(e.target.value)}
@@ -733,8 +733,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[var(--ink)]">New Password</label>
-                <input
+                <label htmlFor="field-profileview-736" className="text-xs font-semibold text-[var(--ink)]">New Password</label>
+                <input id="field-profileview-736"
                   type="password"
                   value={newPassword}
                   onChange={e => setNewPassword(e.target.value)}
@@ -778,8 +778,8 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
               )}
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-[var(--ink)]">Confirm New Password</label>
-                <input
+                <label htmlFor="field-profileview-781" className="text-xs font-semibold text-[var(--ink)]">Confirm New Password</label>
+                <input id="field-profileview-781"
                   type="password"
                   value={confirmPassword}
                   onChange={e => setConfirmPassword(e.target.value)}
@@ -1001,16 +1001,15 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
             {/* Step 3: Enter 6-digit OTP */}
             <form onSubmit={handleVerifyAndEnable2FA} className="space-y-4 pt-2 border-t border-[var(--edge)]">
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[var(--ink)] block">
+                <label htmlFor="field-profileview-1004" className="text-xs font-bold text-[var(--ink)] block">
                   Step 3: Enter 6-Digit Authenticator Code
                 </label>
-                <input
+                <input id="field-profileview-1004"
                   type="text"
                   maxLength={6}
                   value={otpCode}
                   onChange={e => setOtpCode(e.target.value.replace(/\D/g, ''))}
                   placeholder="000 000"
-                  autoFocus
                   className="w-full text-center tracking-[0.4em] font-mono text-xl font-bold py-2.5 px-4 bg-white/60 dark:bg-white/5 border border-[var(--edge)] rounded-xl text-[var(--ink)] focus:outline-hidden focus:border-[#F4C24A]"
                 />
               </div>
@@ -1073,18 +1072,17 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onLogout }) => {
               </div>
             )}
 
-            <form onSubmit={e => { e.preventDefault(); handleChangePassword(undefined, authOtpCode); }} className="space-y-4">
+            <form onSubmit={e => { e.preventDefault(); void handleChangePassword(undefined, authOtpCode); }} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-[var(--ink)] block text-center">
+                <label htmlFor="field-profileview-1077" className="text-xs font-bold text-[var(--ink)] block text-center">
                   6-Digit Authenticator Code
                 </label>
-                <input
+                <input id="field-profileview-1077"
                   type="text"
                   maxLength={6}
                   value={authOtpCode}
                   onChange={e => setAuthOtpCode(e.target.value.replace(/\D/g, ''))}
                   placeholder="000 000"
-                  autoFocus
                   className="w-full text-center tracking-[0.4em] font-mono text-xl font-bold py-2.5 px-4 bg-black/5 dark:bg-white/5 border border-[var(--edge)] rounded-xl text-[var(--ink)] focus:outline-hidden focus:border-[#F4C24A]"
                 />
               </div>

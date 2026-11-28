@@ -140,7 +140,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({
   return (
     <div className="fixed inset-0 z-50 overflow-hidden">
       {/* Frosted Backdrop */}
-      <div
+      <div aria-hidden="true"
         ref={backdropRef}
         className="fixed inset-0 bg-black/60 dark:bg-black/75 backdrop-blur-xs transition-opacity cursor-pointer"
         onClick={animateAndClose}
@@ -196,7 +196,7 @@ export const NotificationsDrawer: React.FC<NotificationsDrawerProps> = ({
               </div>
             ) : (
               notifications.map(notif => (
-                <div
+                <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onMarkRead(notif.id); if (notif.link) { onNavigateTo(notif.link); animateAndClose(); } } }}
                   key={notif.id}
                   onClick={() => {
                     onMarkRead(notif.id);

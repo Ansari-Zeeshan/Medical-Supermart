@@ -141,10 +141,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {/* Product Name */}
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-144" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Product Trade Name *
             </label>
-            <input
+            <input id="field-productformmodal-144"
               type="text"
               required
               value={formData.name || ''}
@@ -156,10 +156,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
           {/* Generic Chemical Composition */}
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-159" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Generic Formula / Salt Composition
             </label>
-            <input
+            <input id="field-productformmodal-159"
               type="text"
               value={formData.genericName || ''}
               onChange={e => handleChange('genericName', e.target.value)}
@@ -170,10 +170,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
           {/* Brand & Manufacturer */}
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-173" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Brand Name
             </label>
-            <input
+            <input id="field-productformmodal-173"
               type="text"
               value={formData.brand || ''}
               onChange={e => handleChange('brand', e.target.value)}
@@ -183,10 +183,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-186" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Manufacturer
             </label>
-            <input
+            <input id="field-productformmodal-186"
               type="text"
               value={formData.manufacturer || ''}
               onChange={e => handleChange('manufacturer', e.target.value)}
@@ -197,9 +197,9 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
           {/* Category & Subcategory */}
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <span className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Supermart Category
-            </label>
+            </span>
             <SelectDropdown
               className="w-full"
               align="left"
@@ -211,10 +211,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-214" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Subcategory / Therapeutic Class
             </label>
-            <input
+            <input id="field-productformmodal-214"
               type="text"
               value={formData.subcategory || ''}
               onChange={e => handleChange('subcategory', e.target.value)}
@@ -225,10 +225,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
           {/* SKU & Barcode */}
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-228" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               SKU Code
             </label>
-            <input
+            <input id="field-productformmodal-228"
               type="text"
               value={formData.sku || ''}
               onChange={e => handleChange('sku', e.target.value)}
@@ -237,10 +237,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-240" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Barcode Number (EAN/UPC)
             </label>
-            <input
+            <input id="field-productformmodal-240"
               type="text"
               value={formData.barcode || ''}
               onChange={e => handleChange('barcode', e.target.value)}
@@ -250,10 +250,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
           {/* Pricing Grid */}
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-253" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Purchase Cost (₹)
             </label>
-            <input
+            <input id="field-productformmodal-253"
               type="number"
               step="0.01"
               value={formData.purchasePrice || 0}
@@ -263,10 +263,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-266" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Selling Price (₹) *
             </label>
-            <input
+            <input id="field-productformmodal-266"
               type="number"
               step="0.01"
               required
@@ -277,10 +277,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-280" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Maximum Retail Price (MRP ₹)
             </label>
-            <input
+            <input id="field-productformmodal-280"
               type="number"
               step="0.01"
               value={formData.mrp || 0}
@@ -290,9 +290,9 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <span className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               GST Tax Rate (%)
-            </label>
+            </span>
             <SelectDropdown
               className="w-full"
               align="left"
@@ -309,10 +309,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
           {/* Stock & Unit */}
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-312" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Stock Quantity
             </label>
-            <input
+            <input id="field-productformmodal-312"
               type="number"
               value={formData.stock || 0}
               onChange={e => handleChange('stock', Number(e.target.value))}
@@ -321,10 +321,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-324" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Min. Reorder Stock Threshold
             </label>
-            <input
+            <input id="field-productformmodal-324"
               type="number"
               value={formData.minStockLevel || 10}
               onChange={e => handleChange('minStockLevel', Number(e.target.value))}
@@ -333,10 +333,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-336" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Unit of Measure
             </label>
-            <input
+            <input id="field-productformmodal-336"
               type="text"
               value={formData.unit || 'Strip of 10 Tablets'}
               onChange={e => handleChange('unit', e.target.value)}
@@ -347,10 +347,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
           {/* Batch & Expiry */}
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-350" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Batch Number
             </label>
-            <input
+            <input id="field-productformmodal-350"
               type="text"
               value={formData.batchNumber || ''}
               onChange={e => handleChange('batchNumber', e.target.value)}
@@ -359,10 +359,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+            <label htmlFor="field-productformmodal-362" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
               Expiry Date
             </label>
-            <input
+            <input id="field-productformmodal-362"
               type="date"
               value={formData.expiryDate ? formData.expiryDate.split('T')[0] : ''}
               onChange={e => handleChange('expiryDate', e.target.value)}
@@ -387,10 +387,10 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
 
         {/* Description */}
         <div>
-          <label className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
+          <label htmlFor="field-productformmodal-390" className="block text-xs font-semibold mb-1 text-[#25253A] dark:text-[#F2F2F7]">
             Product Clinical Description & Dosage
           </label>
-          <textarea
+          <textarea id="field-productformmodal-390"
             rows={3}
             value={formData.description || ''}
             onChange={e => handleChange('description', e.target.value)}

@@ -126,7 +126,7 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
       {/* Main Navbar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
         {/* Brand Logo */}
-        <div className="flex items-center gap-3 shrink-0 cursor-pointer" onClick={() => onNavigate('home')}>
+        <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate('home'); } }} className="flex items-center gap-3 shrink-0 cursor-pointer" onClick={() => onNavigate('home')}>
           <div className="w-10 h-10 rounded-2xl bg-[#F4C24A] text-[#1F1F24] flex items-center justify-center shadow-md shadow-[#F4C24A]/20">
             <ShieldCheck className="w-6 h-6 stroke-[2.2]" />
           </div>

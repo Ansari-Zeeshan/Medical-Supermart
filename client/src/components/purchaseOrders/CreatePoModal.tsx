@@ -144,9 +144,9 @@ export const CreatePoModal: React.FC<CreatePoModalProps> = ({
     >
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label className="block text-xs font-semibold text-[var(--muted)] mb-1.5">
+          <span className="block text-xs font-semibold text-[var(--muted)] mb-1.5">
             Select Supplier / Manufacturer *
-          </label>
+          </span>
           <SelectDropdown
             className="w-full"
             align="left"
@@ -243,10 +243,10 @@ export const CreatePoModal: React.FC<CreatePoModalProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold text-[var(--muted)] mb-1.5">
+          <label htmlFor="field-createpomodal-246" className="block text-xs font-semibold text-[var(--muted)] mb-1.5">
             Order Notes / Delivery Instructions
           </label>
-          <textarea
+          <textarea id="field-createpomodal-246"
             rows={2}
             value={notes}
             onChange={e => setNotes(e.target.value)}
