@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp, FirebaseApp } from 'firebase/app';
-import { getAnalytics, isSupported } from 'firebase/analytics';
+import { getAnalytics, isSupported, Analytics } from 'firebase/analytics';
 import {
   getAuth,
   Auth,
@@ -35,15 +35,9 @@ googleProvider.setCustomParameters({ prompt: 'select_account' });
 
 export const facebookProvider = new FacebookAuthProvider();
 
-export let analytics: ReturnType<typeof getAnalytics> | null = null;
-if (typeof window !== 'undefined' && app) {
-  isSupported()
-    .then(supported => {
-      if (supported && app) {
-        analytics = getAnalytics(app);
-      }
-    })
-    .catch(() => {
-      // Ignore analytics errors in restricted browser environments
-    });
-}
+export const analyticsPromise: Promise<Analytics | null> =
+  typeof window !== 'undefined' && app
+    ? isSupported()
+        .then(supported => (supported && app ? getAnalytics(app) : null))
+        .catch(() => null)
+    : Promise.resolve(null);

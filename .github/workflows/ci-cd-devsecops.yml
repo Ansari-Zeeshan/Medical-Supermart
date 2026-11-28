@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: read
-  security-events: write
-  actions: read
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -38,7 +36,7 @@ jobs:
 
       - name: Install client dependencies
         working-directory: client
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Lint frontend (oxlint)
         working-directory: client
@@ -50,18 +48,11 @@ jobs:
 
       - name: Install server dependencies
         working-directory: server
-        run: npm ci
+        run: npm ci --ignore-scripts
 
       - name: Run backend compliance & business logic tests
         working-directory: server
         run: npm test
-
-      - name: Upload built client artifact for DAST
-        uses: actions/upload-artifact@v4
-        with:
-          name: client-dist
-          path: client/dist
-          retention-days: 1
 
   # ---------------------------------------------------------------------------
   # 2. Vulnerability Scan (SCA), Secret Scan, SAST (CodeQL) & Sonar Quality Gate
@@ -69,6 +60,10 @@ jobs:
   vulnerability-and-sast:
     name: SCA, Secret Scan, SAST & SonarQube
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
 
     steps:
       - name: Checkout repository (full history for Sonar & Gitleaks)
@@ -90,7 +85,7 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
 
       - name: Secret Scanning (Gitleaks)
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -106,7 +101,7 @@ jobs:
           category: '/language:javascript-typescript'
 
       - name: SonarCloud / SonarQube Scan
-        uses: SonarSource/sonarqube-scan-action@v4
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
@@ -180,23 +175,17 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Download built client artifact
-        uses: actions/download-artifact@v4
-        with:
-          name: client-dist
-          path: client/dist
-
-      - name: Install production dependencies for DAST runtime
+      - name: Install & build client/server for DAST runtime
         run: |
-          cd client && npm ci
-          cd ../server && npm ci --omit=dev
+          cd client && npm ci --ignore-scripts && npm run build
+          cd ../server && npm ci --omit=dev --ignore-scripts
 
       - name: Start backend & frontend preview for DAST
         run: |
           cd server
           PORT=5000 JWT_SECRET=ci-dast-ephemeral-secret node --import tsx src/index.ts &
           cd ../client
-          npx vite preview --host 0.0.0.0 --port 3000 &
+          ./node_modules/.bin/vite preview --host 0.0.0.0 --port 3000 &
           for i in $(seq 1 30); do
             if curl -sf http://localhost:5000/api/health >/dev/null && curl -sf http://localhost:3000 >/dev/null; then
               echo "Backend & Frontend ready for DAST!"
@@ -208,7 +197,7 @@ jobs:
           exit 1
 
       - name: Run OWASP ZAP Baseline DAST on Frontend
-        uses: zaproxy/action-baseline@v0.14.0
+        uses: zaproxy/action-baseline@7c4deb10e6261301961c86d65d54a516394f9aed # v0.14.0
         with:
           target: 'http://localhost:3000'
           rules_file_name: '.zap/rules.tsv'
@@ -218,7 +207,7 @@ jobs:
           fail_action: true
 
       - name: Run OWASP ZAP Baseline DAST on Backend API
-        uses: zaproxy/action-baseline@v0.14.0
+        uses: zaproxy/action-baseline@7c4deb10e6261301961c86d65d54a516394f9aed # v0.14.0
         with:
           target: 'http://localhost:5000/api/health'
           rules_file_name: '.zap/rules.tsv'
