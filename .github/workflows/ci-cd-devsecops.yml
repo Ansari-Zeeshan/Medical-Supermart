@@ -105,12 +105,63 @@ jobs:
         with:
           category: '/language:javascript-typescript'
 
-      - name: SonarCloud / SonarQube Scan & Quality Gate
+      - name: SonarCloud / SonarQube Scan
         uses: SonarSource/sonarqube-scan-action@v4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL || 'https://sonarcloud.io' }}
+
+      - name: Enforce Sonar Critical/Blocker Gate (Allow Warnings)
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL || 'https://sonarcloud.io' }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BRANCH_NAME: ${{ github.ref_name }}
+        run: |
+          set -e
+          TASK_ID=$(grep '^ceTaskId=' .scannerwork/report-task.txt | cut -d'=' -f2-)
+          if [ -n "$TASK_ID" ]; then
+            for i in $(seq 1 30); do
+              STATUS=$(curl -sf -u "${SONAR_TOKEN}:" "${SONAR_HOST_URL}/api/ce/task?id=${TASK_ID}" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.task?.status || '')")
+              if [ "$STATUS" = "SUCCESS" ]; then
+                break
+              elif [ "$STATUS" = "FAILED" ] || [ "$STATUS" = "CANCELED" ]; then
+                echo "::error::SonarCloud background analysis task ${STATUS}"
+                exit 1
+              fi
+              sleep 3
+            done
+          fi
+
+          SCOPE_PARAM=""
+          if [ -n "$PR_NUMBER" ]; then
+            SCOPE_PARAM="pullRequest=${PR_NUMBER}"
+          else
+            SCOPE_PARAM="branch=${BRANCH_NAME}"
+          fi
+
+          CRIT_JSON=$(curl -sf -u "${SONAR_TOKEN}:" "${SONAR_HOST_URL}/api/issues/search?componentKeys=Ansari-Zeeshan_Medical-Supermart&resolved=false&severities=BLOCKER,CRITICAL&ps=20&${SCOPE_PARAM}")
+          CRIT_COUNT=$(echo "$CRIT_JSON" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.total ?? 0)")
+
+          WARN_COUNT=$(curl -sf -u "${SONAR_TOKEN}:" "${SONAR_HOST_URL}/api/issues/search?componentKeys=Ansari-Zeeshan_Medical-Supermart&resolved=false&severities=MAJOR,MINOR,INFO&ps=1&${SCOPE_PARAM}" | node -e "const d=JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.total ?? 0)")
+
+          echo "SonarCloud Summary -> Critical/Blocker: ${CRIT_COUNT}, Warnings (Major/Minor/Info): ${WARN_COUNT}"
+
+          if [ "$WARN_COUNT" -gt 0 ]; then
+            echo "::warning::${WARN_COUNT} non-critical Sonar warnings found (allowed to merge/deploy)."
+          fi
+
+          if [ "$CRIT_COUNT" -gt 0 ]; then
+            echo "::error::${CRIT_COUNT} Critical/Blocker Sonar issues found! Fix these before merging or deploying:"
+            echo "$CRIT_JSON" | node -e "
+              const d = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+              for (const i of (d.issues || [])) {
+                console.log(\`- [\${i.severity}] \${i.component}:\${i.line || '?'} — \${i.message} (\${i.rule})\`);
+              }
+            "
+            exit 1
+          fi
 
   # ---------------------------------------------------------------------------
   # 3. DAST (Dynamic Application Security Testing with OWASP ZAP)
