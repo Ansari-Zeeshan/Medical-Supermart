@@ -7,13 +7,10 @@ import {
   User,
   ArrowRight,
   Phone,
-  Mail,
   Lock
 } from 'lucide-react';
 import {
   signInWithPopup,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword,
   updateProfile,
   RecaptchaVerifier,
   signInWithPhoneNumber,
@@ -53,7 +50,7 @@ const mapFirebaseError = (err: any): string => {
     case 'auth/too-many-requests':
       return 'Too many attempts. Please wait a moment and try again.';
     case 'auth/billing-not-enabled':
-      return 'Firebase Phone SMS requires billing or test phone numbers configured in Firebase Console. Try Email/Password or Google Sign-In.';
+      return 'Firebase Phone SMS requires billing or test phone numbers configured in Firebase Console. Try Google or Facebook Sign-In.';
     default:
       return err?.message || 'Authentication failed. Please try again.';
   }
@@ -65,14 +62,6 @@ export const PublicAuthModal: React.FC<PublicAuthModalProps> = ({
   onLoginSuccess,
   notice
 }) => {
-  const [authMethod, setAuthMethod] = useState<'email' | 'otp'>('email');
-  const [emailMode, setEmailMode] = useState<'signin' | 'signup'>('signin');
-
-  // Email / Password fields
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-
   // Phone OTP fields
   const [userName, setUserName] = useState('');
   const [mobileNumber, setMobileNumber] = useState('+91 ');
@@ -169,59 +158,7 @@ export const PublicAuthModal: React.FC<PublicAuthModalProps> = ({
     }
   };
 
-  // 3. Firebase Email & Password Sign-In / Sign-Up
-  const handleEmailAuth = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError(null);
-
-    if (emailMode === 'signup' && fullName.trim().length < 2) {
-      setError('Please enter your full name.');
-      return;
-    }
-    if (!email.trim() || !email.includes('@')) {
-      setError('Please enter a valid email address.');
-      return;
-    }
-    if (password.length < 6) {
-      setError('Password must be at least 6 characters.');
-      return;
-    }
-
-    setLoading(true);
-    try {
-      if (emailMode === 'signup') {
-        const cred = await createUserWithEmailAndPassword(auth, email.trim(), password);
-        if (fullName.trim()) {
-          await updateProfile(cred.user, { displayName: fullName.trim() });
-        }
-        onLoginSuccess(
-          buildCustomerProfile(
-            cred.user.uid,
-            fullName.trim(),
-            cred.user.email || email.trim(),
-            cred.user.phoneNumber || '+91 98200 44556'
-          )
-        );
-      } else {
-        const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
-        onLoginSuccess(
-          buildCustomerProfile(
-            cred.user.uid,
-            cred.user.displayName || email.split('@')[0],
-            cred.user.email || email.trim(),
-            cred.user.phoneNumber || '+91 98200 44556'
-          )
-        );
-      }
-      onClose();
-    } catch (err: any) {
-      setError(mapFirebaseError(err));
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  // 4. Firebase Phone OTP Sign-In
+  // 3. Firebase Phone OTP Sign-In
   const handleSendOtp = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
@@ -304,8 +241,8 @@ export const PublicAuthModal: React.FC<PublicAuthModalProps> = ({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      title={emailMode === 'signup' ? 'Create Mediseba Account' : 'Sign In to Mediseba'}
-      subtitle="Secured by Firebase Authentication • Social, Email or Mobile OTP"
+      title="Sign In to Mediseba"
+      subtitle="Secured by Firebase Authentication • Google, Facebook or Mobile OTP"
       icon={<ShieldCheck className="w-5 h-5 text-[#86600A] dark:text-[#F4C24A]" />}
       maxWidth="md"
     >
@@ -319,38 +256,6 @@ export const PublicAuthModal: React.FC<PublicAuthModalProps> = ({
             <span>{notice}</span>
           </div>
         )}
-
-        {/* Top-Level Sign In / Sign Up Mode Switcher */}
-        <div className="grid grid-cols-2 p-1 rounded-2xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] text-xs font-extrabold">
-          <button
-            type="button"
-            onClick={() => {
-              setEmailMode('signin');
-              setError(null);
-            }}
-            className={`py-2 rounded-xl transition-all cursor-pointer ${
-              emailMode === 'signin'
-                ? 'bg-[#F4C24A] text-[#1F1F24] shadow-xs'
-                : 'text-[var(--muted)] hover:text-[var(--ink)]'
-            }`}
-          >
-            Sign In
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setEmailMode('signup');
-              setError(null);
-            }}
-            className={`py-2 rounded-xl transition-all cursor-pointer ${
-              emailMode === 'signup'
-                ? 'bg-[#F4C24A] text-[#1F1F24] shadow-xs'
-                : 'text-[var(--muted)] hover:text-[var(--ink)]'
-            }`}
-          >
-            Sign Up
-          </button>
-        </div>
 
         {/* Welcome Reward Callout */}
         <div className="p-3 rounded-2xl bg-[#F4C24A]/10 border border-[#F4C24A]/25 flex items-center gap-2.5">
@@ -416,119 +321,17 @@ export const PublicAuthModal: React.FC<PublicAuthModalProps> = ({
           </button>
         </div>
 
-        {/* Auth Method Switcher: Email/Password vs Mobile OTP */}
-        <div className="flex p-1 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] text-xs font-bold">
-          <button
-            type="button"
-            onClick={() => {
-              setAuthMethod('email');
-              setError(null);
-            }}
-            className={`flex-1 py-1.5 rounded-lg transition-all cursor-pointer ${
-              authMethod === 'email'
-                ? 'bg-[#F4C24A] text-[#1F1F24] shadow-2xs'
-                : 'text-[var(--muted)] hover:text-[var(--ink)]'
-            }`}
-          >
-            Email &amp; Password
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setAuthMethod('otp');
-              setError(null);
-            }}
-            className={`flex-1 py-1.5 rounded-lg transition-all cursor-pointer ${
-              authMethod === 'otp'
-                ? 'bg-[#F4C24A] text-[#1F1F24] shadow-2xs'
-                : 'text-[var(--muted)] hover:text-[var(--ink)]'
-            }`}
-          >
-            Mobile OTP
-          </button>
+        {/* Divider for Mobile OTP Login */}
+        <div className="relative flex items-center py-0.5">
+          <div className="flex-grow border-t border-[var(--edge)]" />
+          <span className="shrink-0 mx-3 text-[10px] font-bold uppercase tracking-wider text-[var(--muted)]">
+            Or Sign In with Mobile OTP
+          </span>
+          <div className="flex-grow border-t border-[var(--edge)]" />
         </div>
 
-        {/* Method A: Firebase Email & Password */}
-        {authMethod === 'email' && (
-          <form onSubmit={handleEmailAuth} className="space-y-3">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="font-bold text-[var(--muted)] uppercase tracking-wider">
-                {emailMode === 'signin' ? 'Sign In with Email' : 'Create New Account'}
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setEmailMode(m => (m === 'signin' ? 'signup' : 'signin'));
-                  setError(null);
-                }}
-                className="font-bold text-[#86600A] dark:text-[#F4C24A] hover:underline cursor-pointer"
-              >
-                {emailMode === 'signin' ? 'New user? Register' : 'Have account? Sign In'}
-              </button>
-            </div>
-
-            {emailMode === 'signup' && (
-              <div className="relative">
-                <User className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-3 pointer-events-none" />
-                <input
-                  type="text"
-                  required
-                  value={fullName}
-                  onChange={e => setFullName(e.target.value)}
-                  placeholder="Full Name (e.g. Aarav Mehta)"
-                  className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] focus:border-[#F4C24A] text-xs text-[var(--ink)] placeholder-[var(--muted)] outline-hidden transition-all"
-                />
-              </div>
-            )}
-
-            <div className="relative">
-              <Mail className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-3 pointer-events-none" />
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                placeholder="Email Address"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] focus:border-[#F4C24A] text-xs text-[var(--ink)] placeholder-[var(--muted)] outline-hidden transition-all"
-              />
-            </div>
-
-            <div className="relative">
-              <Lock className="w-4 h-4 text-[var(--muted)] absolute left-3.5 top-3 pointer-events-none" />
-              <input
-                type="password"
-                required
-                minLength={6}
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                placeholder="Password (min. 6 characters)"
-                className="w-full pl-10 pr-3.5 py-2.5 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] focus:border-[#F4C24A] text-xs text-[var(--ink)] placeholder-[var(--muted)] outline-hidden transition-all"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full py-3 px-4 rounded-xl bg-[#F4C24A] hover:bg-[#e0b040] text-[#1F1F24] font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md active:scale-98 cursor-pointer disabled:opacity-50"
-            >
-              {loading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Authenticating...</span>
-                </>
-              ) : (
-                <>
-                  <span>{emailMode === 'signin' ? 'Sign In with Email' : 'Create Firebase Account'}</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
-              )}
-            </button>
-          </form>
-        )}
-
-        {/* Method B: Firebase Mobile OTP */}
-        {authMethod === 'otp' && (
-          otpStep === 1 ? (
+        {/* Firebase Mobile OTP */}
+        {otpStep === 1 ? (
             <form onSubmit={handleSendOtp} className="space-y-3">
               <div>
                 <label htmlFor="field-publicauthmodal-534" className="text-[11px] font-bold text-[var(--muted)] block mb-1">
@@ -625,8 +428,7 @@ export const PublicAuthModal: React.FC<PublicAuthModalProps> = ({
                 )}
               </button>
             </form>
-          )
-        )}
+          )}
 
         {/* DPDP Act 2023 Statutory Notice */}
         <p className="text-[10px] text-center text-[var(--muted)] leading-relaxed">
