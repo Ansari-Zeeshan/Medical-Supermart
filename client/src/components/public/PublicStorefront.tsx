@@ -455,7 +455,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
   const cartTotalCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--backdrop)] text-[var(--ink)] font-sans transition-colors selection:bg-[#F4C24A]/30">
+    <div className="min-h-screen flex flex-col overflow-x-hidden bg-[var(--backdrop)] text-[var(--ink)] font-sans transition-colors selection:bg-[#F4C24A]/30">
       {/* Public Header */}
       <PublicHeader
         currentTab={currentTab}

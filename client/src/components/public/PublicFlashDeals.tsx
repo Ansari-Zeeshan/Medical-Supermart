@@ -168,8 +168,8 @@ export const PublicFlashDeals: React.FC<PublicFlashDealsProps> = ({
           </div>
         </div>
 
-        {/* Flash Sale Product Cards Grid (4 Columns matching Dribbble reference) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Flash Sale Product Cards Grid (2-col Mobile, 4-col Desktop) */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
           {flashDealsList.map(deal => {
             const inCart = cartItems.find(i => i.productId === deal.id);
             const isFav = wishlist[deal.id];
@@ -177,7 +177,7 @@ export const PublicFlashDeals: React.FC<PublicFlashDealsProps> = ({
             return (
               <div
                 key={deal.id}
-                className="group relative flex flex-col justify-between p-4 rounded-3xl bg-[var(--card)] hover:bg-[var(--card-solid)] border border-[var(--edge)] hover:border-[#F4C24A] hover:shadow-xl hover:-translate-y-1 transition-all"
+                className="group relative flex flex-col justify-between p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-[var(--card)] hover:bg-[var(--card-solid)] border border-[var(--edge)] hover:border-[#F4C24A] hover:shadow-xl hover:-translate-y-1 transition-all min-w-0"
               >
                 {/* Top Badges: Discount & Wishlist */}
                 <div className="flex items-center justify-between mb-2">

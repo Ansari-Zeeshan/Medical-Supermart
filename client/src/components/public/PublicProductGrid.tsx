@@ -183,7 +183,7 @@ export const PublicProductGrid: React.FC<PublicProductGridProps> = ({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 sm:gap-5">
           {filteredProducts.map(product => {
             const price = Number(product.sellingPrice || product.mrp || 100);
             const mrp = Number(product.mrp || (price * 1.25));
@@ -195,7 +195,7 @@ export const PublicProductGrid: React.FC<PublicProductGridProps> = ({
             return (
               <div
                 key={product.id}
-                className="group relative rounded-[24px] border border-[var(--edge)] bg-[var(--card)] shadow-[var(--shadow)] p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-[#F4C24A] hover:shadow-xl backdrop-blur-xs"
+                className="group relative rounded-2xl sm:rounded-[24px] border border-[var(--edge)] bg-[var(--card)] shadow-[var(--shadow)] p-2.5 sm:p-4 flex flex-col justify-between transition-all duration-200 hover:-translate-y-1 hover:border-[#F4C24A] hover:shadow-xl backdrop-blur-xs min-w-0"
               >
                 {/* Top Tags */}
                 <div className="flex items-center justify-between gap-1 mb-2">

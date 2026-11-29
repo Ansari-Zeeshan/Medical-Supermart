@@ -458,18 +458,18 @@ export const PublicHomeView: React.FC<PublicHomeViewProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
             {todaysDeals.map(deal => {
               const inCart = cartItems.find(i => i.productId === deal.id);
 
               return (
                 <div
                   key={deal.id}
-                  className="group relative flex flex-col justify-between p-3 rounded-2xl bg-[var(--card)] hover:bg-[var(--card-solid)] border border-[var(--edge)] hover:border-[#F4C24A] hover:shadow-lg hover:-translate-y-0.5 transition-all"
+                  className="group relative flex flex-col justify-between p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-[var(--card)] hover:bg-[var(--card-solid)] border border-[var(--edge)] hover:border-[#F4C24A] hover:shadow-lg hover:-translate-y-0.5 transition-all min-w-0"
                 >
                   <div>
                     {/* Full-bleed Image with Overlaid Save & Rating Badges (Zero whitespace waste) */}
-                    <div className="relative w-full h-36 sm:h-40 rounded-xl bg-black/5 dark:bg-white/5 mb-2.5 overflow-hidden">
+                    <div className="relative w-full h-28 sm:h-40 rounded-lg sm:rounded-xl bg-black/5 dark:bg-white/5 mb-2 sm:mb-2.5 overflow-hidden">
                       <img
                         src={deal.image}
                         alt={deal.name}
@@ -645,7 +645,7 @@ export const PublicHomeView: React.FC<PublicHomeViewProps> = ({
             </button>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
             {recentProducts.map(p => {
               const inCart = cartItems.find(i => i.productId === p.id);
               const price = p.sellingPrice || p.mrp || 120;
@@ -654,10 +654,10 @@ export const PublicHomeView: React.FC<PublicHomeViewProps> = ({
               return (
                 <div
                   key={p.id}
-                  className="group relative flex flex-col justify-between p-4 rounded-3xl bg-[var(--card)] hover:bg-[var(--card-solid)] border border-[var(--edge)] hover:border-[#F4C24A] hover:shadow-xl hover:-translate-y-1 transition-all"
+                  className="group relative flex flex-col justify-between p-2.5 sm:p-4 rounded-2xl sm:rounded-3xl bg-[var(--card)] hover:bg-[var(--card-solid)] border border-[var(--edge)] hover:border-[#F4C24A] hover:shadow-xl hover:-translate-y-1 transition-all min-w-0"
                 >
                   <div>
-                    <div className="w-full aspect-[4/3] rounded-2xl bg-black/5 dark:bg-white/5 flex items-center justify-center p-4 mb-3">
+                    <div className="w-full aspect-[4/3] rounded-xl sm:rounded-2xl bg-black/5 dark:bg-white/5 flex items-center justify-center p-3 sm:p-4 mb-2 sm:mb-3">
                       <div className="text-4xl">💊</div>
                     </div>
                     <p className="text-[10px] text-[var(--muted)] font-semibold uppercase">{p.category || 'Medicine'}</p>

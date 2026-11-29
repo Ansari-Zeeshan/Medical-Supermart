@@ -85,28 +85,29 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
   return (
     <header className="sticky top-0 z-40 w-full bg-[var(--card-solid)]/95 backdrop-blur-md border-b border-[var(--edge)] transition-colors">
       {/* Top Ticker & Quick Links Bar */}
-      <div className="bg-[#1F1F24] text-[#F4F3EE] text-[11px] py-1.5 px-4 sm:px-8 flex items-center justify-between border-b border-white/10">
-        <div className="flex items-center gap-3 overflow-hidden whitespace-nowrap">
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#F4C24A] text-[#1F1F24] font-bold text-[9px] uppercase tracking-wider">
+      <div className="bg-[#1F1F24] text-[#F4F3EE] text-[11px] py-1.5 px-3 sm:px-8 flex items-center justify-between gap-2 border-b border-white/10">
+        <div className="flex items-center gap-2 sm:gap-3 overflow-hidden whitespace-nowrap min-w-0">
+          <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2 py-0.5 rounded-full bg-[#F4C24A] text-[#1F1F24] font-bold text-[9px] uppercase tracking-wider shrink-0">
             <Sparkles className="w-2.5 h-2.5" /> Express 2-Hr Delivery
           </span>
-          <span className="hidden sm:inline text-white/80 font-medium">
+          <span className="hidden sm:inline text-white/80 font-medium truncate">
             Free Delivery on orders above ₹499 across Mumbai Central • Use code <strong className="text-[#F4C24A]">MEDI15</strong> for 15% OFF
           </span>
         </div>
 
-        <div className="flex items-center gap-4 shrink-0 text-white/80">
+        <div className="flex items-center gap-2.5 sm:gap-4 shrink-0 text-white/80">
           <a
             href="https://wa.me/919820011111?text=Hello%20Mediseba%20Pharmacy,%20I%20have%20an%20inquiry%20about..."
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-1 hover:text-[#25D366] transition-colors"
+            aria-label="WhatsApp Care"
           >
             <MessageCircle className="w-3.5 h-3.5 text-[#25D366]" />
             <span className="hidden md:inline font-semibold">WhatsApp Care</span>
           </a>
           <span className="hidden md:inline text-white/30">•</span>
-          <a href="tel:+919820011111" className="flex items-center gap-1 hover:text-[#F4C24A] transition-colors">
+          <a href="tel:+919820011111" className="flex items-center gap-1 hover:text-[#F4C24A] transition-colors" aria-label="Call Helpline">
             <Phone className="w-3.5 h-3.5 text-[#F4C24A]" />
             <span className="hidden md:inline font-mono font-semibold">+91 98200 11111</span>
           </a>
@@ -114,32 +115,32 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
           {/* Switch to Restricted Staff Terminal */}
           <button
             onClick={onSwitchToStaffTerminal}
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-[#F4C24A] text-amber-300 hover:text-[#1F1F24] border border-amber-500/30 text-[10px] font-bold tracking-wide transition-all cursor-pointer"
+            className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-[#F4C24A] text-amber-300 hover:text-[#1F1F24] border border-amber-500/30 text-[10px] font-bold tracking-wide transition-all cursor-pointer"
             title="Restricted Staff & Management Console (Owner, Pharmacist, Cashier)"
           >
-            <Lock className="w-3 h-3" />
+            <Lock className="w-3 h-3 shrink-0" />
             <span>Staff Portal</span>
           </button>
         </div>
       </div>
 
       {/* Main Navbar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2 sm:gap-4">
         {/* Brand Logo */}
-        <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate('home'); } }} className="flex items-center gap-3 shrink-0 cursor-pointer" onClick={() => onNavigate('home')}>
-          <div className="w-10 h-10 rounded-2xl bg-[#F4C24A] text-[#1F1F24] flex items-center justify-center shadow-md shadow-[#F4C24A]/20">
-            <ShieldCheck className="w-6 h-6 stroke-[2.2]" />
+        <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onNavigate('home'); } }} className="flex items-center gap-2 sm:gap-3 min-w-0 cursor-pointer" onClick={() => onNavigate('home')}>
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-[#F4C24A] text-[#1F1F24] flex items-center justify-center shadow-md shadow-[#F4C24A]/20 shrink-0">
+            <ShieldCheck className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-lg sm:text-xl font-bold tracking-tight text-[var(--ink)] font-heading leading-none">
+          <div className="min-w-0">
+            <div className="flex items-center gap-1.5 sm:gap-2">
+              <span className="text-base sm:text-xl font-bold tracking-tight text-[var(--ink)] font-heading leading-none">
                 Mediseba
               </span>
-              <span className="px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+              <span className="hidden sm:inline-flex px-1.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                 Licensed
               </span>
             </div>
-            <p className="text-[10px] text-[var(--muted)] font-medium">Pharmacy & Supermart</p>
+            <p className="text-[9.5px] sm:text-[10px] text-[var(--muted)] font-medium truncate">Pharmacy & Supermart</p>
           </div>
         </div>
 
@@ -248,11 +249,11 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
         </nav>
 
         {/* Right Actions: Theme Toggle, Cart & User Icon */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Theme Toggle Button (Light / Dark Mode) */}
           <button
             onClick={toggleTheme}
-            className="w-9 h-9 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] hover:border-[#F4C24A] text-[var(--ink)] flex items-center justify-center transition-all cursor-pointer group"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] hover:border-[#F4C24A] text-[var(--ink)] flex items-center justify-center transition-all cursor-pointer group"
             title={`Switch to ${theme === 'light' ? 'Dark' : 'Light'} Mode`}
             aria-label="Toggle light or dark theme"
           >
@@ -266,7 +267,7 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
           {/* Cart Icon & Badge */}
           <button
             onClick={onOpenCart}
-            className="relative w-9 h-9 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] hover:border-[#F4C24A] text-[var(--ink)] flex items-center justify-center transition-all cursor-pointer group"
+            className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/5 dark:bg-white/5 border border-[var(--edge)] hover:border-[#F4C24A] text-[var(--ink)] flex items-center justify-center transition-all cursor-pointer group"
             title="View Shopping Cart"
             aria-label="View Shopping Cart"
           >
@@ -283,7 +284,7 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
             <div className="relative" ref={userMenuRef}>
               <button
                 onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                className="relative w-9 h-9 rounded-xl bg-[#F4C24A] text-[#1F1F24] font-extrabold text-xs flex items-center justify-center shadow-xs hover:brightness-105 active:scale-95 transition-all cursor-pointer border border-[#d6a536] overflow-hidden"
+                className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#F4C24A] text-[#1F1F24] font-extrabold text-xs flex items-center justify-center shadow-xs hover:brightness-105 active:scale-95 transition-all cursor-pointer border border-[#d6a536] overflow-hidden"
                 title={`${customerUser.name} • Account & Rewards`}
                 aria-label="Account menu"
               >
@@ -381,9 +382,9 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
           ) : (
             <button
               onClick={onOpenAuth}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#F4C24A] text-[#1F1F24] font-bold text-xs shadow-xs hover:brightness-105 active:scale-95 transition-all cursor-pointer"
+              className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#F4C24A] text-[#1F1F24] font-bold text-[11px] sm:text-xs shadow-xs hover:brightness-105 active:scale-95 transition-all cursor-pointer whitespace-nowrap"
             >
-              <User className="w-3.5 h-3.5" />
+              <User className="w-3.5 h-3.5 shrink-0" />
               <span>Sign In</span>
             </button>
           )}
@@ -391,7 +392,8 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({
           {/* Mobile Hamburger Toggle */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden w-9 h-9 rounded-xl bg-black/5 dark:bg-white/5 text-[var(--ink)] flex items-center justify-center cursor-pointer"
+            aria-label="Toggle navigation menu"
+            className="md:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-black/5 dark:bg-white/5 text-[var(--ink)] flex items-center justify-center cursor-pointer"
           >
             {isMobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>

@@ -650,10 +650,10 @@ export const PublicProductsCatalogView: React.FC<PublicProductsCatalogViewProps>
                   scrollbarColor: 'var(--edge) transparent'
                 }}
               >
-                {/* 3 to 4 Column Elevated Pharmacy Grid with Refined Multi-Variant Cards */}
+                {/* 2-Column Mobile, 3-to-4 Column Desktop Pharmacy Grid */}
                 <div
                   ref={productsGridRef}
-                  className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-4"
+                  className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4"
                 >
                   {displayedProducts.map(product => {
                     const variants = getEffectiveVariants(product);
@@ -684,13 +684,13 @@ export const PublicProductsCatalogView: React.FC<PublicProductsCatalogViewProps>
                     return (
                       <div
                         key={product.id}
-                        className="group relative flex flex-col justify-between p-3 rounded-2xl bg-[var(--card)] hover:bg-[var(--card-solid)] border border-slate-200/90 dark:border-white/10 hover:border-[#F4C24A]/70 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
+                        className="group relative flex flex-col justify-between p-2 sm:p-3 rounded-xl sm:rounded-2xl bg-[var(--card)] hover:bg-[var(--card-solid)] border border-slate-200/90 dark:border-white/10 hover:border-[#F4C24A]/70 hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300 min-w-0"
                       >
                         <div>
                           {/* Elevated Studio Product Image Container */}
                           <div role="button" tabIndex={0} onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onViewProductDetails(product, activeVariant.id); } }}
                             onClick={() => onViewProductDetails(product, activeVariant.id)}
-                            className="h-28 sm:h-32 w-full rounded-xl bg-gradient-to-b from-slate-50 to-slate-100/90 dark:from-white/[0.04] dark:to-white/[0.01] border border-[var(--hair)] flex items-center justify-center relative overflow-hidden mb-2.5 cursor-pointer group-hover:border-[#F4C24A]/40 transition-colors"
+                            className="h-24 sm:h-32 w-full rounded-lg sm:rounded-xl bg-gradient-to-b from-slate-50 to-slate-100/90 dark:from-white/[0.04] dark:to-white/[0.01] border border-[var(--hair)] flex items-center justify-center relative overflow-hidden mb-2 sm:mb-2.5 cursor-pointer group-hover:border-[#F4C24A]/40 transition-colors"
                             title="Click to view product details"
                           >
                             {imgSrc ? (
@@ -771,15 +771,15 @@ export const PublicProductsCatalogView: React.FC<PublicProductsCatalogViewProps>
                             className="space-y-1 cursor-pointer"
                             title="Click to view complete details"
                           >
-                            <div className="flex items-center justify-between text-[9.5px] text-[var(--muted)] font-mono uppercase tracking-wider">
-                              <span className="truncate max-w-[120px] font-semibold">{product.brand || 'GENUINE'}</span>
-                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold">
+                            <div className="flex items-center justify-between text-[9px] sm:text-[9.5px] text-[var(--muted)] font-mono uppercase tracking-wider gap-1">
+                              <span className="truncate max-w-[76px] sm:max-w-[120px] font-semibold">{product.brand || 'GENUINE'}</span>
+                              <span className="inline-flex items-center gap-0.5 px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold shrink-0">
                                 ★ 4.9
                               </span>
                             </div>
 
                             <h3
-                              className="text-[13px] font-bold text-[var(--ink)] line-clamp-1 leading-snug group-hover:text-[#86600A] dark:group-hover:text-[#F4C24A] transition-colors font-heading"
+                              className="text-xs sm:text-[13px] font-bold text-[var(--ink)] line-clamp-2 sm:line-clamp-1 leading-snug group-hover:text-[#86600A] dark:group-hover:text-[#F4C24A] transition-colors font-heading"
                               title={product.name}
                             >
                               {product.name}
