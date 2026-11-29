@@ -194,8 +194,109 @@ Medicines are classified based on safety profile and regulatory oversight:
 
 ### Pharmacy & Health Context
 - Iron or hematinic supplements should be taken only after a blood test and physician advice, as excess iron can be harmful.`
+  },
+  {
+    id: 'bio-hormones',
+    title: 'Biology & Endocrinology: Hormones',
+    keywords: ['hormone', 'hormones', 'endocrine', 'gland', 'glands'],
+    reply: `### Overview
+**Hormones** are chemical messengers produced by **endocrine glands** and released directly into the bloodstream to regulate organs, tissues, and cellular processes across the body.
+
+### Where They Are Found & Produced
+- **Pituitary & Hypothalamus (Brain):** Master glands controlling growth, thyroid, adrenal, and reproductive hormones.
+- **Thyroid & Parathyroid (Neck):** Produce **thyroxine (T3/T4)** for metabolism and **parathyroid hormone** for calcium balance.
+- **Pancreas (Abdomen):** Produces **insulin** and **glucagon** to regulate blood sugar.
+- **Adrenal Glands (Above Kidneys):** Produce **cortisol** (stress response) and **adrenaline** (fight-or-flight).
+- **Gonads (Ovaries / Testes):** Produce **estrogen, progesterone, and testosterone** for reproduction and development.
+
+### Key Roles
+- **Metabolism & Energy:** Controls how fast cells burn nutrients.
+- **Growth, Mood & Sleep:** Regulates tissue growth, circadian rhythm (**melatonin**), and stress response.
+- **Homeostasis:** Maintains blood glucose, blood pressure, and fluid/electrolyte balance.
+
+### Pharmacy & Health Context
+- Hormonal therapies (such as **thyroxine tablets** or **insulin**) require exact physician-prescribed dosing and regular lab monitoring.`
   }
 ];
+
+const BIOLOGY_HEALTH_RELEVANCE_RX =
+  /\b(biology|biological|anatomy|anatomical|physiology|physiological|organ|organs|cell|cells|cellular|tissue|tissues|hormone|enzyme|protein|gene|genetic|dna|rna|blood|nerve|nervous|brain|heart|lung|kidney|liver|pancreas|thyroid|gland|muscle|bone|immune|immunity|metabolism|metabolic|disease|disorder|syndrome|medical|medicine|pharmacology|pharmaceutical|drug|medication|therapy|clinical|vitamin|mineral|bacteria|virus|infection)\b/i;
+
+function extractBioSearchTerm(query: string): string {
+  const cleaned = query
+    .toLowerCase()
+    .replace(/[?!.,'"]/g, ' ')
+    .replace(/\b(what is|what are|where is|where are|how does|how do|explain|define|tell me about|roles of|role of|function of|functions of|meaning of|it's|its|found|located|in human body|in biology)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const words = cleaned.split(' ').filter(w => w.length > 2 && !STOPWORDS.has(w));
+  return words.slice(0, 4).join(' ');
+}
+
+async function fetchBiologyEducationSummary(query: string): Promise<{ title: string; reply: string } | null> {
+  const term = extractBioSearchTerm(query);
+  if (!term) return null;
+
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 5000);
+  try {
+    const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(term)}&srlimit=3&format=json&origin=*`;
+    const searchRes = await fetch(searchUrl, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'MedisebaHealthAI/1.0 (https://medical-supermart.vercel.app)' }
+    });
+    if (!searchRes.ok) return null;
+    const searchData: any = await searchRes.json();
+    const hits: Array<{ title: string; snippet?: string }> = searchData?.query?.search || [];
+    if (hits.length === 0) return null;
+
+    for (const hit of hits) {
+      const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title)}`;
+      const sumRes = await fetch(summaryUrl, {
+        signal: controller.signal,
+        headers: { 'User-Agent': 'MedisebaHealthAI/1.0 (https://medical-supermart.vercel.app)' }
+      });
+      if (!sumRes.ok) continue;
+      const sumData: any = await sumRes.json();
+      const extract: string = sumData?.extract || '';
+      const desc: string = sumData?.description || '';
+      if (!extract) continue;
+
+      // Verify the article is genuinely biology / medicine / health related
+      if (!BIOLOGY_HEALTH_RELEVANCE_RX.test(`${desc} ${extract}`)) {
+        continue;
+      }
+
+      const sentences = extract
+        .split(/(?<=[.!?])\s+/)
+        .map(s => s.trim())
+        .filter(Boolean);
+      const overview = sentences.slice(0, 2).join(' ');
+      const details = sentences.slice(2, 5);
+
+      const sections = [`### ${sumData.title || hit.title}\n${overview}`];
+      if (desc) {
+        sections.push(`### Classification\n- **Topic:** ${desc}`);
+      }
+      if (details.length > 0) {
+        sections.push(`### Key Biological & Medical Details\n${details.map(d => `- ${d}`).join('\n')}`);
+      }
+      sections.push(
+        '### Pharmacy & Health Note\n- This summary is for biological & health education. Consult a licensed physician or Mediseba pharmacist for personal medical advice.'
+      );
+
+      return {
+        title: `Biology & Medical Reference: ${sumData.title || hit.title}`,
+        reply: sections.join('\n\n')
+      };
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
 
 export function isOffTopicQuery(query: string): boolean {
   return OFF_TOPIC_PATTERNS.some(rx => rx.test(query));
@@ -233,12 +334,22 @@ export function needsMedicalDisclaimer(query: string): boolean {
   return SYMPTOM_OR_MED_ADVICE_PATTERNS.some(rx => rx.test(query));
 }
 
+const STOPWORDS = new Set([
+  'what', 'which', 'where', 'when', 'who', 'whom', 'whose', 'why', 'how',
+  'and', 'the', 'for', 'are', 'was', 'were', 'been', 'being', 'have', 'has',
+  'had', 'does', 'did', 'can', 'could', 'will', 'would', 'should', 'may',
+  'might', 'this', 'that', 'these', 'those', 'with', 'from', 'into', 'about',
+  'its', 'role', 'roles', 'found', 'tell', 'explain', 'define', 'give',
+  'please', 'you', 'your', 'they', 'their', 'them', 'mean', 'meaning',
+  'function', 'functions', 'work', 'works', 'body', 'human'
+]);
+
 function tokenize(text: string): string[] {
   const base = text
     .toLowerCase()
     .replace(/[^a-z0-9\s-]/g, ' ')
     .split(/\s+/)
-    .filter(w => w.length > 2);
+    .filter(w => w.length > 2 && !STOPWORDS.has(w));
 
   const expanded = new Set<string>(base);
   for (const token of base) {
@@ -307,9 +418,11 @@ export function buildLiveRagChunks(): RagChunk[] {
 }
 
 export function retrieveRelevantChunks(query: string, topK = 5): RagChunk[] {
+  const qTokens = tokenize(query);
+  if (qTokens.length === 0) return [];
+
   const chunks = buildLiveRagChunks();
   const queryLower = query.toLowerCase();
-  const qTokens = tokenize(query);
 
   const scored = chunks.map(chunk => {
     const textLower = chunk.text.toLowerCase();
@@ -322,7 +435,7 @@ export function retrieveRelevantChunks(query: string, topK = 5): RagChunk[] {
     }
 
     // Strong boost for exact product name or policy title match
-    if (chunk.source.toLowerCase().split(/\s+/).some(w => w.length > 3 && queryLower.includes(w))) {
+    if (chunk.source.toLowerCase().split(/\s+/).some(w => w.length > 3 && !STOPWORDS.has(w) && queryLower.includes(w))) {
       score += 5;
     }
     if (queryLower.includes('privacy') && chunk.category === 'Privacy Policy') score += 8;
@@ -334,7 +447,7 @@ export function retrieveRelevantChunks(query: string, topK = 5): RagChunk[] {
   });
 
   return scored
-    .filter(s => s.score > 0)
+    .filter(s => s.score >= 3)
     .sort((a, b) => b.score - a.score)
     .slice(0, topK)
     .map(s => s.chunk);
@@ -389,9 +502,9 @@ export async function generateGroundedChatbotReply(
 
   // 2A. Google Gemini LLM Call (Free Tier — if GEMINI_API_KEY is configured in server/.env)
   const geminiKey = process.env.GEMINI_API_KEY?.trim();
-  const primaryGeminiModel = process.env.GEMINI_MODEL?.trim() || 'gemini-flash-latest';
+  const primaryGeminiModel = process.env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash-lite';
   const candidateModels = Array.from(
-    new Set([primaryGeminiModel, 'gemini-flash-latest', 'gemini-2.5-flash-lite'])
+    new Set(['gemini-2.5-flash-lite', 'gemini-2.5-flash', primaryGeminiModel, 'gemini-flash-latest'])
   );
 
   const contextBlock =
@@ -412,7 +525,7 @@ export async function generateGroundedChatbotReply(
 
     for (const modelName of candidateModels) {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
       try {
         const geminiRes = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(geminiKey)}`,
@@ -512,8 +625,8 @@ export async function generateGroundedChatbotReply(
     }
   }
 
-  // 3. Deterministic Grounded Fallback (when LLM keys are not configured or unavailable)
-  if (glossaryMatch && retrieved.length === 0) {
+  // 3. Deterministic + Live Biology Reference Fallback (when LLM keys are not configured or unavailable)
+  if (glossaryMatch) {
     const reply = requireDisclaimer
       ? `${glossaryMatch.reply}\n\n${MEDICAL_DISCLAIMER}`
       : glossaryMatch.reply;
@@ -528,6 +641,21 @@ export async function generateGroundedChatbotReply(
   }
 
   if (retrieved.length === 0) {
+    const wikiBio = await fetchBiologyEducationSummary(message);
+    if (wikiBio) {
+      const reply = requireDisclaimer
+        ? `${wikiBio.reply}\n\n${MEDICAL_DISCLAIMER}`
+        : wikiBio.reply;
+      return {
+        reply,
+        sources: [wikiBio.title],
+        disclaimerAdded: requireDisclaimer,
+        blocked: false,
+        mode: 'rag-grounded',
+        quickReplies: ['Talk to pharmacist', 'Check medicine availability']
+      };
+    }
+
     const baseReply =
       '### No Verified Match Found\nI could not find verified information for that specific query in our live pharmacy catalog or biology/policy knowledge base.\n\n### Next Steps\n- Try asking about a specific medicine, biology/anatomy term, or store policy.\n- Contact our licensed pharmacist team via **WhatsApp Live Desk** or **Contact Us**.';
     return {

@@ -280,7 +280,7 @@ export const PublicChatbot: React.FC<PublicChatbotProps> = ({ customerUser = nul
     }
 
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(() => controller.abort(), 12000);
+    const timeoutId = window.setTimeout(() => controller.abort(), 25000);
 
     try {
       const data = await fetchApi<{
