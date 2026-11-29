@@ -880,7 +880,7 @@ export const PublicStorefront: React.FC<PublicStorefrontProps> = ({
       />
 
       {/* Interactive Floating Pharmacy AI Chatbot */}
-      <PublicChatbot />
+      <PublicChatbot customerUser={customerUser} />
 
       {/* 15s Delayed Auto-Fading Advertisement Modal */}
       {activeOffers[0] && (
