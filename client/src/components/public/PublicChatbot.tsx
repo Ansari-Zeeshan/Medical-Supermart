@@ -7,6 +7,7 @@ import {
   ShieldAlert,
   ExternalLink
 } from 'lucide-react';
+import { fetchApi } from '../../services/api.js';
 
 interface ChatMessage {
   id: string;
@@ -88,9 +89,13 @@ export const PublicChatbot: React.FC = () => {
     const timeoutId = window.setTimeout(() => controller.abort(), 12000);
 
     try {
-      const res = await fetch('/api/chatbot/ask', {
+      const data = await fetchApi<{
+        reply: string;
+        sources?: string[];
+        disclaimerAdded?: boolean;
+        quickReplies?: string[];
+      }>('/chatbot/ask', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         signal: controller.signal,
         body: JSON.stringify({
           message: text,
@@ -98,20 +103,17 @@ export const PublicChatbot: React.FC = () => {
         })
       });
 
-      if (res.ok) {
-        const data = await res.json();
-        const botMsg: ChatMessage = {
-          id: `b-${Date.now()}`,
-          sender: 'bot',
-          text: data.reply,
-          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          sources: Array.isArray(data.sources) ? data.sources : undefined,
-          disclaimerAdded: !!data.disclaimerAdded,
-          quickReplies: Array.isArray(data.quickReplies) ? data.quickReplies : undefined
-        };
-        setMessages(prev => [...prev, botMsg]);
-        return;
-      }
+      const botMsg: ChatMessage = {
+        id: `b-${Date.now()}`,
+        sender: 'bot',
+        text: data.reply,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        sources: Array.isArray(data.sources) ? data.sources : undefined,
+        disclaimerAdded: !!data.disclaimerAdded,
+        quickReplies: Array.isArray(data.quickReplies) ? data.quickReplies : undefined
+      };
+      setMessages(prev => [...prev, botMsg]);
+      return;
     } catch {
       // Fallback if backend unreachable or timed out
     } finally {
