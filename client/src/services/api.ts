@@ -107,8 +107,11 @@ export const api = {
     return fetchApi<any>(`/products${buildQuery(params)}`);
   },
   getProductById: (id: string) => fetchApi<any>(`/products/${id}`),
+  generateSku: (prefix: string = 'MED') => fetchApi<{ sku: string }>(`/products/generate-sku?prefix=${encodeURIComponent(prefix)}`),
   createProduct: (data: any) => fetchApi<any>('/products', { method: 'POST', body: JSON.stringify(data) }),
   updateProduct: (id: string, data: any) => fetchApi<any>(`/products/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+  archiveProduct: (id: string, archived: boolean = true) =>
+    fetchApi<any>(`/products/${id}/archive`, { method: 'PATCH', body: JSON.stringify({ archived }) }),
   deleteProduct: (id: string) => fetchApi<any>(`/products/${id}`, { method: 'DELETE' }),
 
   // Categories

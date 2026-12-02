@@ -644,12 +644,17 @@ class DataStore {
     };
 
     // Automated Inventory Deduction & FIFO Batch Allocation
-    newInvoice.items.forEach((item: CartItem) => {
+    newInvoice.items.forEach((item: CartItem & { baseUnitsToDeduct?: number; variantId?: string }) => {
       const prod = this.data.products.find((p) => p.id === item.productId);
       if (prod) {
         const qtyBefore = prod.stock;
-        prod.stock = Math.max(0, prod.stock - item.quantity);
-        prod.totalSalesCount = (prod.totalSalesCount || 0) + item.quantity;
+        const deductUnits = Number(item.baseUnitsToDeduct) || Number(item.quantity);
+        prod.stock = Math.max(0, prod.stock - deductUnits);
+        prod.totalSalesCount = (prod.totalSalesCount || 0) + deductUnits;
+        if (item.variantId && Array.isArray(prod.variants)) {
+          const v = prod.variants.find((vr) => vr.id === item.variantId);
+          if (v) v.stock = Math.max(0, v.stock - deductUnits);
+        }
 
         // Auto update product status
         if (prod.stock <= 0) prod.status = "Out of Stock";
@@ -658,7 +663,7 @@ class DataStore {
 
         // Deduct from batches using FIFO if available
         if (prod.batches && prod.batches.length > 0) {
-          let qtyToDeduct = item.quantity;
+          let qtyToDeduct = deductUnits;
           // Sort batches by earliest expiry date (FIFO)
           prod.batches.sort(
             (a, b) =>
@@ -681,7 +686,7 @@ class DataStore {
           productName: prod.name,
           sku: prod.sku,
           batchNumber: item.batchNumber || prod.batchNumber,
-          quantityDelta: -item.quantity,
+          quantityDelta: -deductUnits,
           quantityBefore: qtyBefore,
           quantityAfter: prod.stock,
           reason: `Sale Bill #${newInvoice.billNumber}`,

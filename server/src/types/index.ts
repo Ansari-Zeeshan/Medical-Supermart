@@ -18,6 +18,23 @@ export interface User {
   bio?: string;
 }
 
+export type ProductType =
+  | 'medicine'
+  | 'daily_essential'
+  | 'personal_care'
+  | 'baby_care'
+  | 'healthcare_device'
+  | 'other';
+
+export interface CategoryAttributeDef {
+  key: string;
+  label: string;
+  type: 'text' | 'number' | 'select' | 'boolean';
+  options?: string[];
+  required?: boolean;
+  unit?: string;
+}
+
 export interface Category {
   id: string;
   name: string;
@@ -26,6 +43,12 @@ export interface Category {
   icon?: string;
   color?: string;
   productCount: number;
+  parentId?: string | null;
+  productType?: ProductType;
+  attributeDefinitions?: CategoryAttributeDef[];
+  requiresBatchTracking?: boolean;
+  requiresExpiryTracking?: boolean;
+  isActive?: boolean;
 }
 
 export interface Batch {
@@ -50,11 +73,77 @@ export interface ProductVariant {
   packSize?: string; // e.g. "75g", "3 x 125g", "15 Tablets", "64 Diapers"
   sellingPrice: number;
   mrp: number;
+  purchaseCost?: number;
   discountPercent?: number;
   stock: number;
+  reorderThreshold?: number;
   sku?: string;
+  barcode?: string;
+  supplierId?: string;
+  gstRate?: number;
+  image?: string;
+  attributes?: Record<string, string | number | boolean>;
+  status?: 'Active' | 'Archived';
   unitPriceLabel?: string; // e.g. "₹2.13 / tab", "₹41 / 100g"
   isDefault?: boolean;
+}
+
+export interface PackagingLevel {
+  unitName: string; // e.g. "Strip", "Carton", "Box", "Bottle"
+  containsQty: number; // How many of the previous/child unit (or baseUnit for level 0)
+  childUnitName: string; // e.g. "Tablet" for Strip, "Strip" for Carton
+  baseUnitMultiplier: number; // Computed total baseUnits per 1 of this unit
+}
+
+export interface PackagingConfig {
+  baseUnit: string; // e.g. "Tablet", "Capsule", "ml", "g", "Piece", "Sachet"
+  packType?: string; // e.g. "Blister Strip", "Bottle", "Carton", "Tube", "Box", "Sachet"
+  packSize?: number; // Number of base units in the primary pack
+  packUnit?: string; // Primary selling pack label e.g. "Strip", "Bottle", "Pack"
+  levels: PackagingLevel[];
+}
+
+export interface SellingPolicyConfig {
+  policy: 'full_pack_only' | 'partial_allowed' | 'multiple_units';
+  allowedUnits: string[]; // Explicit selling units allowed at POS
+  minSellingQty: number;
+  qtyIncrement: number;
+  allowFractional: boolean;
+  unitPrices?: Record<string, number>; // Explicit or derived unit prices in INR
+}
+
+export interface TaxConfig {
+  hsnCode?: string;
+  gstRate: number;
+  taxInclusive: boolean;
+  taxExempt?: boolean;
+}
+
+export interface ReturnPolicyConfig {
+  returnable: boolean;
+  returnWindowDays: number;
+  notes?: string;
+}
+
+export interface SupplierMapping {
+  supplierId: string;
+  supplierSku?: string;
+  purchasePrice: number;
+  minOrderQty?: number;
+  leadTimeDays?: number;
+  isPrimary?: boolean;
+}
+
+export interface PriceHistoryEntry {
+  changedAt: string;
+  changedBy: string;
+  oldMrp: number;
+  newMrp: number;
+  oldSellingPrice: number;
+  newSellingPrice: number;
+  oldPurchasePrice?: number;
+  newPurchasePrice?: number;
+  reason?: string;
 }
 
 export interface Product {
@@ -64,8 +153,10 @@ export interface Product {
   brand: string;
   category: string;
   subcategory?: string;
+  productType?: ProductType;
   description: string;
   image: string;
+  images?: string[];
   sku: string;
   barcode: string;
   manufacturer: string;
@@ -77,18 +168,35 @@ export interface Product {
   gstRate: number; // 0, 5, 12, 18
   stock: number;
   minStockLevel: number;
+  maxStockLevel?: number;
+  reorderQty?: number;
+  stockLocation?: string;
   unit: string; // Tablets, Strip, Bottle, Box, Pack, Piece, ml, g
   batchNumber: string;
   mfgDate: string;
   expiryDate: string;
-  status: 'In Stock' | 'Low Stock' | 'Out of Stock' | 'Coming Soon' | 'Discontinued';
+  status: 'In Stock' | 'Low Stock' | 'Out of Stock' | 'Coming Soon' | 'Discontinued' | 'Archived' | 'Inactive';
+  saleable?: boolean;
+  isArchived?: boolean;
   requiresPrescription: boolean;
+  restrictedSale?: boolean;
+  batchTrackingRequired?: boolean;
+  expiryTrackingRequired?: boolean;
   dosage?: string;
   sideEffects?: string;
   storage?: string;
+  tags?: string[];
+  attributes?: Record<string, string | number | boolean>;
+  packaging?: PackagingConfig;
+  sellingPolicy?: SellingPolicyConfig;
+  taxConfig?: TaxConfig;
+  returnPolicy?: ReturnPolicyConfig;
+  supplierMappings?: SupplierMapping[];
+  priceHistory?: PriceHistoryEntry[];
   rating?: number;
   totalSalesCount?: number;
   createdAt: string;
+  updatedAt?: string;
   batches?: Batch[];
   variants?: ProductVariant[];
   flavors?: string[];

@@ -235,23 +235,36 @@ export const SelectDropdown: React.FC<SelectDropdownProps> = ({
         )
       : null;
 
+  const isFullWidth = className.includes('w-full');
+
   return (
-    <div ref={dropdownRef} className={`relative inline-block text-left ${isOpen ? 'z-50' : 'z-10'} ${className}`}>
+    <div
+      ref={dropdownRef}
+      className={`relative ${isFullWidth ? 'block w-full' : 'inline-block'} text-left ${isOpen ? 'z-50' : 'z-10'} ${className}`}
+    >
       {/* Trigger Button */}
       <button
         type="button"
         disabled={disabled}
         onClick={handleToggle}
-        className={`w-full inline-flex items-center justify-between gap-2.5 font-bold text-[var(--ink)] bg-black/[0.03] dark:bg-white/5 hover:bg-black/[0.06] dark:hover:bg-white/10 border border-slate-300/80 dark:border-white/15 rounded-2xl shadow-2xs hover:border-[#F4C24A] transition-all cursor-pointer select-none disabled:opacity-50 disabled:pointer-events-none ${sizeClasses[size]}`}
+        className={`w-full inline-flex items-center justify-between gap-2 text-xs bg-[var(--card-solid)] hover:bg-black/[0.03] dark:hover:bg-white/[0.06] border border-[var(--edge)] rounded-xl shadow-2xs hover:border-[#F4C24A] focus:outline-hidden focus:border-[#F4C24A] transition-all cursor-pointer select-none disabled:opacity-50 disabled:pointer-events-none ${sizeClasses[size]}`}
       >
-        <div className="flex items-center gap-1.5 truncate">
+        <div className="flex items-center gap-2 min-w-0 flex-1">
           {icon && <span className="text-[var(--muted)] shrink-0">{icon}</span>}
           {selectedOption?.icon && <span className="shrink-0">{selectedOption.icon}</span>}
-          <span className="truncate">{selectedOption ? selectedOption.label : placeholder}</span>
+          <span
+            className={`truncate ${
+              selectedOption
+                ? 'font-semibold text-[var(--ink)] tracking-normal'
+                : 'font-normal text-[var(--muted)]/70'
+            }`}
+          >
+            {selectedOption ? selectedOption.label : placeholder}
+          </span>
         </div>
         <ChevronDown
           className={`w-3.5 h-3.5 text-[var(--muted)] transition-transform duration-200 shrink-0 ${
-            isOpen ? 'rotate-180' : ''
+            isOpen ? 'rotate-180 text-[#86600A] dark:text-[#F4C24A]' : ''
           }`}
         />
       </button>

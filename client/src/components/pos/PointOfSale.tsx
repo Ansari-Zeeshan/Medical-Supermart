@@ -111,29 +111,46 @@ export const PointOfSale: React.FC<PointOfSaleProps> = ({
     }
   }, [filteredProducts.length, selectedCategory]);
 
-  // Add product to cart
+  // Add product to cart (enforcing configured sellingPolicy & unit pricing)
   const addToCart = (product: Product) => {
     setSaleError(null);
+    if (
+      product.isArchived ||
+      product.status === 'Coming Soon' ||
+      product.status === 'Discontinued' ||
+      product.status === 'Archived' ||
+      product.status === 'Inactive'
+    ) {
+      setSaleError(`Cannot add ${product.name}: Status is ${product.status}.`);
+      return;
+    }
+
     if (product.stock <= 0) {
       setSaleError(`Cannot add ${product.name}: Out of stock.`);
       return;
     }
 
-    if (product.expiryDate && new Date(product.expiryDate) <= new Date()) {
+    if (product.expiryTrackingRequired !== false && product.expiryDate && new Date(product.expiryDate) <= new Date()) {
       setSaleError(`Cannot add ${product.name}: Expired batch quarantined.`);
       return;
     }
+
+    const policy = product.sellingPolicy;
+    const minQty = policy?.minSellingQty || 1;
+    const increment = policy?.qtyIncrement || 1;
+    const selectedUnit = policy?.allowedUnits?.[0] || product.packaging?.packUnit || product.unit;
+    const unitPrice = policy?.unitPrices?.[selectedUnit] ?? product.sellingPrice;
 
     setCart(prev => {
       const existingIdx = prev.findIndex(item => item.productId === product.id);
       if (existingIdx !== -1) {
         const item = prev[existingIdx];
-        if (item.quantity + 1 > product.stock) {
+        const newQty = item.quantity + increment;
+        if (newQty > product.stock) {
           setSaleError(`Cannot exceed available stock (${product.stock}) for ${product.name}.`);
           return prev;
         }
         const updated = [...prev];
-        const newQty = item.quantity + 1;
         const lineGross = item.unitPrice * newQty;
         const lineDiscount = (lineGross * item.discountPercent) / 100;
         const lineNet = lineGross - lineDiscount;
@@ -150,10 +167,9 @@ export const PointOfSale: React.FC<PointOfSaleProps> = ({
       }
 
       // New item
-      const qty = 1;
-      const unitPrice = product.sellingPrice;
+      const qty = minQty;
       const discPercent = product.discountPercent || 0;
-      const gstRate = product.gstRate || 12;
+      const gstRate = product.taxConfig?.gstRate ?? product.gstRate ?? 12;
       const gross = unitPrice * qty;
       const disc = (gross * discPercent) / 100;
       const net = gross - disc;
@@ -167,8 +183,8 @@ export const PointOfSale: React.FC<PointOfSaleProps> = ({
         barcode: product.barcode,
         batchNumber: product.batchNumber || 'BTH-2026',
         expiryDate: product.expiryDate || '2028-12-31',
-        unit: product.unit,
-        quantity: 1,
+        unit: selectedUnit,
+        quantity: qty,
         unitPrice,
         mrp: product.mrp,
         discountPercent: discPercent,

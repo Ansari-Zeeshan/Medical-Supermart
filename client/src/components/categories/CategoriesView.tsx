@@ -1,9 +1,18 @@
 import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { Plus, FolderTree, Edit2, Trash2 } from 'lucide-react';
+import { Plus, FolderTree, Edit2, Trash2, X } from 'lucide-react';
 import { api } from '../../services/api.js';
-import { Category } from '../../types/index.js';
-import { Modal, Button, ConfirmDialog } from '../common/index.js';
+import { Category, CategoryAttributeDef, ProductType } from '../../types/index.js';
+import { Modal, Button, ConfirmDialog, SelectDropdown } from '../common/index.js';
+
+const PRODUCT_TYPE_LABELS: Record<ProductType, string> = {
+  medicine: 'Medicine',
+  daily_essential: 'Daily Essential',
+  personal_care: 'Personal Care',
+  baby_care: 'Baby Care',
+  healthcare_device: 'Healthcare Device',
+  other: 'Other Retail'
+};
 
 export const CategoriesView: React.FC = () => {
   const [categories, setCategories] = useState<Category[]>([]);
@@ -13,6 +22,15 @@ export const CategoriesView: React.FC = () => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [color, setColor] = useState('#7866F5');
+  const [parentId, setParentId] = useState<string>('');
+  const [productType, setProductType] = useState<ProductType>('medicine');
+  const [requiresBatchTracking, setRequiresBatchTracking] = useState(true);
+  const [requiresExpiryTracking, setRequiresExpiryTracking] = useState(true);
+  const [attributeDefinitions, setAttributeDefinitions] = useState<CategoryAttributeDef[]>([]);
+  const [newAttrLabel, setNewAttrLabel] = useState('');
+  const [newAttrType, setNewAttrType] = useState<'text' | 'number' | 'select' | 'boolean'>('text');
+  const [newAttrUnit, setNewAttrUnit] = useState('');
+  const [newAttrOptions, setNewAttrOptions] = useState('');
   const [deleteTarget, setDeleteTarget] = useState<{ id: string; name: string } | null>(null);
   const [deleting, setDeleting] = useState(false);
   const cardsRef = useRef<HTMLDivElement>(null);
@@ -53,6 +71,11 @@ export const CategoriesView: React.FC = () => {
     setName('');
     setDescription('');
     setColor('#7866F5');
+    setParentId('');
+    setProductType('medicine');
+    setRequiresBatchTracking(true);
+    setRequiresExpiryTracking(true);
+    setAttributeDefinitions([]);
     setIsModalOpen(true);
   };
 
@@ -61,17 +84,55 @@ export const CategoriesView: React.FC = () => {
     setName(cat.name);
     setDescription(cat.description);
     setColor(cat.color || '#7866F5');
+    setParentId(cat.parentId || '');
+    setProductType(cat.productType || 'medicine');
+    setRequiresBatchTracking(cat.requiresBatchTracking ?? true);
+    setRequiresExpiryTracking(cat.requiresExpiryTracking ?? true);
+    setAttributeDefinitions(cat.attributeDefinitions || []);
     setIsModalOpen(true);
+  };
+
+  const handleAddAttributeDef = () => {
+    const clean = newAttrLabel.trim();
+    if (!clean) return;
+    const key = clean.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    if (attributeDefinitions.some(a => a.key === key)) return;
+    setAttributeDefinitions(prev => [
+      ...prev,
+      {
+        key,
+        label: clean,
+        type: newAttrType,
+        unit: newAttrUnit.trim() || undefined,
+        options:
+          newAttrType === 'select'
+            ? newAttrOptions.split(',').map(o => o.trim()).filter(Boolean)
+            : undefined
+      }
+    ]);
+    setNewAttrLabel('');
+    setNewAttrUnit('');
+    setNewAttrOptions('');
   };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name) return;
+    const payload = {
+      name,
+      description,
+      color,
+      parentId: parentId || null,
+      productType,
+      requiresBatchTracking,
+      requiresExpiryTracking,
+      attributeDefinitions
+    };
     try {
       if (editingCategory) {
-        await api.updateCategory(editingCategory.id, { name, description, color });
+        await api.updateCategory(editingCategory.id, payload);
       } else {
-        await api.createCategory({ name, description, color });
+        await api.createCategory(payload);
       }
       setIsModalOpen(false);
       void fetchCats();
@@ -151,7 +212,22 @@ export const CategoriesView: React.FC = () => {
               <h3 className="text-sm font-bold font-['Bricolage_Grotesque'] text-[var(--ink)]">
                 {cat.name}
               </h3>
-              <p className="text-xs text-[var(--muted)] mt-1 line-clamp-2">
+              <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
+                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-black/5 dark:bg-white/10 text-[var(--ink)]">
+                  {PRODUCT_TYPE_LABELS[cat.productType || 'other']}
+                </span>
+                {cat.parentId && (
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-[#7866F5]/15 text-[#7866F5]">
+                    Subcategory
+                  </span>
+                )}
+                {(cat.attributeDefinitions?.length || 0) > 0 && (
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                    {cat.attributeDefinitions?.length} attrs
+                  </span>
+                )}
+              </div>
+              <p className="text-xs text-[var(--muted)] mt-1.5 line-clamp-2">
                 {cat.description || 'Pharmacy and clinical formulations department.'}
               </p>
             </div>
@@ -200,6 +276,136 @@ export const CategoriesView: React.FC = () => {
               placeholder="Brief description of products in this segment..."
               className="w-full p-3.5 text-sm bg-[#181920]/5 dark:bg-[#FFFFFF]/5 border border-[var(--edge)] rounded-xl text-[var(--ink)] placeholder-[var(--muted)]/60 focus:outline-hidden focus:border-[#7866F5] dark:focus:border-[#8877FF] transition-all resize-none"
             />
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 modal-stagger">
+            <div>
+              <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+                Product Type
+              </label>
+              <SelectDropdown
+                value={productType}
+                onChange={val => {
+                  const next = val as ProductType;
+                  setProductType(next);
+                  setRequiresBatchTracking(next === 'medicine');
+                  setRequiresExpiryTracking(next === 'medicine');
+                }}
+                options={[
+                  { value: 'medicine', label: 'Medicine' },
+                  { value: 'daily_essential', label: 'Daily Essential' },
+                  { value: 'personal_care', label: 'Personal Care' },
+                  { value: 'baby_care', label: 'Baby Care' },
+                  { value: 'healthcare_device', label: 'Healthcare Device' },
+                  { value: 'other', label: 'Other Retail' }
+                ]}
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold mb-2 text-[var(--ink)] tracking-wide">
+                Parent Category (Optional)
+              </label>
+              <SelectDropdown
+                value={parentId}
+                onChange={val => setParentId(val)}
+                options={[
+                  { value: '', label: 'None (Top-Level Category)' },
+                  ...categories
+                    .filter(c => !editingCategory || c.id !== editingCategory.id)
+                    .map(c => ({ value: c.id, label: c.name }))
+                ]}
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 modal-stagger">
+            <label className="flex items-center justify-between p-3 rounded-xl border border-[var(--edge)] bg-black/[0.02] dark:bg-white/[0.02] cursor-pointer">
+              <span className="text-xs font-bold text-[var(--ink)]">Batch Tracking Default</span>
+              <input
+                type="checkbox"
+                checked={requiresBatchTracking}
+                onChange={e => setRequiresBatchTracking(e.target.checked)}
+                className="w-4 h-4 accent-[#F4C24A]"
+              />
+            </label>
+            <label className="flex items-center justify-between p-3 rounded-xl border border-[var(--edge)] bg-black/[0.02] dark:bg-white/[0.02] cursor-pointer">
+              <span className="text-xs font-bold text-[var(--ink)]">Expiry Tracking Default</span>
+              <input
+                type="checkbox"
+                checked={requiresExpiryTracking}
+                onChange={e => setRequiresExpiryTracking(e.target.checked)}
+                className="w-4 h-4 accent-[#F4C24A]"
+              />
+            </label>
+          </div>
+
+          <div className="modal-stagger space-y-2.5 p-3.5 rounded-2xl border border-[var(--edge)] bg-black/[0.02] dark:bg-white/[0.02]">
+            <p className="text-xs font-bold text-[var(--ink)]">Custom Product Attributes</p>
+            <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <input
+                type="text"
+                value={newAttrLabel}
+                onChange={e => setNewAttrLabel(e.target.value)}
+                placeholder="Attribute label (e.g. Fragrance, Size)"
+                className="sm:col-span-5 h-9 px-3 text-xs bg-[var(--card-solid)] border border-[var(--edge)] rounded-xl text-[var(--ink)]"
+              />
+              <div className="sm:col-span-3">
+                <SelectDropdown
+                  value={newAttrType}
+                  onChange={val => setNewAttrType(val as any)}
+                  options={[
+                    { value: 'text', label: 'Text' },
+                    { value: 'number', label: 'Number' },
+                    { value: 'select', label: 'Dropdown' },
+                    { value: 'boolean', label: 'Yes / No' }
+                  ]}
+                />
+              </div>
+              <input
+                type="text"
+                value={newAttrType === 'select' ? newAttrOptions : newAttrUnit}
+                onChange={e =>
+                  newAttrType === 'select'
+                    ? setNewAttrOptions(e.target.value)
+                    : setNewAttrUnit(e.target.value)
+                }
+                placeholder={newAttrType === 'select' ? 'Options (S, M, L)' : 'Unit (ml, g)'}
+                className="sm:col-span-3 h-9 px-3 text-xs bg-[var(--card-solid)] border border-[var(--edge)] rounded-xl text-[var(--ink)]"
+              />
+              <button
+                type="button"
+                onClick={handleAddAttributeDef}
+                className="sm:col-span-1 h-9 rounded-xl bg-[#F4C24A] text-[#1F1F24] font-bold text-xs flex items-center justify-center cursor-pointer"
+                title="Add attribute"
+              >
+                <Plus className="w-4 h-4" />
+              </button>
+            </div>
+            {attributeDefinitions.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {attributeDefinitions.map(attr => (
+                  <span
+                    key={attr.key}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--card-solid)] border border-[var(--edge)] text-[11px] font-semibold text-[var(--ink)]"
+                  >
+                    <span>
+                      {attr.label} ({attr.type}
+                      {attr.unit ? `, ${attr.unit}` : ''})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setAttributeDefinitions(prev => prev.filter(a => a.key !== attr.key))
+                      }
+                      className="text-rose-500 hover:text-rose-600 cursor-pointer"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="modal-stagger">

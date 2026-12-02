@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { db } from '../data/store.js';
 import { CartItem } from '../types/index.js';
+import { validatePosLineItem, toPaise, fromPaise } from '../services/productDomain.js';
 
 const router = Router();
 
@@ -10,21 +11,30 @@ router.get('/search', (req, res) => {
   const products = db.getProducts();
 
   if (!q || typeof q !== 'string') {
-    // Return first 30 available products for instant grid display
-    const available = products.filter(p => p.status !== 'Coming Soon' && p.stock > 0).slice(0, 30);
+    // Return first 30 available, saleable products for instant grid display
+    const available = products
+      .filter(p => !p.isArchived && p.status !== 'Coming Soon' && p.status !== 'Discontinued' && p.status !== 'Archived' && p.status !== 'Inactive' && p.stock > 0)
+      .slice(0, 30);
     return res.json(available);
   }
 
   const query = q.toLowerCase().trim();
   const matched = products.filter(p => {
-    if (p.status === 'Coming Soon') return false;
+    if (p.isArchived || p.status === 'Coming Soon' || p.status === 'Discontinued' || p.status === 'Archived' || p.status === 'Inactive') return false;
     return (
       p.barcode === query ||
       p.sku.toLowerCase() === query ||
       p.name.toLowerCase().includes(query) ||
       (p.genericName && p.genericName.toLowerCase().includes(query)) ||
       p.brand.toLowerCase().includes(query) ||
-      p.category.toLowerCase().includes(query)
+      p.category.toLowerCase().includes(query) ||
+      (p.variants || []).some(
+        v =>
+          v.status !== 'Archived' &&
+          ((v.sku && v.sku.toLowerCase() === query) ||
+            (v.barcode && v.barcode === query) ||
+            v.name.toLowerCase().includes(query))
+      )
     );
   });
 
@@ -113,20 +123,33 @@ router.post('/checkout', (req, res) => {
     return res.status(400).json({ message: 'Cannot checkout with an empty cart.' });
   }
 
-  // Stock check: Verify available stock before processing
+  // Stock, Selling Policy, Packaging & Expiry check before processing
   const products = db.getProducts();
+  const validatedItems: CartItem[] = [];
   for (const it of items) {
     const prod = products.find(p => p.id === it.productId);
     if (!prod) {
       return res.status(400).json({ message: `Product ${it.productName} not found in inventory.` });
     }
-    if (prod.stock < it.quantity) {
-      return res.status(400).json({ message: `Insufficient stock for ${prod.name}. Available: ${prod.stock}, requested: ${it.quantity}` });
+    const check = validatePosLineItem(prod, Number(it.quantity), it.unit, (it as any).variantId);
+    if (!check.valid) {
+      return res.status(400).json({ message: check.error || `Invalid POS item for ${prod.name}` });
     }
     // Prevent selling expired product
-    if (prod.expiryDate && new Date(prod.expiryDate) <= new Date()) {
+    if (prod.expiryTrackingRequired !== false && prod.expiryDate && new Date(prod.expiryDate) <= new Date()) {
       return res.status(400).json({ message: `Cannot sell expired product: ${prod.name} (Batch: ${prod.batchNumber}).` });
     }
+    const lineGrossPaise = toPaise(check.authoritativeUnitPrice) * Number(it.quantity);
+    const discPct = Number(it.discountPercent) || 0;
+    const lineDiscPaise = Math.round((lineGrossPaise * discPct) / 100);
+    const lineNetPaise = lineGrossPaise - lineDiscPaise;
+    validatedItems.push({
+      ...it,
+      unitPrice: check.authoritativeUnitPrice,
+      discountAmount: fromPaise(lineDiscPaise),
+      total: fromPaise(lineNetPaise),
+      baseUnitsToDeduct: check.baseUnitsToDeduct
+    } as any);
   }
 
   // Process and save sale
@@ -135,7 +158,7 @@ router.post('/checkout', (req, res) => {
     customerName: customerName || 'Walk-in Customer',
     customerPhone: customerPhone || '+91 99999 00000',
     customerEmail: customerEmail || '',
-    items,
+    items: validatedItems,
     subtotal: Number(subtotal),
     itemDiscounts: Number(itemDiscounts || 0),
     cartDiscount: Number(cartDiscount || 0),

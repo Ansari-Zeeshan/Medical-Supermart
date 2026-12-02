@@ -17,6 +17,23 @@ export interface User {
   bio?: string;
 }
 
+export type ProductType =
+  | 'medicine'
+  | 'daily_essential'
+  | 'personal_care'
+  | 'baby_care'
+  | 'healthcare_device'
+  | 'other';
+
+export interface CategoryAttributeDef {
+  key: string;
+  label: string;
+  type: 'text' | 'number' | 'select' | 'boolean';
+  options?: string[];
+  required?: boolean;
+  unit?: string;
+}
+
 export interface Category {
   id: string;
   name: string;
@@ -25,6 +42,12 @@ export interface Category {
   icon?: string;
   color?: string;
   productCount: number;
+  parentId?: string | null;
+  productType?: ProductType;
+  attributeDefinitions?: CategoryAttributeDef[];
+  requiresBatchTracking?: boolean;
+  requiresExpiryTracking?: boolean;
+  isActive?: boolean;
 }
 
 export interface Batch {
@@ -49,11 +72,77 @@ export interface ProductVariant {
   packSize?: string; // e.g. "75g", "3 x 125g", "15 Tablets", "64 Diapers"
   sellingPrice: number;
   mrp: number;
+  purchaseCost?: number;
   discountPercent?: number;
   stock: number;
+  reorderThreshold?: number;
   sku?: string;
+  barcode?: string;
+  supplierId?: string;
+  gstRate?: number;
+  image?: string;
+  attributes?: Record<string, string | number | boolean>;
+  status?: 'Active' | 'Archived';
   unitPriceLabel?: string; // e.g. "₹2.13 / tab", "₹41 / 100g"
   isDefault?: boolean;
+}
+
+export interface PackagingLevel {
+  unitName: string;
+  containsQty: number;
+  childUnitName: string;
+  baseUnitMultiplier: number;
+}
+
+export interface PackagingConfig {
+  baseUnit: string;
+  packType?: string;
+  packSize?: number;
+  packUnit?: string;
+  levels: PackagingLevel[];
+}
+
+export interface SellingPolicyConfig {
+  policy: 'full_pack_only' | 'partial_allowed' | 'multiple_units';
+  allowedUnits: string[];
+  minSellingQty: number;
+  qtyIncrement: number;
+  allowFractional: boolean;
+  unitPrices?: Record<string, number>;
+}
+
+export interface TaxConfig {
+  hsnCode?: string;
+  gstRate: number;
+  taxInclusive: boolean;
+  taxExempt?: boolean;
+}
+
+export interface ReturnPolicyConfig {
+  returnable: boolean;
+  returnWindowDays: number;
+  notes?: string;
+}
+
+export interface SupplierMapping {
+  supplierId: string;
+  supplierSku?: string;
+  purchasePrice: number;
+  minOrderQty?: number;
+  leadTimeDays?: number;
+  isPrimary?: boolean;
+}
+
+export interface PriceHistoryEntry {
+  changedAt: string;
+  changedBy: string;
+  oldMrp: number;
+  newMrp: number;
+  oldSellingPrice: number;
+  newSellingPrice: number;
+  oldPurchasePrice?: number;
+  newPurchasePrice?: number;
+  reason?: string;
 }
 
 export interface Product {
@@ -63,8 +152,10 @@ export interface Product {
   brand: string;
   category: string;
   subcategory?: string;
+  productType?: ProductType;
   description: string;
   image: string;
+  images?: string[];
   sku: string;
   barcode: string;
   manufacturer: string;
@@ -76,17 +167,34 @@ export interface Product {
   gstRate: number;
   stock: number;
   minStockLevel: number;
+  maxStockLevel?: number;
+  reorderQty?: number;
+  stockLocation?: string;
   unit: string;
   batchNumber: string;
   mfgDate: string;
   expiryDate: string;
-  status: 'In Stock' | 'Low Stock' | 'Out of Stock' | 'Coming Soon' | 'Discontinued';
+  status: 'In Stock' | 'Low Stock' | 'Out of Stock' | 'Coming Soon' | 'Discontinued' | 'Archived' | 'Inactive';
+  saleable?: boolean;
+  isArchived?: boolean;
   requiresPrescription: boolean;
+  restrictedSale?: boolean;
+  batchTrackingRequired?: boolean;
+  expiryTrackingRequired?: boolean;
   dosage?: string;
   sideEffects?: string;
   storage?: string;
+  tags?: string[];
+  attributes?: Record<string, string | number | boolean>;
+  packaging?: PackagingConfig;
+  sellingPolicy?: SellingPolicyConfig;
+  taxConfig?: TaxConfig;
+  returnPolicy?: ReturnPolicyConfig;
+  supplierMappings?: SupplierMapping[];
+  priceHistory?: PriceHistoryEntry[];
   totalSalesCount?: number;
   createdAt: string;
+  updatedAt?: string;
   batches?: Batch[];
   variants?: ProductVariant[];
   flavors?: string[];
